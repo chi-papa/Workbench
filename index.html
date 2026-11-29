@@ -25,12 +25,14 @@ try {
 :root {
   --bg: #ded9ce;
   --surface: #e7e3d9;
-  --surface-hover: #ece8df;
+  --surface-hover: #efeae0;
+  --ico-bg: rgba(35, 33, 29, 0.045);
+  --ico-border: rgba(35, 33, 29, 0.08);
   --ink: #23211d;
   --ink-sub: #5f5a50;
   --ink-mute: #857f73;
-  --border: rgba(35, 33, 29, 0.11);
-  --border-strong: rgba(35, 33, 29, 0.25);
+  --border: rgba(35, 33, 29, 0.12);
+  --border-strong: rgba(35, 33, 29, 0.3);
   --pill-active-bg: #23211d;
   --pill-active-ink: #e7e3d9;
   --star: #9e6816;
@@ -42,7 +44,6 @@ try {
   --tag-note-bg: rgba(122, 99, 50, 0.09);
   --tag-own: #23211d;
   --tag-own-bg: rgba(35, 33, 29, 0.08);
-  --shadow-hover: 0 10px 24px -10px rgba(35, 33, 29, 0.12);
   --radius: 12px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   color-scheme: light;
@@ -51,24 +52,25 @@ try {
 :root[data-theme="dark"] {
   --bg: #111110;
   --surface: #181816;
-  --surface-hover: #1e1e1b;
+  --surface-hover: #20201d;
+  --ico-bg: rgba(235, 232, 225, 0.055);
+  --ico-border: rgba(235, 232, 225, 0.09);
   --ink: #ebe8e1;
   --ink-sub: #959086;
   --ink-mute: #5c5850;
-  --border: rgba(235, 232, 225, 0.08);
-  --border-strong: rgba(235, 232, 225, 0.2);
+  --border: rgba(235, 232, 225, 0.09);
+  --border-strong: rgba(235, 232, 225, 0.24);
   --pill-active-bg: #ebe8e1;
   --pill-active-ink: #111110;
   --star: #e2b462;
   --star-bg: rgba(226, 180, 98, 0.12);
-  --star-border: rgba(226, 180, 98, 0.35);
+  --star-border: rgba(226, 180, 98, 0.38);
   --tag-ok: #84b892;
   --tag-ok-bg: rgba(132, 184, 146, 0.12);
   --tag-note: #d4b475;
   --tag-note-bg: rgba(212, 180, 117, 0.12);
   --tag-own: #d8d4cb;
   --tag-own-bg: rgba(235, 232, 225, 0.12);
-  --shadow-hover: 0 16px 32px -12px rgba(0, 0, 0, 0.55);
   color-scheme: dark;
 }
 
@@ -248,6 +250,75 @@ header {
   color: var(--ink-sub);
 }
 
+/* Recent Strip */
+#recent {
+  display: none;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-top: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--border);
+}
+
+#recent.show {
+  display: flex;
+}
+
+.rec-lbl {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 10.5px;
+  color: var(--ink-mute);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-right: 4px;
+}
+
+.rec-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-sub);
+  font-size: 11.5px;
+  font-weight: 500;
+  text-decoration: none;
+  max-width: 210px;
+  transition: border-color 0.18s var(--ease), color 0.18s var(--ease), background-color 0.18s var(--ease);
+}
+
+.rec-item span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rec-item:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+  color: var(--ink);
+}
+
+.rec-clr {
+  margin-left: auto;
+  border: 0;
+  background: none;
+  color: var(--ink-mute);
+  font: inherit;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: color 0.18s var(--ease);
+}
+
+.rec-clr:hover {
+  color: var(--ink);
+}
+
 /* Sub Navigation & Status Bar */
 .toolbar {
   display: flex;
@@ -255,8 +326,8 @@ header {
   align-items: center;
   justify-content: space-between;
   gap: 14px 24px;
-  margin: 24px 0 30px;
-  min-height: 30px;
+  margin: 22px 0 26px;
+  min-height: 28px;
 }
 
 #sub {
@@ -266,6 +337,9 @@ header {
 }
 
 #sub button {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
   font: inherit;
   font-size: 12px;
   font-weight: 500;
@@ -289,6 +363,13 @@ header {
   color: var(--pill-active-ink);
 }
 
+#sub button .snum {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 10.5px;
+  opacity: 0.65;
+  font-variant-numeric: tabular-nums;
+}
+
 #cnt {
   margin-left: auto;
   font-family: ui-monospace, SFMono-Regular, monospace;
@@ -305,7 +386,7 @@ main {
   gap: clamp(14px, 2vw, 20px);
 }
 
-/* Card */
+/* Card (Original Proportions, Zero Drop Shadow) */
 .c {
   position: relative;
   display: flex;
@@ -314,30 +395,43 @@ main {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   transition:
-    transform 0.28s var(--ease),
-    border-color 0.25s var(--ease),
-    background-color 0.25s var(--ease),
-    box-shadow 0.28s var(--ease);
+    transform 0.24s var(--ease),
+    border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease),
+    opacity 0.2s var(--ease);
 }
 
 .c:hover {
   transform: translateY(-2px);
   border-color: var(--border-strong);
   background: var(--surface-hover);
-  box-shadow: var(--shadow-hover);
 }
 
 .c.f {
   border-color: var(--star-border);
 }
 
+.c[draggable="true"] {
+  cursor: grab;
+}
+
+.c.dragging {
+  opacity: 0.4;
+  transform: none;
+}
+
+.c.drag-over {
+  border-color: var(--ink);
+  border-style: dashed;
+}
+
 .c a {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 24px;
+  gap: 20px;
   height: 100%;
-  padding: 20px 22px 22px;
+  padding: 18px 20px 20px;
   color: inherit;
   text-decoration: none;
   border-radius: var(--radius);
@@ -347,7 +441,7 @@ main {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding-right: 32px;
+  padding-right: 64px;
   min-width: 0;
 }
 
@@ -387,11 +481,75 @@ main {
   background: var(--tag-own-bg);
 }
 
+/* Card Body with Left Logo / Favicon Slot */
 .c-body {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  align-items: center;
+  gap: 12px;
   min-width: 0;
+}
+
+.c-ico {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--ico-bg);
+  border: 1px solid var(--ico-border);
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  overflow: hidden;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.c:hover .c-ico {
+  border-color: var(--border);
+}
+
+.c-ico svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.c-ico img.fav {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  border-radius: 3px;
+  filter: grayscale(100%) contrast(1.06);
+  opacity: 0.78;
+  transition: filter 0.22s var(--ease), opacity 0.22s var(--ease);
+}
+
+.c:hover .c-ico img.fav {
+  filter: none;
+  opacity: 1;
+}
+
+.c-ico img.custom-img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.c-ico .mono-ch {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-sub);
+  line-height: 1;
+  user-select: none;
+}
+
+.c-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
 }
 
 .c-title-row {
@@ -402,7 +560,7 @@ main {
 }
 
 .c b {
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.35;
@@ -417,7 +575,7 @@ main {
   color: var(--ink-mute);
   opacity: 0;
   transform: translate(-3px, 3px);
-  transition: opacity 0.22s var(--ease), transform 0.25s var(--ease), color 0.2s var(--ease);
+  transition: opacity 0.2s var(--ease), transform 0.22s var(--ease), color 0.2s var(--ease);
 }
 
 .c:hover .c-arrow {
@@ -435,32 +593,61 @@ main {
   text-overflow: ellipsis;
 }
 
-/* Favorite Button */
-.c .fav-btn {
+/* Card Actions (Copy + Favorite) */
+.c-acts {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 32px;
-  height: 32px;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.c-acts button {
+  width: 30px;
+  height: 30px;
   display: grid;
   place-items: center;
   border: 0;
   border-radius: 8px;
   background: transparent;
   color: var(--ink-mute);
+  cursor: pointer;
+  transition: color 0.18s var(--ease), background-color 0.18s var(--ease), opacity 0.18s var(--ease), transform 0.18s var(--ease);
+}
+
+.c-acts button:active {
+  transform: scale(0.9);
+}
+
+.c .copy-btn {
+  opacity: 0;
+}
+
+.c:hover .copy-btn,
+.c .copy-btn:focus-visible,
+.c .copy-btn.copied {
+  opacity: 1;
+}
+
+.c .copy-btn:hover {
+  background: var(--tag-own-bg);
+  color: var(--ink);
+}
+
+.c .copy-btn.copied {
+  color: var(--tag-ok);
+  background: var(--tag-ok-bg);
+}
+
+.c .fav-btn {
   font-size: 15px;
   line-height: 1;
-  cursor: pointer;
-  transition: color 0.2s var(--ease), background-color 0.2s var(--ease), transform 0.2s var(--ease);
 }
 
 .c .fav-btn:hover {
   background: var(--star-bg);
   color: var(--star);
-}
-
-.c .fav-btn:active {
-  transform: scale(0.9);
 }
 
 .c.f .fav-btn {
@@ -486,6 +673,41 @@ footer {
   font-size: 11.5px;
   color: var(--ink-mute);
   line-height: 1.7;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+
+.foot-util {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+}
+
+.foot-keys {
+  opacity: 0.85;
+}
+
+.foot-btn {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--ink-sub);
+  font: inherit;
+  padding: 3px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.18s var(--ease), color 0.18s var(--ease), background-color 0.18s var(--ease);
+}
+
+.foot-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
 }
 
 /* Focus */
@@ -502,6 +724,12 @@ button:focus-visible, a:focus-visible {
   .c-arrow {
     opacity: 0.5;
     transform: none;
+  }
+  .c .copy-btn {
+    opacity: 0.7;
+  }
+  .foot-keys {
+    display: none;
   }
 }
 </style>
@@ -520,10 +748,11 @@ button:focus-visible, a:focus-visible {
         <span class="meta">Index</span>
       </div>
     </div>
-    <button id="themeBtn" class="theme-btn" type="button" aria-label="テーマ切替" title="テーマ切替"></button>
+    <button id="themeBtn" class="theme-btn" type="button" aria-label="テーマ切替" title="テーマ切替 (D)"></button>
   </header>
 
   <nav id="top" role="tablist"></nav>
+  <div id="recent" aria-label="最近使ったリンク"></div>
 
   <div class="toolbar">
     <nav id="sub"></nav>
@@ -533,14 +762,23 @@ button:focus-visible, a:focus-visible {
   <main id="list"></main>
 
   <footer>
-    外部リンク先のコンテンツおよび権利は各サイトの運営元に帰属します。<br>
-    ※「商用可」「条件付」などの表記は目安です。実際の利用範囲（クレジット表記・点数制限・再配布等）は各サイトの最新規約をご確認ください。
+    <div>
+      外部リンク先のコンテンツおよび権利は各サイトの運営元に帰属します。<br>
+      ※「商用可」「条件付」などの表記は目安です。実際の利用範囲（クレジット表記・点数制限・再配布等）は各サイトの最新規約をご確認ください。
+    </div>
+    <div class="foot-util">
+      <span class="foot-keys">Keys: [1–5] Tab / [← →] Move / [D] Theme</span>
+      <button id="expBtn" class="foot-btn" type="button" title="お気に入り・並び順をJSONで保存">Export</button>
+      <button id="impBtn" class="foot-btn" type="button" title="バックアップJSONを読み込み">Import</button>
+      <input id="impFile" type="file" accept="application/json,.json" hidden>
+    </div>
   </footer>
 </div>
 
 <script>
 var G=["素材サイト","自作ツール","ジェネレータ","マニュアル"];
 var SC=["写真","イラスト","アイコン・SVG","配色","CSS・動き","Stella","UI・ツール"];
+var TAB_ORDER=[-1, 1, 0, 2, 3];
 var TAB_ICONS={
   "-1":'<svg class="tab-ico star-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
   "1":'<svg class="tab-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
@@ -548,6 +786,14 @@ var TAB_ICONS={
   "2":'<svg class="tab-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="7" x2="7" y2="7"/><line x1="13" y1="7" x2="21" y2="7"/><circle cx="10" cy="7" r="3"/><line x1="3" y1="17" x2="11" y2="17"/><line x1="17" y1="17" x2="21" y2="17"/><circle cx="14" cy="17" r="3"/></svg>',
   "3":'<svg class="tab-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>'
 };
+var COPY_ICO='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+var CHECK_ICO='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+
+/* 専用ロゴ辞書（URL: インラインSVG または 画像URL。決まったツールから1行ずつ追加） */
+var ITEM_ICONS={
+  "https://chi-papa.github.io/PIXELIA/":'<svg viewBox="0 0 94 68" fill="currentColor" aria-hidden="true"><path d="M20 3H66A23.5 23.5 0 0 1 66 50H56V65H30V54H41V35H66A8.5 8.5 0 0 0 66 18H20Z"/><rect x="4" y="18" width="16" height="16"/><rect x="20" y="34" width="14" height="14"/><rect x="9" y="48" width="11" height="11"/></svg>'
+};
+
 /* [カテゴリ, サブカテゴリ, タイトル, URL, サブテキスト(任意), ラベル(任意)] */
 var D=[
 [0,"写真","Unsplash","https://unsplash.com/ja","","商用可"],
@@ -615,16 +861,131 @@ var D=[
 [3,"","Outlook 受信設定ガイド","https://chi-papa.github.io/outlook-shared-mail-guide/","クラシック版 確認・統一"]
 ];
 
-var fav={};
+var byUrl = {};
+D.forEach(function(r) { byUrl[r[3]] = r; });
+
+var fav = {}, favOrder = [], recent = [];
 try { fav = JSON.parse(localStorage.getItem("fav") || "{}") || {}; } catch(e) { fav = {}; }
-var initialFavCount = D.filter(function(r) { return !!fav[r[3]]; }).length;
-var g = initialFavCount > 0 ? -1 : 1;
+try { favOrder = JSON.parse(localStorage.getItem("favOrder") || "[]") || []; } catch(e) { favOrder = []; }
+try { recent = JSON.parse(localStorage.getItem("recent") || "[]") || []; } catch(e) { recent = []; }
+if (!Array.isArray(favOrder)) favOrder = [];
+if (!Array.isArray(recent)) recent = [];
+
+function syncFavOrder() {
+  var catOrder = { 1: 0, 2: 1, 3: 2, 0: 3 };
+  var clean = favOrder.filter(function(u) { return !!fav[u] && !!byUrl[u]; });
+  var missing = D.filter(function(r) { return !!fav[r[3]] && clean.indexOf(r[3]) === -1; });
+  missing.sort(function(a, b) { return catOrder[a[0]] - catOrder[b[0]]; });
+  favOrder = clean.concat(missing.map(function(r) { return r[3]; }));
+}
+syncFavOrder();
+
+var g = favOrder.length > 0 ? -1 : 1;
 var s = 0;
+try {
+  var st = JSON.parse(localStorage.getItem("wb_state") || "null");
+  if (st && TAB_ORDER.indexOf(st.g) !== -1) g = st.g;
+  if (st && typeof st.s === "number" && st.s >= 0 && st.s < SC.length) s = st.s;
+} catch(e) {}
 
-function save() { try { localStorage.setItem("fav", JSON.stringify(fav)); } catch(e) {} }
+function save() {
+  try {
+    localStorage.setItem("fav", JSON.stringify(fav));
+    localStorage.setItem("favOrder", JSON.stringify(favOrder));
+  } catch(e) {}
+}
+function saveState() {
+  try { localStorage.setItem("wb_state", JSON.stringify({ g: g, s: s })); } catch(e) {}
+}
+function saveRecent() {
+  try { localStorage.setItem("recent", JSON.stringify(recent)); } catch(e) {}
+}
+function recordVisit(url) {
+  recent = [url].concat(recent.filter(function(u) { return u !== url; })).slice(0, 5);
+  saveRecent();
+  drawRecent();
+}
 function host(u) { return u.replace(/^https?:\/\/(www\.)?/, "").split(/[\/?#]/)[0]; }
+function monogram(title) {
+  var ch = (title || "?").trim().charAt(0);
+  return /^[a-z]$/.test(ch) ? ch.toUpperCase() : ch;
+}
 
-/* Theme Control (Default: Muted Stone Ivory) */
+function buildIconBox(r) {
+  var box = document.createElement("div");
+  box.className = "c-ico";
+  var custom = ITEM_ICONS[r[3]];
+
+  function setFallback() {
+    box.textContent = "";
+    var sp = document.createElement("span");
+    sp.className = "mono-ch";
+    sp.textContent = monogram(r[2]);
+    box.appendChild(sp);
+  }
+
+  if (custom) {
+    if (custom.charAt(0) === "<") {
+      box.innerHTML = custom;
+    } else {
+      var cimg = document.createElement("img");
+      cimg.className = "custom-img";
+      cimg.src = custom;
+      cimg.alt = "";
+      cimg.loading = "lazy";
+      cimg.decoding = "async";
+      cimg.onerror = setFallback;
+      box.appendChild(cimg);
+    }
+    return box;
+  }
+
+  /* 素材サイト（外部ドメイン）はファビコン自動取得 */
+  if (r[0] === 0) {
+    var img = document.createElement("img");
+    img.className = "fav";
+    img.src = "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(host(r[3])) + "&sz=64";
+    img.alt = "";
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.onerror = setFallback;
+    box.appendChild(img);
+    return box;
+  }
+
+  /* 自作ツール等で未登録のものは頭文字モノグラム */
+  setFallback();
+  return box;
+}
+
+function copyUrl(url, btn) {
+  function done() {
+    btn.classList.add("copied");
+    btn.innerHTML = CHECK_ICO;
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function() {
+      btn.classList.remove("copied");
+      btn.innerHTML = COPY_ICO;
+    }, 1300);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(done).catch(fallback);
+  } else {
+    fallback();
+  }
+  function fallback() {
+    var ta = document.createElement("textarea");
+    ta.value = url;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+}
+
+/* Theme Control */
 var themeBtn = document.getElementById("themeBtn");
 function isDark() {
   return document.documentElement.getAttribute("data-theme") === "dark";
@@ -634,69 +995,115 @@ function updateThemeIcon() {
     ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
     : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
 }
-updateThemeIcon();
-
-themeBtn.onclick = function() {
+function toggleTheme() {
   var next = isDark() ? "ivory" : "dark";
   if (next === "dark") document.documentElement.setAttribute("data-theme", "dark");
   else document.documentElement.removeAttribute("data-theme");
   try { localStorage.setItem("theme", next); } catch(e) {}
   updateThemeIcon();
-};
+}
+updateThemeIcon();
+themeBtn.onclick = toggleTheme;
 
-/* Render */
-function mkSub(box, label, sel, fn) {
-  var b = document.createElement("button");
-  b.type = "button";
-  b.textContent = label;
-  b.setAttribute("aria-selected", sel);
-  b.onclick = fn;
-  box.appendChild(b);
+/* Recent Bar */
+function drawRecent() {
+  var box = document.getElementById("recent");
+  box.textContent = "";
+  var valid = recent.filter(function(u) { return !!byUrl[u]; });
+  if (!valid.length) {
+    box.classList.remove("show");
+    return;
+  }
+  box.classList.add("show");
+  var lbl = document.createElement("span");
+  lbl.className = "rec-lbl";
+  lbl.textContent = "RECENT";
+  box.appendChild(lbl);
+
+  valid.forEach(function(u) {
+    var r = byUrl[u];
+    var a = document.createElement("a");
+    a.className = "rec-item";
+    a.href = u;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.title = r[2] + " — " + (r[4] || host(u));
+    a.innerHTML = '<span></span>';
+    a.firstChild.textContent = r[2];
+    a.addEventListener("click", function() { recordVisit(u); });
+    a.addEventListener("auxclick", function(ev) { if (ev.button === 1) recordVisit(u); });
+    box.appendChild(a);
+  });
+
+  var clr = document.createElement("button");
+  clr.type = "button";
+  clr.className = "rec-clr";
+  clr.textContent = "クリア";
+  clr.title = "最近使った履歴を消去";
+  clr.onclick = function() {
+    recent = [];
+    saveRecent();
+    drawRecent();
+  };
+  box.appendChild(clr);
 }
 
+/* Main Render */
+var dragUrl = null;
+
 function draw() {
+  syncFavOrder();
+  saveState();
+
   var top = document.getElementById("top");
   top.textContent = "";
-  [-1, 1, 0, 2, 3].forEach(function(i) {
+  TAB_ORDER.forEach(function(i, idx) {
     var k = i === -1
-      ? D.filter(function(r) { return !!fav[r[3]]; }).length
+      ? favOrder.length
       : D.filter(function(r) { return r[0] === i; }).length;
     var b = document.createElement("button");
     b.type = "button";
     b.setAttribute("role", "tab");
     b.setAttribute("aria-selected", i === g);
+    b.title = (i === -1 ? "お気に入り" : G[i]) + " (キー: " + (idx + 1) + ")";
     b.innerHTML = TAB_ICONS[String(i)] + (i === -1 ? "お気に入り" : G[i]) +
       '<span class="num">' + String(k).padStart(2, "0") + '</span>';
-    b.onclick = function() { g = i; s = 0; draw(); };
+    b.onclick = function() { g = i; draw(); };
     top.appendChild(b);
   });
+
+  drawRecent();
 
   var sub = document.getElementById("sub");
   sub.textContent = "";
   sub.style.display = g === 0 ? "flex" : "none";
   if (g === 0) {
     SC.forEach(function(c, i) {
-      mkSub(sub, c, i === s, function() { s = i; draw(); });
+      var n = D.filter(function(r) { return r[0] === 0 && r[1] === c; }).length;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-selected", i === s);
+      b.innerHTML = c + '<span class="snum">' + n + '</span>';
+      b.onclick = function() { s = i; draw(); };
+      sub.appendChild(b);
     });
   }
 
-  var rows = D.filter(function(r) {
-    if (g === -1) return !!fav[r[3]];
-    if (r[0] !== g) return false;
-    if (g !== 0) return true;
-    return r[1] === SC[s];
-  });
-
+  var rows;
   if (g === -1) {
-    var order = { 1: 0, 2: 1, 3: 2, 0: 3 };
-    rows.sort(function(a, b) { return order[a[0]] - order[b[0]]; });
+    rows = favOrder.map(function(u) { return byUrl[u]; }).filter(Boolean);
   } else {
+    rows = D.filter(function(r) {
+      if (r[0] !== g) return false;
+      if (g !== 0) return true;
+      return r[1] === SC[s];
+    });
     rows.sort(function(a, b) { return (fav[b[3]] ? 1 : 0) - (fav[a[3]] ? 1 : 0); });
   }
 
   var metaText = String(rows.length).padStart(2, "0") + " ITEMS";
   if (g === 0) metaText += " — " + SC[s];
-  else if (g === -1) metaText += " — FAVORITES";
+  else if (g === -1) metaText += rows.length > 1 ? " — DRAG TO REORDER" : " — FAVORITES";
   document.getElementById("cnt").textContent = metaText;
 
   var m = document.getElementById("list");
@@ -714,10 +1121,51 @@ function draw() {
     var d = document.createElement("article");
     d.className = "c" + (isFav ? " f" : "");
 
+    if (g === -1) {
+      d.draggable = true;
+      d.addEventListener("dragstart", function(ev) {
+        dragUrl = r[3];
+        d.classList.add("dragging");
+        ev.dataTransfer.effectAllowed = "move";
+        try { ev.dataTransfer.setData("text/plain", r[3]); } catch(err) {}
+      });
+      d.addEventListener("dragend", function() {
+        dragUrl = null;
+        d.classList.remove("dragging");
+        document.querySelectorAll(".c.drag-over").forEach(function(el) { el.classList.remove("drag-over"); });
+      });
+      d.addEventListener("dragover", function(ev) {
+        if (!dragUrl || dragUrl === r[3]) return;
+        ev.preventDefault();
+        ev.dataTransfer.dropEffect = "move";
+        d.classList.add("drag-over");
+      });
+      d.addEventListener("dragleave", function() {
+        d.classList.remove("drag-over");
+      });
+      d.addEventListener("drop", function(ev) {
+        ev.preventDefault();
+        d.classList.remove("drag-over");
+        if (!dragUrl || dragUrl === r[3]) return;
+        var from = favOrder.indexOf(dragUrl);
+        var to = favOrder.indexOf(r[3]);
+        if (from !== -1 && to !== -1) {
+          favOrder.splice(from, 1);
+          favOrder.splice(to, 0, dragUrl);
+          save();
+          draw();
+        }
+      });
+    }
+
     var a = document.createElement("a");
     a.href = r[3];
     a.target = "_blank";
     a.rel = "noopener noreferrer";
+    a.draggable = false;
+    a.title = r[2] + (r[4] ? " — " + r[4] : "") + "\n" + r[3];
+    a.addEventListener("click", function() { recordVisit(r[3]); });
+    a.addEventListener("auxclick", function(ev) { if (ev.button === 1) recordVisit(r[3]); });
 
     var head = document.createElement("div");
     head.className = "c-head";
@@ -736,6 +1184,10 @@ function draw() {
 
     var body = document.createElement("div");
     body.className = "c-body";
+    body.appendChild(buildIconBox(r));
+
+    var info = document.createElement("div");
+    info.className = "c-info";
 
     var trow = document.createElement("div");
     trow.className = "c-title-row";
@@ -751,28 +1203,119 @@ function draw() {
     t.className = "sub";
     t.textContent = r[4] || host(r[3]);
 
-    body.appendChild(trow);
-    body.appendChild(t);
+    info.appendChild(trow);
+    info.appendChild(t);
+    body.appendChild(info);
+
     a.appendChild(head);
     a.appendChild(body);
+
+    var acts = document.createElement("div");
+    acts.className = "c-acts";
+
+    var cp = document.createElement("button");
+    cp.type = "button";
+    cp.className = "copy-btn";
+    cp.innerHTML = COPY_ICO;
+    cp.title = "URLをコピー";
+    cp.setAttribute("aria-label", r[2] + "のURLをコピー");
+    cp.onclick = function() { copyUrl(r[3], cp); };
 
     var f = document.createElement("button");
     f.type = "button";
     f.className = "fav-btn";
     f.textContent = isFav ? "★" : "☆";
+    f.title = isFav ? "お気に入りから外す" : "お気に入りに追加";
     f.setAttribute("aria-label", r[2] + (isFav ? "をお気に入りから外す" : "をお気に入りに追加"));
     f.onclick = function() {
-      if (fav[r[3]]) delete fav[r[3]];
-      else fav[r[3]] = 1;
+      if (fav[r[3]]) {
+        delete fav[r[3]];
+        favOrder = favOrder.filter(function(u) { return u !== r[3]; });
+      } else {
+        fav[r[3]] = 1;
+        if (favOrder.indexOf(r[3]) === -1) favOrder.push(r[3]);
+      }
       save();
       draw();
     };
 
+    acts.appendChild(cp);
+    acts.appendChild(f);
     d.appendChild(a);
-    d.appendChild(f);
+    d.appendChild(acts);
     m.appendChild(d);
   });
 }
+
+/* Keyboard Shortcuts */
+document.addEventListener("keydown", function(e) {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  var tag = (e.target && e.target.tagName) || "";
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+  if (e.key >= "1" && e.key <= "5") {
+    g = TAB_ORDER[Number(e.key) - 1];
+    draw();
+  } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+    var dir = e.key === "ArrowRight" ? 1 : -1;
+    if (g === 0) {
+      s = (s + dir + SC.length) % SC.length;
+    } else {
+      var cur = TAB_ORDER.indexOf(g);
+      g = TAB_ORDER[(cur + dir + TAB_ORDER.length) % TAB_ORDER.length];
+    }
+    draw();
+  } else if (e.key === "d" || e.key === "D") {
+    toggleTheme();
+  }
+});
+
+/* Backup Export / Import */
+document.getElementById("expBtn").onclick = function() {
+  var payload = {
+    fav: fav,
+    favOrder: favOrder,
+    recent: recent,
+    theme: isDark() ? "dark" : "ivory"
+  };
+  var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "workbench-backup.json";
+  a.click();
+  setTimeout(function() { URL.revokeObjectURL(a.href); }, 1000);
+};
+
+var impFile = document.getElementById("impFile");
+document.getElementById("impBtn").onclick = function() { impFile.click(); };
+impFile.onchange = function() {
+  var file = impFile.files && impFile.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function() {
+    try {
+      var data = JSON.parse(String(reader.result || "{}"));
+      if (data && typeof data.fav === "object" && data.fav) fav = data.fav;
+      if (Array.isArray(data.favOrder)) favOrder = data.favOrder;
+      if (Array.isArray(data.recent)) recent = data.recent.slice(0, 5);
+      if (data.theme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+        try { localStorage.setItem("theme", "dark"); } catch(e) {}
+      } else if (data.theme === "ivory") {
+        document.documentElement.removeAttribute("data-theme");
+        try { localStorage.setItem("theme", "ivory"); } catch(e) {}
+      }
+      updateThemeIcon();
+      save();
+      saveRecent();
+      draw();
+    } catch(err) {
+      alert("JSONファイルの読み込みに失敗しました。");
+    }
+    impFile.value = "";
+  };
+  reader.readAsText(file);
+};
 
 draw();
 </script>
