@@ -45,7 +45,6 @@ try {
   --tag-own: #23211d;
   --tag-own-bg: rgba(35, 33, 29, 0.08);
   --radius: 12px;
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
   color-scheme: light;
 }
 
@@ -95,7 +94,6 @@ body {
     calc(clamp(32px, 5.5vw, 64px) + env(safe-area-inset-top, 0px))
     clamp(20px, 5.5vw, 60px)
     calc(clamp(48px, 6vw, 72px) + env(safe-area-inset-bottom, 0px));
-  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
 }
 
 .wrap {
@@ -159,7 +157,6 @@ header {
   background: var(--surface);
   color: var(--ink-sub);
   cursor: pointer;
-  transition: border-color 0.2s var(--ease), color 0.2s var(--ease), background-color 0.2s var(--ease);
 }
 
 .theme-btn:hover {
@@ -194,7 +191,6 @@ header {
   font-weight: 500;
   letter-spacing: -0.01em;
   cursor: pointer;
-  transition: color 0.2s var(--ease);
 }
 
 #top button:hover {
@@ -219,7 +215,6 @@ header {
 #top button .tab-ico {
   flex: none;
   opacity: 0.72;
-  transition: opacity 0.2s var(--ease), color 0.2s var(--ease);
 }
 
 #top button:hover .tab-ico,
@@ -287,7 +282,6 @@ header {
   font-weight: 500;
   text-decoration: none;
   max-width: 210px;
-  transition: border-color 0.18s var(--ease), color 0.18s var(--ease), background-color 0.18s var(--ease);
 }
 
 .rec-item span {
@@ -312,7 +306,6 @@ header {
   padding: 2px 6px;
   border-radius: 4px;
   cursor: pointer;
-  transition: color 0.18s var(--ease);
 }
 
 .rec-clr:hover {
@@ -349,7 +342,6 @@ header {
   background: transparent;
   color: var(--ink-sub);
   cursor: pointer;
-  transition: all 0.2s var(--ease);
 }
 
 #sub button:hover {
@@ -386,7 +378,7 @@ main {
   gap: clamp(14px, 2vw, 20px);
 }
 
-/* Card (Original Proportions, Zero Drop Shadow) */
+/* Card (Zero Drop Shadow, Zero Motion) */
 .c {
   position: relative;
   display: flex;
@@ -394,15 +386,9 @@ main {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  transition:
-    transform 0.24s var(--ease),
-    border-color 0.2s var(--ease),
-    background-color 0.2s var(--ease),
-    opacity 0.2s var(--ease);
 }
 
 .c:hover {
-  transform: translateY(-2px);
   border-color: var(--border-strong);
   background: var(--surface-hover);
 }
@@ -417,7 +403,6 @@ main {
 
 .c.dragging {
   opacity: 0.4;
-  transform: none;
 }
 
 .c.drag-over {
@@ -500,7 +485,6 @@ main {
   place-items: center;
   color: var(--ink);
   overflow: hidden;
-  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
 }
 
 .c:hover .c-ico {
@@ -511,6 +495,7 @@ main {
   width: 18px;
   height: 18px;
   display: block;
+  border-radius: 3px;
 }
 
 .c-ico img.fav {
@@ -520,7 +505,6 @@ main {
   border-radius: 3px;
   filter: grayscale(100%) contrast(1.06);
   opacity: 0.78;
-  transition: filter 0.22s var(--ease), opacity 0.22s var(--ease);
 }
 
 .c:hover .c-ico img.fav {
@@ -534,7 +518,6 @@ main {
   object-fit: contain;
   border-radius: 3px;
   opacity: 0.88;
-  transition: filter 0.22s var(--ease), opacity 0.22s var(--ease);
 }
 
 .c:hover .c-ico img.custom-img {
@@ -584,14 +567,11 @@ main {
   font-size: 13px;
   color: var(--ink-mute);
   opacity: 0;
-  transform: translate(-3px, 3px);
-  transition: opacity 0.2s var(--ease), transform 0.22s var(--ease), color 0.2s var(--ease);
 }
 
 .c:hover .c-arrow {
   opacity: 1;
   color: var(--ink);
-  transform: translate(0, 0);
 }
 
 .c span.sub {
@@ -623,11 +603,6 @@ main {
   background: transparent;
   color: var(--ink-mute);
   cursor: pointer;
-  transition: color 0.18s var(--ease), background-color 0.18s var(--ease), opacity 0.18s var(--ease), transform 0.18s var(--ease);
-}
-
-.c-acts button:active {
-  transform: scale(0.9);
 }
 
 .c .copy-btn {
@@ -711,7 +686,6 @@ footer {
   padding: 3px 9px;
   border-radius: 6px;
   cursor: pointer;
-  transition: border-color 0.18s var(--ease), color 0.18s var(--ease), background-color 0.18s var(--ease);
 }
 
 .foot-btn:hover {
@@ -733,7 +707,6 @@ button:focus-visible, a:focus-visible {
   }
   .c-arrow {
     opacity: 0.5;
-    transform: none;
   }
   .c .copy-btn {
     opacity: 0.7;
@@ -804,7 +777,11 @@ var ITEM_ICONS={
   "https://chi-papa.github.io/PIXELIA/":'<svg viewBox="0 0 94 68" fill="currentColor" aria-hidden="true"><path d="M20 3H66A23.5 23.5 0 0 1 66 50H56V65H30V54H41V35H66A8.5 8.5 0 0 0 66 18H20Z"/><rect x="4" y="18" width="16" height="16"/><rect x="20" y="34" width="14" height="14"/><rect x="9" y="48" width="11" height="11"/></svg>',
   "https://chi-papa.github.io/carrier-office-search/":"./img/cos.svg",
   "https://chi-papa.github.io/Nefuda/":"./img/nefuda-favicon-n5.svg",
-  "https://chi-papa.github.io/miitsumori/":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="miitsumori-slot" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><line x1="30" y1="30" x2="54" y2="54" stroke="#000" stroke-width="13"/></mask></defs><path d="M29 4A25 25 0 1 0 29 54A25 25 0 1 0 29 4ZM29 16.500A12.500 12.500 0 1 1 29 41.500A12.500 12.500 0 1 1 29 16.500Z" fill="currentColor" fill-rule="evenodd" mask="url(#miitsumori-slot)"/><line x1="38" y1="38" x2="59" y2="59" stroke="currentColor" stroke-width="8" stroke-linecap="butt"/></svg>'
+  "https://chi-papa.github.io/miitsumori/":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="miitsumori-slot" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><line x1="30" y1="30" x2="54" y2="54" stroke="#000" stroke-width="13"/></mask></defs><path d="M29 4A25 25 0 1 0 29 54A25 25 0 1 0 29 4ZM29 16.500A12.500 12.500 0 1 1 29 41.500A12.500 12.500 0 1 1 29 16.500Z" fill="currentColor" fill-rule="evenodd" mask="url(#miitsumori-slot)"/><line x1="38" y1="38" x2="59" y2="59" stroke="currentColor" stroke-width="8" stroke-linecap="butt"/></svg>',
+  "https://chi-papa.github.io/monoc-graphia/":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#111214"/><rect x="139" y="139" width="234" height="234" fill="none" stroke="#EAECEF" stroke-width="22"/><path d="M 184 328 V 184 H 207 L 256 264 L 305 184 H 328 V 328 H 306 V 224.5 L 256 306.1 L 206 224.5 V 328 Z" fill="#EAECEF"/></svg>',
+  "https://chi-papa.github.io/agri-links/":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="15" fill="#111"/><g transform="translate(32,32) rotate(-45) scale(0.72)" fill="none" stroke="#fff" stroke-width="6.5"><rect x="-30" y="-9" width="34" height="18" rx="9"/><rect x="-4" y="-9" width="34" height="18" rx="9"/></g></svg>',
+  "https://chi-papa.github.io/ec-table-craft/":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="48" height="14" rx="3" fill="currentColor"/><g fill="currentColor"><circle cx="14" cy="24" r="6"/><circle cx="26" cy="24" r="6"/><circle cx="38" cy="24" r="6"/><circle cx="50" cy="24" r="6"/></g><path d="M12 38V54H52V38" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="28" y="42" width="10" height="12" fill="currentColor"/></svg>',
+  "https://chi-papa.github.io/html-entity-symbol-converter/":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="23" width="18" height="18" rx="3.5" fill="currentColor"/><path d="M29 32H38M34 27L39 32L34 37" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="51" cy="32" r="9" fill="currentColor"/></svg>'
 };
 
 /* [カテゴリ, サブカテゴリ, タイトル, URL, サブテキスト(任意), ラベル(任意)] */
@@ -862,7 +839,7 @@ var D=[
 [1,"","配送荷物追跡ツール","https://chi-papa.github.io/multi-carrier-tracking/","multi-carrier-tracking"],
 [1,"","ECサイト用ページ制作ツール","https://chi-papa.github.io/ec-table-craft/","テーブルレイアウト生成（セル結合）"],
 [1,"","営業所クイック検索","https://chi-papa.github.io/carrier-office-search/","carrier-office-search"],
-[1,"","RMS用 記号コード変換","https://chi-papa.github.io/html-entity-symbol-converter/","記号 → 数値文字参照"],
+[1,"","記号コード変換","https://chi-papa.github.io/html-entity-symbol-converter/","記号 → 数値文字参照"],
 [1,"","路線便 最安シミュレーター","https://chi-papa.github.io/route-freight-simulator/","九州（福岡）発 運賃比較"],
 [1,"","価格シミュレーター","https://chi-papa.github.io/price-simulator/","price-simulator"],
 [1,"","PIXELIA","https://chi-papa.github.io/PIXELIA/","画像・サムネイル制作エディタ"],
