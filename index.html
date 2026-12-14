@@ -3,15 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
 <title>Workbench</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2323211d'/%3E%3Cg transform='translate(6 23.5) scale(0.7738)' fill='%23ebe8e1'%3E%3Cpath d='M0 0H14.4L28.4 22H14Z'/%3E%3Cpath d='M28 0H41L55 22H42L33.1 8L26.9 16.4L22.2 9Z'/%3E%3Cpath d='M53.6 0H67.2L54.4 17.8L48.4 8.4Z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1b1b'/%3E%3Cg transform='translate(6 23.5) scale(0.7738)' fill='%23ffffff'%3E%3Cpath d='M0 0H14.4L28.4 22H14Z'/%3E%3Cpath d='M28 0H41L55 22H42L33.1 8L26.9 16.4L22.2 9Z'/%3E%3Cpath d='M53.6 0H67.2L54.4 17.8L48.4 8.4Z'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="./SpaceGrotesk-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
 <script>
 try {
   if (localStorage.getItem("theme") === "dark") {
     document.documentElement.setAttribute("data-theme", "dark");
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute("content", "#121212");
   }
-} catch(e) {}
+} catch (e) {}
 </script>
 <style>
 @font-face {
@@ -21,67 +24,81 @@ try {
   font-style: normal;
   font-display: swap;
 }
-
 :root {
-  --bg: #ded9ce;
-  --surface: #e7e3d9;
-  --surface-hover: #efeae0;
-  --ico-bg: rgba(35, 33, 29, 0.045);
-  --ico-border: rgba(35, 33, 29, 0.08);
-  --ink: #23211d;
-  --ink-sub: #5f5a50;
-  --ink-mute: #857f73;
-  --border: rgba(35, 33, 29, 0.12);
-  --border-strong: rgba(35, 33, 29, 0.3);
-  --pill-active-bg: #23211d;
-  --pill-active-ink: #e7e3d9;
-  --star: #9e6816;
-  --star-bg: rgba(158, 104, 22, 0.12);
-  --star-border: rgba(158, 104, 22, 0.42);
-  --tag-ok: #3d6347;
-  --tag-ok-bg: rgba(61, 99, 71, 0.09);
-  --tag-note: #7a6332;
-  --tag-note-bg: rgba(122, 99, 50, 0.09);
-  --tag-own: #23211d;
-  --tag-own-bg: rgba(35, 33, 29, 0.08);
-  --radius: 12px;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-soft: #f6f6f6;
+  --surface-hover: #f0f0f0;
+  --header-bg: rgba(255, 255, 255, 0.92);
+  --ico-bg: #f5f5f5;
+  --ico-border: #ebebeb;
+  --ink: #1b1b1b;
+  --ink-sub: #666666;
+  --ink-mute: #9b9b9b;
+  --border: #eaeaea;
+  --border-strong: #d2d2d2;
+  --pill-active-bg: #1b1b1b;
+  --pill-active-ink: #ffffff;
+  --nav-active-bg: #f2f2f2;
+  --focus-ring: rgba(27, 27, 27, 0.14);
+  --star: #e59312;
+  --star-bg: #fff7e6;
+  --star-border: #f3d299;
+  --hot: #e05252;
+  --hot-bg: #fff0f0;
+  --hot-border: #f7c5c5;
+  --mark-bg: #fff1b8;
+  --tag-ok: #1b7f4b;
+  --tag-ok-bg: #eaf7f0;
+  --tag-note: #9a6510;
+  --tag-note-bg: #fef5e5;
+  --tag-own: #3b49df;
+  --tag-own-bg: #eef0ff;
+  --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  --card-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.06);
+  --radius: 14px;
+  --header-h: 68px;
   color-scheme: light;
 }
-
 :root[data-theme="dark"] {
-  --bg: #111110;
-  --surface: #181816;
-  --surface-hover: #20201d;
-  --ico-bg: rgba(235, 232, 225, 0.055);
-  --ico-border: rgba(235, 232, 225, 0.09);
-  --ink: #ebe8e1;
-  --ink-sub: #959086;
-  --ink-mute: #5c5850;
-  --border: rgba(235, 232, 225, 0.09);
-  --border-strong: rgba(235, 232, 225, 0.24);
-  --pill-active-bg: #ebe8e1;
-  --pill-active-ink: #111110;
-  --star: #e2b462;
-  --star-bg: rgba(226, 180, 98, 0.12);
-  --star-border: rgba(226, 180, 98, 0.38);
-  --tag-ok: #84b892;
-  --tag-ok-bg: rgba(132, 184, 146, 0.12);
-  --tag-note: #d4b475;
-  --tag-note-bg: rgba(212, 180, 117, 0.12);
-  --tag-own: #d8d4cb;
-  --tag-own-bg: rgba(235, 232, 225, 0.12);
+  --bg: #121212;
+  --surface: #181818;
+  --surface-soft: #212121;
+  --surface-hover: #2a2a2a;
+  --header-bg: rgba(18, 18, 18, 0.92);
+  --ico-bg: #232323;
+  --ico-border: #2f2f2f;
+  --ink: #f3f3f3;
+  --ink-sub: #a0a0a0;
+  --ink-mute: #6b6b6b;
+  --border: #272727;
+  --border-strong: #3e3e3e;
+  --pill-active-bg: #f3f3f3;
+  --pill-active-ink: #121212;
+  --nav-active-bg: #242424;
+  --focus-ring: rgba(243, 243, 243, 0.18);
+  --star: #f3b544;
+  --star-bg: rgba(243, 181, 68, 0.14);
+  --star-border: rgba(243, 181, 68, 0.4);
+  --hot: #ff7b7b;
+  --hot-bg: rgba(255, 123, 123, 0.14);
+  --hot-border: rgba(255, 123, 123, 0.36);
+  --mark-bg: rgba(243, 181, 68, 0.25);
+  --tag-ok: #6fd39c;
+  --tag-ok-bg: rgba(111, 211, 156, 0.14);
+  --tag-note: #e6b865;
+  --tag-note-bg: rgba(230, 184, 101, 0.14);
+  --tag-own: #9aa7ff;
+  --tag-own-bg: rgba(154, 167, 255, 0.14);
+  --card-shadow: none;
+  --card-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.35);
   color-scheme: dark;
 }
-
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
+*, *::before, *::after { box-sizing: border-box; }
 html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-
 body {
   margin: 0;
   min-height: 100dvh;
@@ -90,66 +107,173 @@ body {
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", sans-serif;
   font-size: 14px;
   line-height: 1.5;
-  padding:
-    calc(clamp(32px, 5.5vw, 64px) + env(safe-area-inset-top, 0px))
-    clamp(20px, 5.5vw, 60px)
-    calc(clamp(48px, 6vw, 72px) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-.wrap {
-  max-width: 1200px;
+/* Sticky Top Header (Color Hunt Style) */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--header-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.header-inner {
+  max-width: 1360px;
+  height: var(--header-h);
   margin: 0 auto;
-}
-
-/* Header */
-header {
-  display: flex;
+  padding: 0 clamp(16px, 3vw, 32px);
+  display: grid;
+  grid-template-columns: 220px 1fr auto;
   align-items: center;
-  justify-content: space-between;
   gap: 20px;
-  margin-bottom: clamp(32px, 4.5vw, 48px);
 }
-
 .brand {
-  display: flex;
-  align-items: baseline;
-  gap: 13px;
-}
-
-.brand-mark {
-  flex: none;
-  height: clamp(14.5px, 1.75vw, 18.5px);
-  width: auto;
-  color: var(--ink);
-  display: block;
-}
-
-.brand-text {
-  display: flex;
-  align-items: baseline;
+  display: inline-flex;
+  align-items: center;
   gap: 11px;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
 }
-
+.brand-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--bg);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.brand-mark { width: 20px; height: auto; display: block; }
+.brand-text { display: flex; align-items: baseline; gap: 8px; }
 .brand h1 {
   margin: 0;
   font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(20px, 2.4vw, 26px);
+  font-size: 19px;
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1;
 }
-
 .brand .meta {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 11px;
+  font-size: 10px;
   color: var(--ink-mute);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
+/* Centered Pill Search Bar */
+.search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.search-ico {
+  position: absolute;
+  left: 15px;
+  color: var(--ink-mute);
+  pointer-events: none;
+}
+#q {
+  width: 100%;
+  height: 40px;
+  padding: 0 38px 0 40px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13.5px;
+  appearance: none;
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+}
+#q::placeholder { color: var(--ink-mute); }
+#q:hover { border-color: var(--border-strong); }
+#q:focus {
+  outline: none;
+  background: var(--surface);
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+#q::-webkit-search-cancel-button { -webkit-appearance: none; }
+.search-kbd {
+  position: absolute;
+  right: 13px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--ink-mute);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 3px 6px;
+  pointer-events: none;
+}
+.search-wrap:focus-within .search-kbd,
+.search-wrap.has-val .search-kbd { display: none; }
+.search-clr {
+  position: absolute;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  display: none;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-sub);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+.search-clr:hover { background: var(--surface-hover); color: var(--ink); }
+.search-wrap.has-val .search-clr { display: grid; }
+
+.head-actions { display: flex; align-items: center; gap: 8px; }
+.head-pill {
+  height: 36px;
+  padding: 0 13px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-sub);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+}
+.head-pill:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+.head-pill.active {
+  border-color: var(--star-border);
+  background: var(--star-bg);
+  color: var(--star);
+}
+.head-pill .pnum {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
 .theme-btn {
-  width: 34px;
-  height: 34px;
+  flex: none;
+  width: 36px;
+  height: 36px;
   display: grid;
   place-items: center;
   border: 1px solid var(--border);
@@ -157,93 +281,109 @@ header {
   background: var(--surface);
   color: var(--ink-sub);
   cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s, color 0.15s;
 }
-
 .theme-btn:hover {
   border-color: var(--border-strong);
+  background: var(--surface-soft);
   color: var(--ink);
-  background: var(--surface-hover);
 }
 
-/* Primary Navigation */
-#top {
+/* Main 2-Column Shell */
+.shell {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 24px clamp(16px, 3vw, 32px) 48px;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 36px);
+  align-items: start;
+}
+
+/* Left Sidebar */
+.sidebar {
+  position: sticky;
+  top: calc(var(--header-h) + 22px + env(safe-area-inset-top, 0px));
+  max-height: calc(100dvh - var(--header-h) - 44px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding-right: 4px;
+}
+.nav-group-lbl {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  padding: 0 12px 8px;
+}
+#top, #sub { display: flex; flex-direction: column; gap: 3px; }
+.nav-sep { height: 1px; background: var(--border); margin: 16px 8px; }
+.nav-btn {
+  width: 100%;
   display: flex;
   align-items: center;
-  gap: clamp(22px, 3.2vw, 40px);
-  border-bottom: 1px solid var(--border);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-#top::-webkit-scrollbar { display: none; }
-
-#top button {
-  position: relative;
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 0 0 15px;
+  gap: 10px;
+  padding: 9px 12px;
   border: 0;
-  background: none;
+  border-radius: 10px;
+  background: transparent;
   color: var(--ink-sub);
   font: inherit;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 500;
-  letter-spacing: -0.01em;
+  text-align: left;
   cursor: pointer;
+  transition: background-color 0.12s, color 0.12s;
 }
-
-#top button:hover {
-  color: var(--ink);
-}
-
-#top button[aria-selected="true"] {
+.nav-btn:hover { background: var(--surface-soft); color: var(--ink); }
+.nav-btn[aria-selected="true"] {
+  background: var(--nav-active-bg);
   color: var(--ink);
   font-weight: 600;
 }
-
-#top button[aria-selected="true"]::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1.5px;
-  background: var(--ink);
+.sidebar.searching .nav-btn[aria-selected="true"] {
+  background: transparent;
+  color: var(--ink-sub);
+  font-weight: 500;
 }
-
-#top button .tab-ico {
-  flex: none;
-  opacity: 0.72;
+.nav-btn .tab-ico { flex: none; opacity: 0.72; }
+.nav-btn:hover .tab-ico,
+.nav-btn[aria-selected="true"] .tab-ico { opacity: 1; }
+.nav-btn .tab-ico.star-ico { color: var(--star); opacity: 0.9; }
+.nav-btn[aria-selected="true"] .tab-ico.star-ico { fill: currentColor; opacity: 1; }
+.nav-btn .tab-ico.hot-ico { color: var(--hot); opacity: 0.9; }
+.nav-btn[aria-selected="true"] .tab-ico.hot-ico { fill: currentColor; opacity: 1; }
+.nav-btn .lbl {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-
-#top button:hover .tab-ico,
-#top button[aria-selected="true"] .tab-ico {
-  opacity: 1;
-}
-
-#top button .tab-ico.star-ico {
-  color: var(--star);
-  opacity: 0.9;
-}
-
-#top button[aria-selected="true"] .tab-ico.star-ico {
-  fill: currentColor;
-  opacity: 1;
-}
-
-#top button .num {
+.nav-btn .num {
   font-family: ui-monospace, SFMono-Regular, monospace;
   font-size: 11px;
   font-weight: 400;
   color: var(--ink-mute);
   font-variant-numeric: tabular-nums;
-  margin-top: 1px;
+}
+.nav-btn[aria-selected="true"] .num { color: var(--ink-sub); }
+
+.swatch-dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--dot, #ccc);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+.swatch-dot.multi {
+  background: conic-gradient(#ff6b6b 0 90deg, #ffd166 90deg 180deg, #06d6a0 180deg 270deg, #4dabf7 270deg 360deg);
 }
 
-#top button[aria-selected="true"] .num {
-  color: var(--ink-sub);
-}
+/* Right Content Column */
+.content { min-width: 0; }
 
 /* Recent Strip */
 #recent {
@@ -251,134 +391,131 @@ header {
   align-items: center;
   flex-wrap: wrap;
   gap: 6px 8px;
-  margin-top: 18px;
+  margin-bottom: 18px;
   padding-bottom: 14px;
-  border-bottom: 1px dashed var(--border);
+  border-bottom: 1px solid var(--border);
 }
-
-#recent.show {
-  display: flex;
-}
-
+#recent.show { display: flex; }
 .rec-lbl {
   font-family: ui-monospace, SFMono-Regular, monospace;
   font-size: 10.5px;
+  font-weight: 600;
   color: var(--ink-mute);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  margin-right: 4px;
+  margin-right: 2px;
 }
-
 .rec-item {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 10px;
+  gap: 6px;
+  padding: 4px 11px;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface);
   color: var(--ink-sub);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 500;
   text-decoration: none;
   max-width: 210px;
+  transition: border-color 0.12s, background-color 0.12s, color 0.12s;
 }
-
-.rec-item span {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
+.rec-item span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rec-item:hover {
   border-color: var(--border-strong);
-  background: var(--surface-hover);
+  background: var(--surface-soft);
   color: var(--ink);
 }
-
 .rec-clr {
   margin-left: auto;
   border: 0;
   background: none;
   color: var(--ink-mute);
   font: inherit;
-  font-size: 11px;
-  padding: 2px 6px;
-  border-radius: 4px;
+  font-size: 11.5px;
+  padding: 3px 8px;
+  border-radius: 6px;
   cursor: pointer;
 }
+.rec-clr:hover { background: var(--surface-soft); color: var(--ink); }
 
-.rec-clr:hover {
-  color: var(--ink);
-}
-
-/* Sub Navigation & Status Bar */
-.toolbar {
+/* Content Toolbar */
+.feed-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px 24px;
-  margin: 22px 0 26px;
-  min-height: 28px;
+  gap: 10px 16px;
+  margin-bottom: 18px;
 }
-
-#sub {
+.feed-title-wrap {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-}
-
-#sub button {
-  display: inline-flex;
   align-items: baseline;
-  gap: 5px;
-  font: inherit;
+  gap: 8px 12px;
+}
+.feed-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.feed-title .swatch-dot { width: 13px; height: 13px; }
+.feed-sub {
   font-size: 12px;
-  font-weight: 500;
-  padding: 5px 13px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--ink-sub);
-  cursor: pointer;
+  color: var(--ink-mute);
 }
-
-#sub button:hover {
-  border-color: var(--border-strong);
-  color: var(--ink);
+.feed-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
 }
-
-#sub button[aria-selected="true"] {
-  background: var(--pill-active-bg);
-  border-color: var(--pill-active-bg);
-  color: var(--pill-active-ink);
-}
-
-#sub button .snum {
-  font-family: ui-monospace, SFMono-Regular, monospace;
-  font-size: 10.5px;
-  opacity: 0.65;
-  font-variant-numeric: tabular-nums;
-}
-
 #cnt {
-  margin-left: auto;
   font-family: ui-monospace, SFMono-Regular, monospace;
   font-size: 11.5px;
   color: var(--ink-mute);
   letter-spacing: 0.03em;
   font-variant-numeric: tabular-nums;
 }
-
-/* Grid */
-main {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
-  gap: clamp(14px, 2vw, 20px);
+.mini-pill {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-sub);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: border-color 0.12s, background-color 0.12s, color 0.12s;
+}
+.mini-pill:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+.mini-pill[aria-pressed="true"] {
+  border-color: var(--hot-border);
+  background: var(--hot-bg);
+  color: var(--hot);
 }
 
-/* Card (Zero Drop Shadow, Zero Motion) */
+/* Gallery Grid */
+main {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(252px, 1fr));
+  gap: clamp(14px, 1.8vw, 20px);
+}
+
+/* Color Hunt Inspired Card */
 .c {
   position: relative;
   display: flex;
@@ -386,99 +523,95 @@ main {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  transition: border-color 0.16s, box-shadow 0.16s, transform 0.16s;
 }
-
 .c:hover {
   border-color: var(--border-strong);
-  background: var(--surface-hover);
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-2px);
 }
-
-.c.f {
-  border-color: var(--star-border);
-}
-
-.c[draggable="true"] {
-  cursor: grab;
-}
-
-.c.dragging {
-  opacity: 0.4;
-}
-
-.c.drag-over {
+/* 立ち上がり時・キーボード選択時の明確なフォーカスハイライト */
+.c:focus-within {
   border-color: var(--ink);
-  border-style: dashed;
+  box-shadow: 0 0 0 3px var(--focus-ring), var(--card-shadow-hover);
+  transform: translateY(-2px);
 }
+.c.f { border-color: var(--star-border); }
+.c.f:focus-within { border-color: var(--ink); }
+.c[draggable="true"] { cursor: grab; }
+.c.dragging { opacity: 0.45; transform: none; }
+.c.drag-over { border-color: var(--ink); border-style: dashed; }
 
-.c a {
+/* 4-Color Palette Strip */
+.c-accent {
+  height: 4px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 42% 26% 19% 13%;
+  opacity: 0.85;
+}
+.c-accent i { display: block; }
+
+/* Main Clickable Card Area */
+.c a.c-link {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 20px;
-  height: 100%;
-  padding: 18px 20px 20px;
+  gap: 16px;
+  flex: 1;
+  padding: 16px 16px 14px;
   color: inherit;
   text-decoration: none;
-  border-radius: var(--radius);
+  outline: none;
 }
-
-.c-head {
+.c-top-meta {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
-  padding-right: 64px;
   min-width: 0;
 }
-
 .c-idx {
   font-family: ui-monospace, SFMono-Regular, monospace;
   font-size: 11px;
   color: var(--ink-mute);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
+.c-top-right { display: flex; align-items: center; gap: 6px; flex: none; }
 .c-tag {
-  flex: none;
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  padding: 2px 7px;
-  border-radius: 4px;
-  line-height: 1.3;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  line-height: 1.4;
+}
+.c-tag.ok { color: var(--tag-ok); background: var(--tag-ok-bg); }
+.c-tag.note { color: var(--tag-note); background: var(--tag-note-bg); }
+.c-tag.own { color: var(--tag-own); background: var(--tag-own-bg); }
+.c-tag.hot { color: var(--hot); background: var(--hot-bg); }
+.c-arrow {
+  font-size: 13px;
+  color: var(--ink-mute);
+  opacity: 0;
+  transition: opacity 0.15s, transform 0.15s;
+}
+.c:hover .c-arrow, .c:focus-within .c-arrow {
+  opacity: 1;
+  color: var(--ink);
+  transform: translate(1px, -1px);
 }
 
-.c-tag.ok {
-  color: var(--tag-ok);
-  background: var(--tag-ok-bg);
-}
-
-.c-tag.note {
-  color: var(--tag-note);
-  background: var(--tag-note-bg);
-}
-
-.c-tag.own {
-  color: var(--tag-own);
-  background: var(--tag-own-bg);
-}
-
-/* Card Body with Left Logo / Favicon Slot */
-.c-body {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-}
-
+.c-body { display: flex; align-items: center; gap: 13px; min-width: 0; }
 .c-ico {
   flex: none;
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
   background: var(--ico-bg);
   border: 1px solid var(--ico-border);
   display: grid;
@@ -486,72 +619,24 @@ main {
   color: var(--ink);
   overflow: hidden;
 }
-
-.c:hover .c-ico {
-  border-color: var(--border);
-}
-
-.c-ico svg {
-  width: 18px;
-  height: 18px;
-  display: block;
-  border-radius: 3px;
-}
-
-.c-ico img.fav {
-  width: 18px;
-  height: 18px;
-  object-fit: contain;
-  border-radius: 3px;
-  filter: grayscale(100%) contrast(1.06);
-  opacity: 0.78;
-}
-
-.c:hover .c-ico img.fav {
-  filter: none;
-  opacity: 1;
-}
-
+.c-ico svg { width: 22px; height: 22px; display: block; border-radius: 4px; }
+.c-ico img.fav,
 .c-ico img.custom-img {
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
   object-fit: contain;
-  border-radius: 3px;
-  opacity: 0.88;
+  border-radius: 4px;
 }
-
-.c:hover .c-ico img.custom-img {
-  opacity: 1;
-}
-
-:root[data-theme="dark"] .c-ico img.custom-img {
-  filter: invert(0.92);
-}
-
+:root[data-theme="dark"] .c-ico img.custom-img { filter: invert(0.92); }
 .c-ico .mono-ch {
   font-family: "Space Grotesk", "Inter", sans-serif;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 700;
   color: var(--ink-sub);
   line-height: 1;
   user-select: none;
 }
-
-.c-info {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-  flex: 1;
-}
-
-.c-title-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-}
-
+.c-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
 .c b {
   font-size: 14.5px;
   font-weight: 600;
@@ -561,98 +646,93 @@ main {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
-.c-arrow {
-  flex: none;
-  font-size: 13px;
-  color: var(--ink-mute);
-  opacity: 0;
-}
-
-.c:hover .c-arrow {
-  opacity: 1;
-  color: var(--ink);
-}
-
 .c span.sub {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--ink-sub);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+mark {
+  background: var(--mark-bg);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 2px;
+}
 
-/* Card Actions (Copy + Favorite) */
-.c-acts {
-  position: absolute;
-  top: 10px;
-  right: 10px;
+/* Card Footer Action Bar */
+.c-foot {
   display: flex;
   align-items: center;
-  gap: 2px;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px 12px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
 }
-
-.c-acts button {
-  width: 30px;
+.c-foot-right { display: flex; align-items: center; gap: 6px; }
+.act-pill {
   height: 30px;
-  display: grid;
-  place-items: center;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--ink-mute);
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink-sub);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   cursor: pointer;
+  transition: border-color 0.12s, background-color 0.12s, color 0.12s;
 }
-
-.c .copy-btn {
-  opacity: 0;
-}
-
-.c:hover .copy-btn,
-.c .copy-btn:focus-visible,
-.c .copy-btn.copied {
-  opacity: 1;
-}
-
-.c .copy-btn:hover {
-  background: var(--tag-own-bg);
+.act-pill:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-soft);
   color: var(--ink);
 }
-
-.c .copy-btn.copied {
-  color: var(--tag-ok);
-  background: var(--tag-ok-bg);
-}
-
-.c .fav-btn {
-  font-size: 15px;
-  line-height: 1;
-}
-
-.c .fav-btn:hover {
+.act-pill.icon-only { padding: 0; width: 30px; justify-content: center; }
+.fav-btn .st { font-size: 13px; line-height: 1; }
+.c.f .fav-btn {
+  border-color: var(--star-border);
   background: var(--star-bg);
   color: var(--star);
 }
-
-.c.f .fav-btn {
-  color: var(--star);
+.copy-btn.copied {
+  border-color: var(--tag-ok);
+  background: var(--tag-ok-bg);
+  color: var(--tag-ok);
 }
 
 /* Empty State */
 .e {
   grid-column: 1 / -1;
-  padding: 72px 20px;
+  padding: 64px 20px;
   text-align: center;
   color: var(--ink-sub);
   font-size: 13.5px;
+  background: var(--surface-soft);
   border: 1px dashed var(--border-strong);
   border-radius: var(--radius);
 }
+.e button {
+  margin-top: 14px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 7px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.e button:hover { background: var(--surface-hover); }
 
 /* Footer */
 footer {
-  margin-top: clamp(48px, 6vw, 72px);
+  margin-top: 44px;
   padding-top: 20px;
   border-top: 1px solid var(--border);
   font-size: 11.5px;
@@ -664,661 +744,1233 @@ footer {
   justify-content: space-between;
   gap: 14px 24px;
 }
-
 .foot-util {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 14px;
+  gap: 8px 12px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 11px;
 }
-
-.foot-keys {
-  opacity: 0.85;
-}
-
+.foot-keys { opacity: 0.85; }
 .foot-btn {
   border: 1px solid var(--border);
-  background: transparent;
+  background: var(--surface);
   color: var(--ink-sub);
   font: inherit;
-  padding: 3px 9px;
-  border-radius: 6px;
+  padding: 5px 11px;
+  border-radius: 8px;
   cursor: pointer;
 }
-
 .foot-btn:hover {
   border-color: var(--border-strong);
-  background: var(--surface);
+  background: var(--surface-soft);
   color: var(--ink);
 }
+
+/* Status Toast */
+#toast {
+  position: fixed;
+  right: clamp(16px, 3vw, 28px);
+  bottom: calc(clamp(16px, 3vw, 24px) + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--pill-active-bg);
+  color: var(--pill-active-ink);
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  display: none;
+  pointer-events: none;
+}
+#toast.show { display: block; }
 
 /* Focus */
 button:focus-visible, a:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
+.c a.c-link:focus-visible { outline: none; }
 
-/* Mobile Adjustments */
+/* Responsive */
+@media (max-width: 880px) {
+  .header-inner { grid-template-columns: auto 1fr auto; gap: 12px; }
+  .brand .meta { display: none; }
+  .head-pill .plbl { display: none; }
+  .shell { grid-template-columns: 1fr; gap: 16px; padding-top: 16px; }
+  .sidebar { position: static; max-height: none; overflow: visible; padding-right: 0; }
+  .nav-group-lbl { display: none; }
+  .nav-sep { margin: 10px 0; }
+  #top, #sub {
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 6px;
+    padding-bottom: 2px;
+  }
+  #top::-webkit-scrollbar, #sub::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    width: auto;
+    flex: none;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .nav-btn[aria-selected="true"] {
+    background: var(--pill-active-bg);
+    border-color: var(--pill-active-bg);
+    color: var(--pill-active-ink);
+  }
+  .nav-btn[aria-selected="true"] .num { color: var(--pill-active-ink); opacity: 0.75; }
+}
 @media (max-width: 600px) {
-  main {
-    grid-template-columns: 1fr;
+  .header-inner {
+    height: auto;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    grid-template-columns: 1fr auto;
   }
-  .c-arrow {
-    opacity: 0.5;
-  }
-  .c .copy-btn {
-    opacity: 0.7;
-  }
-  .foot-keys {
-    display: none;
-  }
+  .search-wrap { grid-column: 1 / -1; order: 3; max-width: none; }
+  .search-kbd { display: none; }
+  main { grid-template-columns: 1fr; }
+  .c-arrow { opacity: 0.5; }
+  .foot-keys { display: none; }
 }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="brand">
-      <svg class="brand-mark" viewBox="0 0 67.2 22" fill="currentColor" aria-hidden="true">
-        <path d="M0 0H14.4L28.4 22H14Z"/>
-        <path d="M28 0H41L55 22H42L33.1 8L26.9 16.4L22.2 9Z"/>
-        <path d="M53.6 0H67.2L54.4 17.8L48.4 8.4Z"/>
-      </svg>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand" id="brandHome" title="よく使うへ戻る">
+      <div class="brand-badge">
+        <svg class="brand-mark" viewBox="0 0 67.2 22" fill="currentColor" aria-hidden="true">
+          <path d="M0 0H14.4L28.4 22H14Z"/>
+          <path d="M28 0H41L55 22H42L33.1 8L26.9 16.4L22.2 9Z"/>
+          <path d="M53.6 0H67.2L54.4 17.8L48.4 8.4Z"/>
+        </svg>
+      </div>
       <div class="brand-text">
         <h1>Workbench</h1>
         <span class="meta">Index</span>
       </div>
     </div>
-    <button id="themeBtn" class="theme-btn" type="button" aria-label="テーマ切替" title="テーマ切替 (D)"></button>
-  </header>
 
-  <nav id="top" role="tablist"></nav>
-  <div id="recent" aria-label="最近使ったリンク"></div>
+    <div class="search-wrap" id="searchWrap">
+      <svg class="search-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input id="q" type="search" placeholder="ツール・素材・タグを検索..." autocomplete="off" spellcheck="false" aria-label="全アイテムを検索">
+      <span class="search-kbd" aria-hidden="true">/</span>
+      <button id="qClr" class="search-clr" type="button" aria-label="検索をクリア" title="検索をクリア (Esc)">×</button>
+    </div>
 
-  <div class="toolbar">
-    <nav id="sub"></nav>
-    <div id="cnt"></div>
+    <div class="head-actions">
+      <button id="favJumpBtn" class="head-pill" type="button" title="お気に入り (キー: 2)">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span class="plbl">Saved</span>
+        <span class="pnum" id="favBadge">0</span>
+      </button>
+      <button id="themeBtn" class="theme-btn" type="button" aria-label="テーマ切替" title="テーマ切替 (D)"></button>
+    </div>
   </div>
+</header>
 
-  <main id="list"></main>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="ナビゲーション">
+    <div class="nav-group-lbl">Collections</div>
+    <nav id="top" role="tablist" aria-label="メインカテゴリ"></nav>
+    <div class="nav-sep"></div>
+    <div class="nav-group-lbl">Assets</div>
+    <nav id="sub" aria-label="素材サブカテゴリ"></nav>
+  </aside>
 
-  <footer>
-    <div>
-      外部リンク先のコンテンツおよび権利は各サイトの運営元に帰属します。<br>
-      ※「商用可」「条件付」などの表記は目安です。実際の利用範囲（クレジット表記・点数制限・再配布等）は各サイトの最新規約をご確認ください。
+  <div class="content">
+    <div id="recent" aria-label="最近使ったリンク"></div>
+    <div class="feed-head">
+      <div class="feed-title-wrap">
+        <h2 class="feed-title" id="feedTitle"></h2>
+        <span class="feed-sub" id="feedSub"></span>
+      </div>
+      <div class="feed-right" id="feedRight">
+        <div id="cnt"></div>
+      </div>
     </div>
-    <div class="foot-util">
-      <span class="foot-keys">Keys: [1–5] Tab / [← →] Move / [D] Theme</span>
-      <button id="expBtn" class="foot-btn" type="button" title="お気に入り・並び順をJSONで保存">Export</button>
-      <button id="impBtn" class="foot-btn" type="button" title="バックアップJSONを読み込み">Import</button>
-      <input id="impFile" type="file" accept="application/json,.json" hidden>
-    </div>
-  </footer>
+    <main id="list" role="tabpanel"></main>
+
+    <footer>
+      <div>
+        外部リンク先のコンテンツおよび権利は各サイトの運営元に帰属します。<br>
+        ※「商用可」「条件付」などの表記は目安です。実際の利用範囲（クレジット表記・点数制限・再配布等）は各サイトの最新規約をご確認ください。
+      </div>
+      <div class="foot-util">
+        <span class="foot-keys">Keys: [↑↓←→] Card / [Enter] Open / [/] Search / [1–6] Tab / [D] Theme</span>
+        <button id="expBtn" class="foot-btn" type="button" title="お気に入り・利用回数・並び順をJSONで保存">Export</button>
+        <button id="impBtn" class="foot-btn" type="button" title="バックアップJSONを読み込み">Import</button>
+        <input id="impFile" type="file" accept="application/json,.json" hidden>
+      </div>
+    </footer>
+  </div>
 </div>
 
+<div id="toast" role="status" aria-live="polite"></div>
+
 <script>
-var G=["素材サイト","自作ツール","ジェネレータ","マニュアル"];
-var SC=["写真","イラスト","アイコン・SVG","配色","CSS・動き","Stella","UI・ツール"];
-var TAB_ORDER=[-1, 1, 0, 2, 3];
-var TAB_ICONS={
-  "-1":'<svg class="tab-ico star-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
-  "1":'<svg class="tab-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
-  "0":'<svg class="tab-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
-  "2":'<svg class="tab-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="7" x2="7" y2="7"/><line x1="13" y1="7" x2="21" y2="7"/><circle cx="10" cy="7" r="3"/><line x1="3" y1="17" x2="11" y2="17"/><line x1="17" y1="17" x2="21" y2="17"/><circle cx="14" cy="17" r="3"/></svg>',
-  "3":'<svg class="tab-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>'
-};
-var COPY_ICO='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
-var CHECK_ICO='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+(() => {
+  "use strict";
 
-/* 専用ロゴ辞書（URL: インラインSVG または 画像パス。決まったツールから1行ずつ追加） */
-var ITEM_ICONS={
-  "https://chi-papa.github.io/PIXELIA/":'<svg viewBox="0 0 94 68" fill="currentColor" aria-hidden="true"><path d="M20 3H66A23.5 23.5 0 0 1 66 50H56V65H30V54H41V35H66A8.5 8.5 0 0 0 66 18H20Z"/><rect x="4" y="18" width="16" height="16"/><rect x="20" y="34" width="14" height="14"/><rect x="9" y="48" width="11" height="11"/></svg>',
-  "https://chi-papa.github.io/carrier-office-search/":"./img/cos.svg",
-  "https://chi-papa.github.io/Nefuda/":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="nefuda-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><circle cx="17" cy="17" r="3.500" fill="#000"/><polygon points="24,54 24,24 31,24 47,44 47,24 54,24 54,54 47,54 31,34 31,54" fill="#000"/></mask></defs><path d="M20 4H60V60H4V20Z" fill="currentColor" mask="url(#nefuda-cut)"/></svg>',
-  "https://chi-papa.github.io/miitsumori/":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="miitsumori-slot" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><line x1="30" y1="30" x2="54" y2="54" stroke="#000" stroke-width="13"/></mask></defs><path d="M29 4A25 25 0 1 0 29 54A25 25 0 1 0 29 4ZM29 16.500A12.500 12.500 0 1 1 29 41.500A12.500 12.500 0 1 1 29 16.500Z" fill="currentColor" fill-rule="evenodd" mask="url(#miitsumori-slot)"/><line x1="38" y1="38" x2="59" y2="59" stroke="currentColor" stroke-width="8" stroke-linecap="butt"/></svg>',
-  "https://chi-papa.github.io/monoc-graphia/":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#111214"/><rect x="139" y="139" width="234" height="234" fill="none" stroke="#EAECEF" stroke-width="22"/><path d="M 184 328 V 184 H 207 L 256 264 L 305 184 H 328 V 328 H 306 V 224.5 L 256 306.1 L 206 224.5 V 328 Z" fill="#EAECEF"/></svg>',
-  "https://chi-papa.github.io/agri-links/":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="agri-holes" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><g fill="#000"><circle cx="12" cy="14" r="3"/><circle cx="12" cy="50" r="3"/><circle cx="32" cy="38" r="3"/><circle cx="52" cy="14" r="3"/><circle cx="52" cy="50" r="3"/></g></mask></defs><g mask="url(#agri-holes)"><path d="M12 50V14L32 38L52 14V50" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><g fill="currentColor"><circle cx="12" cy="14" r="7.5"/><circle cx="12" cy="50" r="7.5"/><circle cx="32" cy="38" r="7.5"/><circle cx="52" cy="14" r="7.5"/><circle cx="52" cy="50" r="7.5"/></g></g></svg>',
-  "https://chi-papa.github.io/multi-carrier-tracking/":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"><g fill="currentColor"><path d="M 146 178 L 88 148 Q 76 142 88 136 L 233 60 Q 256 48 279 60 L 326 84 Z"/><path d="M 190 201 L 370 107 L 424 135 Q 436 141 424 147 L 279 224 Q 256 236 233 224 Z"/><path d="M 64 177 Q 64 163 76 169 L 130 197 L 130 271 L 174 294 L 174 220 L 225 247 Q 246 258 246 282 L 246 441 Q 246 455 234 449 L 85 371 Q 64 360 64 336 Z"/><path d="M 266 282 Q 266 258 287 247 L 436 169 Q 448 163 448 177 L 448 336 Q 448 360 427 371 L 278 449 Q 266 455 266 441 Z"/></g></svg>',
-  "https://chi-papa.github.io/ec-table-craft/":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="48" height="14" rx="3" fill="currentColor"/><g fill="currentColor"><circle cx="14" cy="24" r="6"/><circle cx="26" cy="24" r="6"/><circle cx="38" cy="24" r="6"/><circle cx="50" cy="24" r="6"/></g><path d="M12 38V54H52V38" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="28" y="42" width="10" height="12" fill="currentColor"/></svg>',
-  "https://chi-papa.github.io/html-entity-symbol-converter/":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="15" fill="#111"/><g transform="translate(8.96,8.96) scale(0.72)"><g fill="none" stroke="#fff" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"><path d="M10 36V10H54V18"/><path d="M48.5 16.5L54 22L59.5 16.5"/><g transform="rotate(180 32 32)"><path d="M10 36V10H54V18"/><path d="M48.5 16.5L54 22L59.5 16.5"/></g></g><rect x="24" y="24" width="16" height="16" rx="2.5" fill="#fff"/></g></svg>',
-  "https://chi-papa.github.io/route-freight-simulator/":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="15" fill="#111"/><g transform="translate(6.4,6) scale(0.8)"><rect x="4" y="14" width="36" height="30" rx="2" fill="#fff"/><path d="M44 24H53L60 33V44H44Z" fill="#fff"/><path d="M47 27H52L55.5 32H47Z" fill="#111"/><g stroke="#111" stroke-width="3" fill="#fff"><circle cx="16" cy="47" r="7.5"/><circle cx="50" cy="47" r="7.5"/></g><circle cx="16" cy="47" r="2.2" fill="#111"/><circle cx="50" cy="47" r="2.2" fill="#111"/></g></svg>',
-  "https://chi-papa.github.io/price-simulator/":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#111111"/><g transform="rotate(-14 32 32)"><rect x="15" y="15" width="34" height="34" rx="4" fill="#ffffff"/><g fill="#111111"><path d="M21 20 H27.5 L32 27.5 L36.5 20 H43 L35 32.5 H29 Z"/><rect x="29" y="31" width="6" height="14"/><rect x="22" y="33.5" width="20" height="3.5"/><rect x="22" y="39.5" width="20" height="3.5"/></g></g></svg>',
-  "https://chi-papa.github.io/csv-batch-replacer/":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 6H38L50 18V58H14Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M38 6V18H50" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><g transform="translate(32,37) scale(0.6)" fill="currentColor"><circle cx="0" cy="-10" r="10"/><path d="M-9 -6H10C10 12 3 20 -9 24L-11 18C-4 14 -2 8 -2 0Z"/></g></svg>',
-  "https://chi-papa.github.io/local-image-compressor/":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="15" fill="#111"/><g transform="translate(6.4,6.4) scale(0.8)"><path d="M54 22H22A10 10 0 0 0 22 42H54" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g></svg>',
-  "https://chi-papa.github.io/table-layout-generator/":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="9" width="46" height="46" fill="none" stroke="currentColor" stroke-width="4"/><g fill="currentColor"><rect x="11" y="11" width="28" height="28"/><rect x="7" y="7" width="8" height="8"/><rect x="35" y="7" width="8" height="8"/><rect x="7" y="35" width="8" height="8"/><rect x="35" y="35" width="8" height="8"/></g></svg>',
-  "https://chi-papa.github.io/flexbox-generator/":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="15" fill="#111"/><g transform="translate(6.4,6.4) scale(0.8)" fill="#fff"><rect x="8" y="8" width="21" height="48"/><rect x="35" y="8" width="21" height="21"/><rect x="35" y="35" width="21" height="21"/></g></svg>',
-  "https://chi-papa.github.io/jan-qr-label-maker/":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#111111"/><g fill="#ffffff"><rect x="16" y="18" width="5" height="18"/><rect x="24" y="18" width="3" height="18"/><rect x="30" y="18" width="6" height="18"/><rect x="40" y="18" width="7" height="28" rx="3.5"/><circle cx="25" cy="42.5" r="4.5"/></g></svg>'
-};
+  const G = ["素材サイト", "自作ツール", "ジェネレータ", "マニュアル"];
+  const SC = ["写真", "イラスト", "アイコン・SVG", "配色", "CSS・動き", "Stella", "UI・ツール"];
+  /* -2: よく使う / -1: お気に入り / 1: 自作ツール / 0: 素材サイト / 2: ジェネレータ / 3: マニュアル */
+  const TAB_ORDER = [-2, -1, 1, 0, 2, 3];
+  const FREQUENT_LIMIT = 12;
 
-/* [カテゴリ, サブカテゴリ, タイトル, URL, サブテキスト(任意), ラベル(任意)] */
-var D=[
-[0,"写真","Unsplash","https://unsplash.com/ja","","商用可"],
-[0,"写真","Pexels","https://www.pexels.com/ja-jp/","","商用可"],
-[0,"写真","Pixabay","https://pixabay.com/ja/","","商用可"],
-[0,"写真","ぱくたそ","https://www.pakutaso.com/","","商用可"],
-[0,"写真","写真AC","https://www.photo-ac.com/","","商用可"],
-[0,"写真","FOODIES FEED","https://www.foodiesfeed.com/","","商用可"],
-[0,"写真","O-DAN","https://o-dan.net/ja/","横断検索（元サイト準拠）","条件付"],
-[0,"イラスト","いらすとや","https://www.irasutoya.com/","商用は点数制限あり","条件付"],
-[0,"イラスト","イラストAC","https://www.ac-illust.com/","","商用可"],
-[0,"イラスト","Shigureni Free Illust","https://www.shigureni.com/","","商用可"],
-[0,"イラスト","ちょうどいいイラスト","https://tyoudoii-illust.com/","","商用可"],
-[0,"イラスト","unDraw","https://undraw.co/illustrations","","商用可"],
-[0,"イラスト","PhotoshopVIP 素材一覧","https://photoshopvip.net/category/freebies","","各配布元"],
-[0,"イラスト","フリーイラスト124選","https://photoshopvip.net/115273","","各配布元"],
-[0,"アイコン・SVG","Heroicons","https://heroicons.com/","","商用可"],
-[0,"アイコン・SVG","Phosphor Icons","https://phosphoricons.com/","太さ違いが揃うアイコン","商用可"],
-[0,"アイコン・SVG","Font Awesome Free","https://fontawesome.com/search?o=r&m=free","種類が多くEC定番が揃う","商用可"],
-[0,"アイコン・SVG","Material Symbols","https://fonts.google.com/icons","Google・線の太さ調整可","商用可"],
-[0,"アイコン・SVG","Bootstrap Icons","https://icons.getbootstrap.com/","シンプルで軽量なSVG","商用可"],
-[0,"アイコン・SVG","Haikei","https://haikei.app/","","商用可"],
-[0,"アイコン・SVG","Hero Patterns","https://heropatterns.com/","","商用可"],
-[0,"アイコン・SVG","SVGurt","https://svgurt.com/#/","","商用可"],
-[0,"配色","Adobe Color","https://color.adobe.com/ja/"],
-[0,"配色","Coolors","https://coolors.co/"],
-[0,"配色","Colormind","http://colormind.io/"],
-[0,"配色","Khroma","https://www.khroma.co/"],
-[0,"配色","Color Hunt","https://colorhunt.co/"],
-[0,"配色","ColorDrop","https://colordrop.io/"],
-[0,"配色","Colorable","https://colorable.jxnblk.com/"],
-[0,"CSS・動き","Animista","https://animista.net/play/basic/slide/slide-bl"],
-[0,"CSS・動き","Animista 背景","https://animista.net/play/background"],
-[0,"CSS・動き","Epic Spinners","https://epic-spinners.epicmax.co/"],
-[0,"CSS・動き","Neumorphism.io","https://neumorphism.io/#e0e0e0"],
-[0,"CSS・動き","CSS Gradient","https://cssgradient.io/"],
-[0,"CSS・動き","Web Motion Catalog","https://web-motion-catalog.com/"],
-[0,"CSS・動き","Modulesss…","https://modulesss.com/"],
-[0,"CSS・動き","Spline","https://spline.design/"],
-[0,"Stella","Button Interaction","https://stella-create.co.jp/tools/css-button-interaction-studio/","","要確認"],
-[0,"Stella","Scroll Scene","https://stella-create.co.jp/tools/css-scroll-scene-studio/?scene=runner&fog=0.6","","要確認"],
-[0,"Stella","3D Gallery","https://stella-create.co.jp/tools/css-3d-gallery-studio/","","要確認"],
-[0,"Stella","WebGL Image Transition","https://stella-create.co.jp/tools/webgl-image-transition-studio/","","要確認"],
-[0,"Stella","Canvas Particle Image","https://stella-create.co.jp/tools/canvas-particle-image-studio/","","要確認"],
-[0,"Stella","Christmas Decoration","https://stella-create.co.jp/tools/christmas-decoration-studio/","","要確認"],
-[0,"Stella","Clamp Fluid Scale","https://stella-create.co.jp/tools/css-clamp-fluid-scale/","","要確認"],
-[0,"Stella","Backdrop Filter Lab","https://stella-create.co.jp/tools/css-backdrop-filter-lab/?preset=frost&blur=16&saturate=140&opacity=32&tint=light&scene=pattern&position=50","","要確認"],
-[0,"Stella","Image Focal Point Lab","https://stella-create.co.jp/tools/css-image-focal-point-lab/?x=65&y=56&fit=cover","","要確認"],
-[0,"UI・ツール","Google Fonts","https://fonts.google.com/","","商用可"],
-[0,"UI・ツール","UI Pocket","https://www.ui-pocket.com/mobile/apps"],
-[1,"","見積書作成ツール","https://chi-papa.github.io/miitsumori/","miitsumori"],
-[1,"","取引先メーカーリンク集","https://chi-papa.github.io/agri-links/","agri-links"],
-[1,"","配送荷物追跡ツール","https://chi-papa.github.io/multi-carrier-tracking/","multi-carrier-tracking"],
-[1,"","ECサイト用ページ制作ツール","https://chi-papa.github.io/ec-table-craft/","テーブルレイアウト生成（セル結合）"],
-[1,"","営業所クイック検索","https://chi-papa.github.io/carrier-office-search/","carrier-office-search"],
-[1,"","記号コード変換","https://chi-papa.github.io/html-entity-symbol-converter/","記号 → 数値文字参照"],
-[1,"","路線便 最安シミュレーター","https://chi-papa.github.io/route-freight-simulator/","九州（福岡）発 運賃比較"],
-[1,"","価格シミュレーター","https://chi-papa.github.io/price-simulator/","price-simulator"],
-[1,"","PIXELIA","https://chi-papa.github.io/PIXELIA/","画像・サムネイル制作エディタ"],
-[1,"","Nefuda","https://chi-papa.github.io/Nefuda/","値上げ漏れ・価格チェック"],
-[1,"","MONOC GRAPHIA","https://chi-papa.github.io/monoc-graphia/","ベクター・ラスター描画エディタ"],
-[1,"","csv-batch-replacer","https://chi-papa.github.io/csv-batch-replacer/","楽天RMS CSV一括置換ツール"],
-[2,"","テーブルレイアウト","https://chi-papa.github.io/table-layout-generator/","table-layout-generator","自作"],
-[2,"","フレックスボックス","https://chi-papa.github.io/flexbox-generator/","flexbox-generator","自作"],
-[2,"","画像圧縮","https://chi-papa.github.io/local-image-compressor/","local-image-compressor","自作"],
-[2,"","JAN & QR ラベル作成ツール","https://chi-papa.github.io/jan-qr-label-maker/","バーコード・QR A4印刷","自作"],
-[3,"","PX-M887F スキャン to メール設定","https://chi-papa.github.io/px-m887f-mail-setup/","EPSON 設定マニュアル"],
-[3,"","Outlook 受信設定ガイド","https://chi-papa.github.io/outlook-shared-mail-guide/","クラシック版 確認・統一"]
-];
-
-var byUrl = {};
-D.forEach(function(r) { byUrl[r[3]] = r; });
-
-var fav = {}, favOrder = [], recent = [];
-try { fav = JSON.parse(localStorage.getItem("fav") || "{}") || {}; } catch(e) { fav = {}; }
-try { favOrder = JSON.parse(localStorage.getItem("favOrder") || "[]") || []; } catch(e) { favOrder = []; }
-try { recent = JSON.parse(localStorage.getItem("recent") || "[]") || []; } catch(e) { recent = []; }
-if (!Array.isArray(favOrder)) favOrder = [];
-if (!Array.isArray(recent)) recent = [];
-
-function syncFavOrder() {
-  var catOrder = { 1: 0, 2: 1, 3: 2, 0: 3 };
-  var clean = favOrder.filter(function(u) { return !!fav[u] && !!byUrl[u]; });
-  var missing = D.filter(function(r) { return !!fav[r[3]] && clean.indexOf(r[3]) === -1; });
-  missing.sort(function(a, b) { return catOrder[a[0]] - catOrder[b[0]]; });
-  favOrder = clean.concat(missing.map(function(r) { return r[3]; }));
-}
-syncFavOrder();
-
-var g = favOrder.length > 0 ? -1 : 1;
-var s = 0;
-try {
-  var st = JSON.parse(localStorage.getItem("wb_state") || "null");
-  if (st && TAB_ORDER.indexOf(st.g) !== -1) g = st.g;
-  if (st && typeof st.s === "number" && st.s >= 0 && st.s < SC.length) s = st.s;
-} catch(e) {}
-
-function save() {
-  try {
-    localStorage.setItem("fav", JSON.stringify(fav));
-    localStorage.setItem("favOrder", JSON.stringify(favOrder));
-  } catch(e) {}
-}
-function saveState() {
-  try { localStorage.setItem("wb_state", JSON.stringify({ g: g, s: s })); } catch(e) {}
-}
-function saveRecent() {
-  try { localStorage.setItem("recent", JSON.stringify(recent)); } catch(e) {}
-}
-function recordVisit(url) {
-  recent = [url].concat(recent.filter(function(u) { return u !== url; })).slice(0, 5);
-  saveRecent();
-  drawRecent();
-}
-function host(u) { return u.replace(/^https?:\/\/(www\.)?/, "").split(/[\/?#]/)[0]; }
-function monogram(title) {
-  var ch = (title || "?").trim().charAt(0);
-  return /^[a-z]$/.test(ch) ? ch.toUpperCase() : ch;
-}
-
-function buildIconBox(r) {
-  var box = document.createElement("div");
-  box.className = "c-ico";
-  var custom = ITEM_ICONS[r[3]];
-
-  function setFallback() {
-    box.textContent = "";
-    var sp = document.createElement("span");
-    sp.className = "mono-ch";
-    sp.textContent = monogram(r[2]);
-    box.appendChild(sp);
-  }
-
-  if (custom) {
-    if (custom.charAt(0) === "<") {
-      box.innerHTML = custom;
-    } else {
-      var cimg = document.createElement("img");
-      cimg.className = "custom-img";
-      cimg.src = custom;
-      cimg.alt = "";
-      cimg.loading = "lazy";
-      cimg.decoding = "async";
-      cimg.onerror = setFallback;
-      box.appendChild(cimg);
-    }
-    return box;
-  }
-
-  /* 素材サイト（外部ドメイン）はファビコン自動取得 */
-  if (r[0] === 0) {
-    var img = document.createElement("img");
-    img.className = "fav";
-    img.src = "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(host(r[3])) + "&sz=64";
-    img.alt = "";
-    img.loading = "lazy";
-    img.decoding = "async";
-    img.onerror = setFallback;
-    box.appendChild(img);
-    return box;
-  }
-
-  /* 自作ツール等で未登録のものは頭文字モノグラム */
-  setFallback();
-  return box;
-}
-
-function copyUrl(url, btn) {
-  function done() {
-    btn.classList.add("copied");
-    btn.innerHTML = CHECK_ICO;
-    clearTimeout(btn._t);
-    btn._t = setTimeout(function() {
-      btn.classList.remove("copied");
-      btn.innerHTML = COPY_ICO;
-    }, 1300);
-  }
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(url).then(done).catch(fallback);
-  } else {
-    fallback();
-  }
-  function fallback() {
-    var ta = document.createElement("textarea");
-    ta.value = url;
-    ta.style.position = "fixed";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand("copy"); done(); } catch(e) {}
-    document.body.removeChild(ta);
-  }
-}
-
-/* Theme Control */
-var themeBtn = document.getElementById("themeBtn");
-function isDark() {
-  return document.documentElement.getAttribute("data-theme") === "dark";
-}
-function updateThemeIcon() {
-  themeBtn.innerHTML = isDark()
-    ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
-    : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-}
-function toggleTheme() {
-  var next = isDark() ? "ivory" : "dark";
-  if (next === "dark") document.documentElement.setAttribute("data-theme", "dark");
-  else document.documentElement.removeAttribute("data-theme");
-  try { localStorage.setItem("theme", next); } catch(e) {}
-  updateThemeIcon();
-}
-updateThemeIcon();
-themeBtn.onclick = toggleTheme;
-
-/* Recent Bar */
-function drawRecent() {
-  var box = document.getElementById("recent");
-  box.textContent = "";
-  var valid = recent.filter(function(u) { return !!byUrl[u]; });
-  if (!valid.length) {
-    box.classList.remove("show");
-    return;
-  }
-  box.classList.add("show");
-  var lbl = document.createElement("span");
-  lbl.className = "rec-lbl";
-  lbl.textContent = "RECENT";
-  box.appendChild(lbl);
-
-  valid.forEach(function(u) {
-    var r = byUrl[u];
-    var a = document.createElement("a");
-    a.className = "rec-item";
-    a.href = u;
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
-    a.title = r[2] + " — " + (r[4] || host(u));
-    a.innerHTML = '<span></span>';
-    a.firstChild.textContent = r[2];
-    a.addEventListener("click", function() { recordVisit(u); });
-    a.addEventListener("auxclick", function(ev) { if (ev.button === 1) recordVisit(u); });
-    box.appendChild(a);
-  });
-
-  var clr = document.createElement("button");
-  clr.type = "button";
-  clr.className = "rec-clr";
-  clr.textContent = "クリア";
-  clr.title = "最近使った履歴を消去";
-  clr.onclick = function() {
-    recent = [];
-    saveRecent();
-    drawRecent();
+  const PALETTES = {
+    "cat:1": ["#2d3250", "#424769", "#7077a1", "#f6b17a"],
+    "cat:2": ["#5c469c", "#7c65b8", "#b2a4ff", "#e8e3ff"],
+    "cat:3": ["#d96098", "#f38ba0", "#ffbcbc", "#ffe2e2"],
+    "sub:写真": ["#264653", "#2a9d8f", "#8ab17d", "#e9c46a"],
+    "sub:イラスト": ["#f4a261", "#e76f51", "#f6bd60", "#f7ede2"],
+    "sub:アイコン・SVG": ["#3a86ff", "#64dfdf", "#80ffdb", "#e0fbfc"],
+    "sub:配色": ["#ff595e", "#ffca3a", "#8ac926", "#1982c4"],
+    "sub:CSS・動き": ["#7209b7", "#b5179e", "#f72585", "#4cc9f0"],
+    "sub:Stella": ["#1d3557", "#457b9d", "#a8dadc", "#e63946"],
+    "sub:UI・ツール": ["#2b9348", "#55a630", "#80b918", "#bfd200"]
   };
-  box.appendChild(clr);
-}
+  const SUB_DOTS = {
+    "写真": "#2a9d8f",
+    "イラスト": "#f4a261",
+    "アイコン・SVG": "#3a86ff",
+    "配色": "multi",
+    "CSS・動き": "#b5179e",
+    "Stella": "#457b9d",
+    "UI・ツール": "#55a630"
+  };
 
-/* Main Render */
-var dragUrl = null;
+  const TAB_ICONS = {
+    "-2": '<svg class="tab-ico hot-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    "-1": '<svg class="tab-ico star-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+    "1": '<svg class="tab-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+    "0": '<svg class="tab-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+    "2": '<svg class="tab-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="7" x2="7" y2="7"/><line x1="13" y1="7" x2="21" y2="7"/><circle cx="10" cy="7" r="3"/><line x1="3" y1="17" x2="11" y2="17"/><line x1="17" y1="17" x2="21" y2="17"/><circle cx="14" cy="17" r="3"/></svg>',
+    "3": '<svg class="tab-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>'
+  };
 
-function draw() {
+  const COPY_ICO = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+  const CHECK_ICO = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+  const DISMISS_ICO = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+
+  /* 専用ロゴ辞書 */
+  const ITEM_ICONS = {
+    "https://chi-papa.github.io/PIXELIA/": '<svg viewBox="0 0 94 68" fill="currentColor" aria-hidden="true"><path d="M20 3H66A23.5 23.5 0 0 1 66 50H56V65H30V54H41V35H66A8.5 8.5 0 0 0 66 18H20Z"/><rect x="4" y="18" width="16" height="16"/><rect x="20" y="34" width="14" height="14"/><rect x="9" y="48" width="11" height="11"/></svg>',
+    "https://chi-papa.github.io/carrier-office-search/": "./img/cos.svg",
+    "https://chi-papa.github.io/Nefuda/": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="nefuda-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><circle cx="17" cy="17" r="3.500" fill="#000"/><polygon points="24,54 24,24 31,24 47,44 47,24 54,24 54,54 47,54 31,34 31,54" fill="#000"/></mask></defs><path d="M20 4H60V60H4V20Z" fill="currentColor" mask="url(#nefuda-cut)"/></svg>',
+    "https://chi-papa.github.io/miitsumori/": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="miitsumori-slot" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><line x1="30" y1="30" x2="54" y2="54" stroke="#000" stroke-width="13"/></mask></defs><path d="M29 4A25 25 0 1 0 29 54A25 25 0 1 0 29 4ZM29 16.500A12.500 12.500 0 1 1 29 41.500A12.500 12.500 0 1 1 29 16.500Z" fill="currentColor" fill-rule="evenodd" mask="url(#miitsumori-slot)"/><line x1="38" y1="38" x2="59" y2="59" stroke="currentColor" stroke-width="8" stroke-linecap="butt"/></svg>',
+    "https://chi-papa.github.io/monoc-graphia/": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#111214"/><rect x="139" y="139" width="234" height="234" fill="none" stroke="#EAECEF" stroke-width="22"/><path d="M 184 328 V 184 H 207 L 256 264 L 305 184 H 328 V 328 H 306 V 224.5 L 256 306.1 L 206 224.5 V 328 Z" fill="#EAECEF"/></svg>',
+    "https://chi-papa.github.io/agri-links/": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="agri-holes" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><g fill="#000"><circle cx="12" cy="14" r="3"/><circle cx="12" cy="50" r="3"/><circle cx="32" cy="38" r="3"/><circle cx="52" cy="14" r="3"/><circle cx="52" cy="50" r="3"/></g></mask></defs><g mask="url(#agri-holes)"><path d="M12 50V14L32 38L52 14V50" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><g fill="currentColor"><circle cx="12" cy="14" r="7.5"/><circle cx="12" cy="50" r="7.5"/><circle cx="32" cy="38" r="7.5"/><circle cx="52" cy="14" r="7.5"/><circle cx="52" cy="50" r="7.5"/></g></g></svg>',
+    "https://chi-papa.github.io/multi-carrier-tracking/": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"><g fill="currentColor"><path d="M 146 178 L 88 148 Q 76 142 88 136 L 233 60 Q 256 48 279 60 L 326 84 Z"/><path d="M 190 201 L 370 107 L 424 135 Q 436 141 424 147 L 279 224 Q 256 236 233 224 Z"/><path d="M 64 177 Q 64 163 76 169 L 130 197 L 130 271 L 174 294 L 174 220 L 225 247 Q 246 258 246 282 L 246 441 Q 246 455 234 449 L 85 371 Q 64 360 64 336 Z"/><path d="M 266 282 Q 266 258 287 247 L 436 169 Q 448 163 448 177 L 448 336 Q 448 360 427 371 L 278 449 Q 266 455 266 441 Z"/></g></svg>',
+    "https://chi-papa.github.io/ec-table-craft/": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="48" height="14" rx="3" fill="currentColor"/><g fill="currentColor"><circle cx="14" cy="24" r="6"/><circle cx="26" cy="24" r="6"/><circle cx="38" cy="24" r="6"/><circle cx="50" cy="24" r="6"/></g><path d="M12 38V54H52V38" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="28" y="42" width="10" height="12" fill="currentColor"/></svg>',
+    "https://chi-papa.github.io/html-entity-symbol-converter/": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="15" fill="#111"/><g transform="translate(8.96,8.96) scale(0.72)"><g fill="none" stroke="#fff" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"><path d="M10 36V10H54V18"/><path d="M48.5 16.5L54 22L59.5 16.5"/><g transform="rotate(180 32 32)"><path d="M10 36V10H54V18"/><path d="M48.5 16.5L54 22L59.5 16.5"/></g></g><rect x="24" y="24" width="16" height="16" rx="2.5" fill="#fff"/></g></svg>',
+    "https://chi-papa.github.io/route-freight-simulator/": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="15" fill="#111"/><g transform="translate(6.4,6) scale(0.8)"><rect x="4" y="14" width="36" height="30" rx="2" fill="#fff"/><path d="M44 24H53L60 33V44H44Z" fill="#fff"/><path d="M47 27H52L55.5 32H47Z" fill="#111"/><g stroke="#111" stroke-width="3" fill="#fff"><circle cx="16" cy="47" r="7.5"/><circle cx="50" cy="47" r="7.5"/></g><circle cx="16" cy="47" r="2.2" fill="#111"/><circle cx="50" cy="47" r="2.2" fill="#111"/></g></svg>',
+    "https://chi-papa.github.io/price-simulator/": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#111111"/><g transform="rotate(-14 32 32)"><rect x="15" y="15" width="34" height="34" rx="4" fill="#ffffff"/><g fill="#111111"><path d="M21 20 H27.5 L32 27.5 L36.5 20 H43 L35 32.5 H29 Z"/><rect x="29" y="31" width="6" height="14"/><rect x="22" y="33.5" width="20" height="3.5"/><rect x="22" y="39.5" width="20" height="3.5"/></g></g></svg>',
+    "https://chi-papa.github.io/csv-batch-replacer/": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 6H38L50 18V58H14Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M38 6V18H50" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><g transform="translate(32,37) scale(0.6)" fill="currentColor"><circle cx="0" cy="-10" r="10"/><path d="M-9 -6H10C10 12 3 20 -9 24L-11 18C-4 14 -2 8 -2 0Z"/></g></svg>',
+    "https://chi-papa.github.io/local-image-compressor/": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="15" fill="#111"/><g transform="translate(6.4,6.4) scale(0.8)"><path d="M54 22H22A10 10 0 0 0 22 42H54" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g></svg>',
+    "https://chi-papa.github.io/table-layout-generator/": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="9" width="46" height="46" fill="none" stroke="currentColor" stroke-width="4"/><g fill="currentColor"><rect x="11" y="11" width="28" height="28"/><rect x="7" y="7" width="8" height="8"/><rect x="35" y="7" width="8" height="8"/><rect x="7" y="35" width="8" height="8"/><rect x="35" y="35" width="8" height="8"/></g></svg>',
+    "https://chi-papa.github.io/flexbox-generator/": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="15" fill="#111"/><g transform="translate(6.4,6.4) scale(0.8)" fill="#fff"><rect x="8" y="8" width="21" height="48"/><rect x="35" y="8" width="21" height="21"/><rect x="35" y="35" width="21" height="21"/></g></svg>',
+    "https://chi-papa.github.io/jan-qr-label-maker/": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#111111"/><g fill="#ffffff"><rect x="16" y="18" width="5" height="18"/><rect x="24" y="18" width="3" height="18"/><rect x="30" y="18" width="6" height="18"/><rect x="40" y="18" width="7" height="28" rx="3.5"/><circle cx="25" cy="42.5" r="4.5"/></g></svg>'
+  };
+
+  /* [カテゴリ, サブカテゴリ, タイトル, URL, サブテキスト(任意), ラベル(任意)] */
+  const D = [
+    [0,"写真","Unsplash","https://unsplash.com/ja","","商用可"],
+    [0,"写真","Pexels","https://www.pexels.com/ja-jp/","","商用可"],
+    [0,"写真","Pixabay","https://pixabay.com/ja/","","商用可"],
+    [0,"写真","ぱくたそ","https://www.pakutaso.com/","","商用可"],
+    [0,"写真","写真AC","https://www.photo-ac.com/","","商用可"],
+    [0,"写真","FOODIES FEED","https://www.foodiesfeed.com/","","商用可"],
+    [0,"写真","O-DAN","https://o-dan.net/ja/","横断検索（元サイト準拠）","条件付"],
+    [0,"イラスト","いらすとや","https://www.irasutoya.com/","商用は点数制限あり","条件付"],
+    [0,"イラスト","イラストAC","https://www.ac-illust.com/","","商用可"],
+    [0,"イラスト","Shigureni Free Illust","https://www.shigureni.com/","","商用可"],
+    [0,"イラスト","ちょうどいいイラスト","https://tyoudoii-illust.com/","","商用可"],
+    [0,"イラスト","unDraw","https://undraw.co/illustrations","","商用可"],
+    [0,"イラスト","PhotoshopVIP 素材一覧","https://photoshopvip.net/category/freebies","","各配布元"],
+    [0,"イラスト","フリーイラスト124選","https://photoshopvip.net/115273","","各配布元"],
+    [0,"アイコン・SVG","Heroicons","https://heroicons.com/","","商用可"],
+    [0,"アイコン・SVG","Phosphor Icons","https://phosphoricons.com/","太さ違いが揃うアイコン","商用可"],
+    [0,"アイコン・SVG","Font Awesome Free","https://fontawesome.com/search?o=r&m=free","種類が多くEC定番が揃う","商用可"],
+    [0,"アイコン・SVG","Material Symbols","https://fonts.google.com/icons","Google・線の太さ調整可","商用可"],
+    [0,"アイコン・SVG","Bootstrap Icons","https://icons.getbootstrap.com/","シンプルで軽量なSVG","商用可"],
+    [0,"アイコン・SVG","Haikei","https://haikei.app/","","商用可"],
+    [0,"アイコン・SVG","Hero Patterns","https://heropatterns.com/","","商用可"],
+    [0,"アイコン・SVG","SVGurt","https://svgurt.com/#/","","商用可"],
+    [0,"配色","Adobe Color","https://color.adobe.com/ja/"],
+    [0,"配色","Coolors","https://coolors.co/"],
+    [0,"配色","Colormind","http://colormind.io/"],
+    [0,"配色","Khroma","https://www.khroma.co/"],
+    [0,"配色","Color Hunt","https://colorhunt.co/"],
+    [0,"配色","ColorDrop","https://colordrop.io/"],
+    [0,"配色","Colorable","https://colorable.jxnblk.com/"],
+    [0,"CSS・動き","Animista","https://animista.net/play/basic/slide/slide-bl"],
+    [0,"CSS・動き","Animista 背景","https://animista.net/play/background"],
+    [0,"CSS・動き","Epic Spinners","https://epic-spinners.epicmax.co/"],
+    [0,"CSS・動き","Neumorphism.io","https://neumorphism.io/#e0e0e0"],
+    [0,"CSS・動き","CSS Gradient","https://cssgradient.io/"],
+    [0,"CSS・動き","Web Motion Catalog","https://web-motion-catalog.com/"],
+    [0,"CSS・動き","Modulesss…","https://modulesss.com/"],
+    [0,"CSS・動き","Spline","https://spline.design/"],
+    [0,"Stella","Button Interaction","https://stella-create.co.jp/tools/css-button-interaction-studio/","","要確認"],
+    [0,"Stella","Scroll Scene","https://stella-create.co.jp/tools/css-scroll-scene-studio/?scene=runner&fog=0.6","","要確認"],
+    [0,"Stella","3D Gallery","https://stella-create.co.jp/tools/css-3d-gallery-studio/","","要確認"],
+    [0,"Stella","WebGL Image Transition","https://stella-create.co.jp/tools/webgl-image-transition-studio/","","要確認"],
+    [0,"Stella","Canvas Particle Image","https://stella-create.co.jp/tools/canvas-particle-image-studio/","","要確認"],
+    [0,"Stella","Christmas Decoration","https://stella-create.co.jp/tools/christmas-decoration-studio/","","要確認"],
+    [0,"Stella","Clamp Fluid Scale","https://stella-create.co.jp/tools/css-clamp-fluid-scale/","","要確認"],
+    [0,"Stella","Backdrop Filter Lab","https://stella-create.co.jp/tools/css-backdrop-filter-lab/?preset=frost&blur=16&saturate=140&opacity=32&tint=light&scene=pattern&position=50","","要確認"],
+    [0,"Stella","Image Focal Point Lab","https://stella-create.co.jp/tools/css-image-focal-point-lab/?x=65&y=56&fit=cover","","要確認"],
+    [0,"UI・ツール","Google Fonts","https://fonts.google.com/","","商用可"],
+    [0,"UI・ツール","UI Pocket","https://www.ui-pocket.com/mobile/apps"],
+    [1,"","見積書作成ツール","https://chi-papa.github.io/miitsumori/","miitsumori"],
+    [1,"","取引先メーカーリンク集","https://chi-papa.github.io/agri-links/","agri-links"],
+    [1,"","配送荷物追跡ツール","https://chi-papa.github.io/multi-carrier-tracking/","multi-carrier-tracking"],
+    [1,"","ECサイト用ページ制作ツール","https://chi-papa.github.io/ec-table-craft/","テーブルレイアウト生成（セル結合）"],
+    [1,"","営業所クイック検索","https://chi-papa.github.io/carrier-office-search/","carrier-office-search"],
+    [1,"","記号コード変換","https://chi-papa.github.io/html-entity-symbol-converter/","記号 → 数値文字参照"],
+    [1,"","路線便 最安シミュレーター","https://chi-papa.github.io/route-freight-simulator/","九州（福岡）発 運賃比較"],
+    [1,"","価格シミュレーター","https://chi-papa.github.io/price-simulator/","price-simulator"],
+    [1,"","PIXELIA","https://chi-papa.github.io/PIXELIA/","画像・サムネイル制作エディタ"],
+    [1,"","Nefuda","https://chi-papa.github.io/Nefuda/","値上げ漏れ・価格チェック"],
+    [1,"","MONOC GRAPHIA","https://chi-papa.github.io/monoc-graphia/","ベクター・ラスター描画エディタ"],
+    [1,"","csv-batch-replacer","https://chi-papa.github.io/csv-batch-replacer/","楽天RMS CSV一括置換ツール"],
+    [2,"","テーブルレイアウト","https://chi-papa.github.io/table-layout-generator/","table-layout-generator","自作"],
+    [2,"","フレックスボックス","https://chi-papa.github.io/flexbox-generator/","flexbox-generator","自作"],
+    [2,"","画像圧縮","https://chi-papa.github.io/local-image-compressor/","local-image-compressor","自作"],
+    [2,"","JAN & QR ラベル作成ツール","https://chi-papa.github.io/jan-qr-label-maker/","バーコード・QR A4印刷","自作"],
+    [3,"","PX-M887F スキャン to メール設定","https://chi-papa.github.io/px-m887f-mail-setup/","EPSON 設定マニュアル"],
+    [3,"","Outlook 受信設定ガイド","https://chi-papa.github.io/outlook-shared-mail-guide/","クラシック版 確認・統一"]
+  ];
+
+  /* Helpers */
+  const host = (u) => u.replace(/^https?:\/\/(www\.)?/, "").split(/[\/?#]/)[0];
+  const foldKana = (str) => String(str || "").toLowerCase().replace(/[\u30a1-\u30f6]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
+  const normalizeText = (str) => foldKana(String(str || "").normalize("NFKC"));
+  const monogram = (title) => {
+    const ch = (title || "?").trim().charAt(0);
+    return /^[a-z]$/.test(ch) ? ch.toUpperCase() : ch;
+  };
+  const readJSON = (key, fallback) => {
+    try {
+      const v = JSON.parse(localStorage.getItem(key) || "null");
+      return v !== null ? v : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  };
+  const writeJSON = (key, val) => {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  };
+  const getPalette = (item) => {
+    if (item.cat === 0 && PALETTES["sub:" + item.sub]) return PALETTES["sub:" + item.sub];
+    return PALETTES["cat:" + item.cat] || ["#2d3250", "#424769", "#7077a1", "#f6b17a"];
+  };
+
+  /* Data Model */
+  const ITEMS = D.map(([cat, sub, title, url, desc = "", tag = ""]) => ({
+    cat,
+    sub,
+    title,
+    url,
+    desc,
+    tag,
+    host: host(url),
+    searchKey: normalizeText([title, desc, url, G[cat] || "", sub, tag].join(" "))
+  }));
+  const byUrl = Object.fromEntries(ITEMS.map((item) => [item.url, item]));
+
+  /* State */
+  let fav = readJSON("fav", {});
+  if (!fav || typeof fav !== "object" || Array.isArray(fav)) fav = {};
+  let favOrder = readJSON("favOrder", []);
+  if (!Array.isArray(favOrder)) favOrder = [];
+  let recent = readJSON("recent", []);
+  if (!Array.isArray(recent)) recent = [];
+  let usage = readJSON("wb_usage", {});
+  if (!usage || typeof usage !== "object" || Array.isArray(usage)) usage = {};
+
+  const prefs = readJSON("wb_prefs", { startFrequent: true });
+  let startFrequent = prefs && typeof prefs.startFrequent === "boolean" ? prefs.startFrequent : true;
+
+  const getUsageCount = (url) => {
+    const rec = usage[url];
+    return rec && typeof rec.count === "number" ? rec.count : 0;
+  };
+  const getUsageLast = (url) => {
+    const rec = usage[url];
+    return rec && typeof rec.last === "number" ? rec.last : 0;
+  };
+
+  /* 利用回数順の「よく使う」リストを取得（初回0件時はお気に入り→自作ツールを自動補完） */
+  const getFrequentItems = () => {
+    const tracked = ITEMS
+      .filter((item) => getUsageCount(item.url) > 0)
+      .sort((a, b) => {
+        const diff = getUsageCount(b.url) - getUsageCount(a.url);
+        if (diff !== 0) return diff;
+        return getUsageLast(b.url) - getUsageLast(a.url);
+      })
+      .slice(0, FREQUENT_LIMIT);
+
+    if (tracked.length > 0) return { items: tracked, isFallback: false };
+
+    const seed = favOrder.map((u) => byUrl[u]).filter(Boolean);
+    if (seed.length > 0) return { items: seed.slice(0, FREQUENT_LIMIT), isFallback: true };
+
+    return {
+      items: ITEMS.filter((item) => item.cat === 1).slice(0, 8),
+      isFallback: true
+    };
+  };
+
+  const syncFavOrder = () => {
+    const catOrder = { 1: 0, 2: 1, 3: 2, 0: 3 };
+    const seen = new Set();
+    const clean = favOrder.filter((u) => {
+      if (!fav[u] || !byUrl[u] || seen.has(u)) return false;
+      seen.add(u);
+      return true;
+    });
+    const missing = ITEMS
+      .filter((item) => fav[item.url] && !seen.has(item.url))
+      .sort((a, b) => catOrder[a.cat] - catOrder[b.cat])
+      .map((item) => item.url);
+    favOrder = clean.concat(missing);
+  };
   syncFavOrder();
-  saveState();
 
-  var top = document.getElementById("top");
-  top.textContent = "";
-  TAB_ORDER.forEach(function(i, idx) {
-    var k = i === -1
-      ? favOrder.length
-      : D.filter(function(r) { return r[0] === i; }).length;
-    var b = document.createElement("button");
-    b.type = "button";
-    b.setAttribute("role", "tab");
-    b.setAttribute("aria-selected", i === g);
-    b.title = (i === -1 ? "お気に入り" : G[i]) + " (キー: " + (idx + 1) + ")";
-    b.innerHTML = TAB_ICONS[String(i)] + (i === -1 ? "お気に入り" : G[i]) +
-      '<span class="num">' + String(k).padStart(2, "0") + '</span>';
-    b.onclick = function() { g = i; draw(); };
-    top.appendChild(b);
-  });
+  let g = -2; // 起動時デフォルトは「よく使う」
+  let s = -1;
+  const savedState = readJSON("wb_state", null);
+  if (!startFrequent && savedState) {
+    if (TAB_ORDER.includes(savedState.g)) g = savedState.g;
+    if (typeof savedState.s === "number" && savedState.s >= -1 && savedState.s < SC.length) s = savedState.s;
+  }
 
-  drawRecent();
+  let query = "";
+  let lastRows = [];
+  let dragUrl = null;
+  let toastTimer = null;
 
-  var sub = document.getElementById("sub");
-  sub.textContent = "";
-  sub.style.display = g === 0 ? "flex" : "none";
-  if (g === 0) {
-    SC.forEach(function(c, i) {
-      var n = D.filter(function(r) { return r[0] === 0 && r[1] === c; }).length;
-      var b = document.createElement("button");
+  /* DOM Refs */
+  const $sidebar = document.getElementById("sidebar");
+  const $top = document.getElementById("top");
+  const $sub = document.getElementById("sub");
+  const $recent = document.getElementById("recent");
+  const $feedTitle = document.getElementById("feedTitle");
+  const $feedSub = document.getElementById("feedSub");
+  const $feedRight = document.getElementById("feedRight");
+  const $list = document.getElementById("list");
+  const $q = document.getElementById("q");
+  const $qClr = document.getElementById("qClr");
+  const $searchWrap = document.getElementById("searchWrap");
+  const $favJumpBtn = document.getElementById("favJumpBtn");
+  const $favBadge = document.getElementById("favBadge");
+  const $themeBtn = document.getElementById("themeBtn");
+  const $toast = document.getElementById("toast");
+  const $themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  const saveFav = () => { writeJSON("fav", fav); writeJSON("favOrder", favOrder); };
+  const saveState = () => writeJSON("wb_state", { g, s });
+  const saveRecent = () => writeJSON("recent", recent);
+  const saveUsage = () => writeJSON("wb_usage", usage);
+  const savePrefs = () => writeJSON("wb_prefs", { startFrequent });
+
+  const showToast = (msg) => {
+    $toast.textContent = msg;
+    $toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => $toast.classList.remove("show"), 1800);
+  };
+
+  /* Focus First Card Helper */
+  const focusFirstCard = () => {
+    const first = $list.querySelector("a.c-link");
+    if (first) first.focus({ preventScroll: true });
+  };
+
+  /* Grid Arrow Navigation between Cards */
+  const getGridColumns = () => {
+    const cols = getComputedStyle($list).gridTemplateColumns;
+    if (!cols || cols === "none") return 1;
+    return Math.max(1, cols.trim().split(/\s+/).length);
+  };
+  const focusCardByIndex = (idx) => {
+    const links = $list.querySelectorAll("a.c-link");
+    if (!links.length) return;
+    const clamped = Math.max(0, Math.min(links.length - 1, idx));
+    links[clamped].focus();
+  };
+
+  /* Theme Control */
+  const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
+  const updateThemeUI = () => {
+    const dark = isDark();
+    $themeBtn.innerHTML = dark
+      ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
+      : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    if ($themeMeta) $themeMeta.setAttribute("content", dark ? "#121212" : "#ffffff");
+  };
+  const setTheme = (mode) => {
+    if (mode === "dark") document.documentElement.setAttribute("data-theme", "dark");
+    else document.documentElement.removeAttribute("data-theme");
+    try { localStorage.setItem("theme", mode); } catch (e) {}
+    updateThemeUI();
+  };
+  const toggleTheme = () => setTheme(isDark() ? "light" : "dark");
+  updateThemeUI();
+  $themeBtn.onclick = toggleTheme;
+
+  document.getElementById("brandHome").onclick = () => {
+    query = "";
+    $q.value = "";
+    $searchWrap.classList.remove("has-val");
+    g = -2;
+    draw();
+    focusFirstCard();
+  };
+  $favJumpBtn.onclick = () => {
+    query = "";
+    $q.value = "";
+    $searchWrap.classList.remove("has-val");
+    g = -1;
+    draw();
+  };
+
+  /* Visit History & Usage Counter */
+  const recordVisit = (url) => {
+    recent = [url, ...recent.filter((u) => u !== url)].slice(0, 5);
+    const prev = usage[url] && typeof usage[url].count === "number" ? usage[url].count : 0;
+    usage[url] = { count: prev + 1, last: Date.now() };
+    saveRecent();
+    saveUsage();
+    drawRecent();
+    /* 「よく使う」表示中なら回数・並び順を即座に更新（タブ切替後の戻りで最新化） */
+    if (g === -2 && !query.trim()) draw();
+    else updateTopCounts();
+  };
+
+  /* Highlight Helper */
+  const appendHighlighted = (el, text, terms) => {
+    if (!terms.length || !text) {
+      el.textContent = text;
+      return;
+    }
+    const folded = foldKana(text);
+    const ranges = [];
+    for (const term of terms) {
+      if (!term) continue;
+      let start = 0;
+      while (true) {
+        const idx = folded.indexOf(term, start);
+        if (idx === -1) break;
+        ranges.push([idx, idx + term.length]);
+        start = idx + term.length;
+      }
+    }
+    if (!ranges.length) {
+      el.textContent = text;
+      return;
+    }
+    ranges.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+    const merged = [ranges[0]];
+    for (let i = 1; i < ranges.length; i++) {
+      const prev = merged[merged.length - 1];
+      if (ranges[i][0] <= prev[1]) prev[1] = Math.max(prev[1], ranges[i][1]);
+      else merged.push(ranges[i]);
+    }
+    let pos = 0;
+    for (const [sIdx, eIdx] of merged) {
+      if (sIdx > pos) el.appendChild(document.createTextNode(text.slice(pos, sIdx)));
+      const mark = document.createElement("mark");
+      mark.textContent = text.slice(sIdx, eIdx);
+      el.appendChild(mark);
+      pos = eIdx;
+    }
+    if (pos < text.length) el.appendChild(document.createTextNode(text.slice(pos)));
+  };
+
+  /* Icon Box */
+  const buildIconBox = (item) => {
+    const box = document.createElement("div");
+    box.className = "c-ico";
+    const setFallback = () => {
+      box.textContent = "";
+      const sp = document.createElement("span");
+      sp.className = "mono-ch";
+      sp.textContent = monogram(item.title);
+      box.appendChild(sp);
+    };
+    const custom = ITEM_ICONS[item.url];
+    if (custom) {
+      if (custom.startsWith("<")) {
+        box.innerHTML = custom;
+      } else {
+        const img = document.createElement("img");
+        img.className = "custom-img";
+        img.src = custom;
+        img.alt = "";
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.onerror = setFallback;
+        box.appendChild(img);
+      }
+      return box;
+    }
+    if (item.cat === 0) {
+      const img = document.createElement("img");
+      img.className = "fav";
+      img.src = "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(item.host) + "&sz=64";
+      img.alt = "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.onerror = setFallback;
+      box.appendChild(img);
+      return box;
+    }
+    setFallback();
+    return box;
+  };
+
+  /* Clipboard Copy */
+  const copyUrl = (url, btn) => {
+    const done = () => {
+      btn.classList.add("copied");
+      btn.innerHTML = CHECK_ICO + "<span>Copied</span>";
+      showToast("URLをコピーしました");
+      clearTimeout(btn._t);
+      btn._t = setTimeout(() => {
+        btn.classList.remove("copied");
+        btn.innerHTML = COPY_ICO + "<span>Copy</span>";
+      }, 1300);
+    };
+    const fallback = () => {
+      const ta = document.createElement("textarea");
+      ta.value = url;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  };
+
+  /* Recent Bar */
+  const drawRecent = () => {
+    $recent.textContent = "";
+    const valid = recent.filter((u) => !!byUrl[u]);
+    if (!valid.length) {
+      $recent.classList.remove("show");
+      return;
+    }
+    $recent.classList.add("show");
+    const lbl = document.createElement("span");
+    lbl.className = "rec-lbl";
+    lbl.textContent = "Recent";
+    $recent.appendChild(lbl);
+
+    valid.forEach((u) => {
+      const item = byUrl[u];
+      const a = document.createElement("a");
+      a.className = "rec-item";
+      a.href = u;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.title = item.title + " — " + (item.desc || item.host);
+      const sp = document.createElement("span");
+      sp.textContent = item.title;
+      a.appendChild(sp);
+      a.addEventListener("click", () => recordVisit(u));
+      a.addEventListener("auxclick", (ev) => { if (ev.button === 1) recordVisit(u); });
+      $recent.appendChild(a);
+    });
+
+    const clr = document.createElement("button");
+    clr.type = "button";
+    clr.className = "rec-clr";
+    clr.textContent = "クリア";
+    clr.title = "最近使った履歴を消去";
+    clr.onclick = () => {
+      recent = [];
+      saveRecent();
+      drawRecent();
+      showToast("最近の履歴をクリアしました");
+    };
+    $recent.appendChild(clr);
+  };
+
+  const clearSearch = (focusInput = false) => {
+    query = "";
+    $q.value = "";
+    $searchWrap.classList.remove("has-val");
+    draw();
+    if (focusInput) $q.focus();
+  };
+
+  const moveFav = (url, delta, restoreFocus = false) => {
+    const from = favOrder.indexOf(url);
+    const to = from + delta;
+    if (from === -1 || to < 0 || to >= favOrder.length) return;
+    favOrder.splice(from, 1);
+    favOrder.splice(to, 0, url);
+    saveFav();
+    draw();
+    if (restoreFocus) {
+      const target = $list.querySelector(`article[data-url="${CSS.escape(url)}"] a.c-link`);
+      if (target) target.focus();
+    }
+  };
+
+  const updateTopCounts = () => {
+    const freqCount = ITEMS.filter((it) => getUsageCount(it.url) > 0).length;
+    const freqNum = $top.querySelector('[data-cat="-2"] .num');
+    if (freqNum) freqNum.textContent = String(Math.min(freqCount, FREQUENT_LIMIT));
+  };
+
+  /* Main Render */
+  const draw = () => {
+    syncFavOrder();
+    saveState();
+
+    const trimmed = query.trim();
+    const isSearching = trimmed.length > 0;
+    const normTerms = isSearching ? normalizeText(trimmed).split(/\s+/).filter(Boolean) : [];
+    const hlTerms = isSearching ? foldKana(trimmed).split(/\s+/).filter(Boolean) : [];
+    const freqResult = getFrequentItems();
+    const trackedCount = ITEMS.filter((it) => getUsageCount(it.url) > 0).length;
+
+    /* Header Saved Badge */
+    $favBadge.textContent = String(favOrder.length);
+    $favJumpBtn.classList.toggle("active", !isSearching && g === -1);
+
+    /* Sidebar: Main Collections */
+    $sidebar.classList.toggle("searching", isSearching);
+    $top.textContent = "";
+    const TAB_NAMES = { "-2": "よく使う", "-1": "お気に入り" };
+    TAB_ORDER.forEach((catId, idx) => {
+      const count = catId === -2
+        ? Math.min(trackedCount, FREQUENT_LIMIT)
+        : (catId === -1 ? favOrder.length : ITEMS.filter((it) => it.cat === catId).length);
+      const b = document.createElement("button");
       b.type = "button";
-      b.setAttribute("aria-selected", i === s);
-      b.innerHTML = c + '<span class="snum">' + n + '</span>';
-      b.onclick = function() { s = i; draw(); };
-      sub.appendChild(b);
+      b.className = "nav-btn";
+      b.dataset.cat = String(catId);
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", String(catId === g && (catId !== 0 || s === -1)));
+      const labelText = TAB_NAMES[String(catId)] || G[catId];
+      b.title = labelText + " (キー: " + (idx + 1) + ")";
+      b.innerHTML = TAB_ICONS[String(catId)];
+      const lbl = document.createElement("span");
+      lbl.className = "lbl";
+      lbl.textContent = labelText;
+      const num = document.createElement("span");
+      num.className = "num";
+      num.textContent = String(count);
+      b.appendChild(lbl);
+      b.appendChild(num);
+      b.onclick = () => {
+        if (isSearching) {
+          query = "";
+          $q.value = "";
+          $searchWrap.classList.remove("has-val");
+        }
+        g = catId;
+        if (catId === 0) s = -1;
+        draw();
+      };
+      $top.appendChild(b);
     });
-  }
 
-  var rows;
-  if (g === -1) {
-    rows = favOrder.map(function(u) { return byUrl[u]; }).filter(Boolean);
-  } else {
-    rows = D.filter(function(r) {
-      if (r[0] !== g) return false;
-      if (g !== 0) return true;
-      return r[1] === SC[s];
+    /* Sidebar: Asset Subcategories */
+    $sub.textContent = "";
+    SC.forEach((label, idx) => {
+      const count = ITEMS.filter((it) => it.cat === 0 && it.sub === label).length;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "nav-btn";
+      b.setAttribute("aria-selected", String(g === 0 && s === idx));
+      const dot = document.createElement("span");
+      const dotVal = SUB_DOTS[label];
+      dot.className = "swatch-dot" + (dotVal === "multi" ? " multi" : "");
+      if (dotVal && dotVal !== "multi") dot.style.setProperty("--dot", dotVal);
+      const lbl = document.createElement("span");
+      lbl.className = "lbl";
+      lbl.textContent = label;
+      const num = document.createElement("span");
+      num.className = "num";
+      num.textContent = String(count);
+      b.appendChild(dot);
+      b.appendChild(lbl);
+      b.appendChild(num);
+      b.onclick = () => {
+        if (isSearching) {
+          query = "";
+          $q.value = "";
+          $searchWrap.classList.remove("has-val");
+        }
+        g = 0;
+        s = idx;
+        draw();
+      };
+      $sub.appendChild(b);
     });
-    rows.sort(function(a, b) { return (fav[b[3]] ? 1 : 0) - (fav[a[3]] ? 1 : 0); });
-  }
 
-  var metaText = String(rows.length).padStart(2, "0") + " ITEMS";
-  if (g === 0) metaText += " — " + SC[s];
-  else if (g === -1) metaText += rows.length > 1 ? " — DRAG TO REORDER" : " — FAVORITES";
-  document.getElementById("cnt").textContent = metaText;
+    drawRecent();
 
-  var m = document.getElementById("list");
-  m.textContent = "";
-  if (!rows.length) {
-    var e = document.createElement("div");
-    e.className = "e";
-    e.textContent = "各カードの ☆ をクリックすると、ここに全カテゴリのお気に入りが集約されます";
-    m.appendChild(e);
-    return;
-  }
+    /* Filter Rows */
+    let rows;
+    if (isSearching) {
+      rows = ITEMS.filter((item) => normTerms.every((t) => item.searchKey.includes(t)));
+      rows.sort((a, b) => {
+        const uDiff = getUsageCount(b.url) - getUsageCount(a.url);
+        if (uDiff !== 0) return uDiff;
+        return (fav[b.url] ? 1 : 0) - (fav[a.url] ? 1 : 0);
+      });
+    } else if (g === -2) {
+      rows = freqResult.items;
+    } else if (g === -1) {
+      rows = favOrder.map((u) => byUrl[u]).filter(Boolean);
+    } else {
+      rows = ITEMS.filter((item) => {
+        if (item.cat !== g) return false;
+        if (g !== 0 || s === -1) return true;
+        return item.sub === SC[s];
+      });
+      rows.sort((a, b) => (fav[b.url] ? 1 : 0) - (fav[a.url] ? 1 : 0));
+    }
+    lastRows = rows;
 
-  rows.forEach(function(r, idx) {
-    var isFav = !!fav[r[3]];
-    var d = document.createElement("article");
-    d.className = "c" + (isFav ? " f" : "");
+    /* Feed Title & Right Controls */
+    $feedTitle.textContent = "";
+    $feedSub.textContent = "";
+    $feedRight.textContent = "";
 
-    if (g === -1) {
-      d.draggable = true;
-      d.addEventListener("dragstart", function(ev) {
-        dragUrl = r[3];
-        d.classList.add("dragging");
-        ev.dataTransfer.effectAllowed = "move";
-        try { ev.dataTransfer.setData("text/plain", r[3]); } catch(err) {}
-      });
-      d.addEventListener("dragend", function() {
-        dragUrl = null;
-        d.classList.remove("dragging");
-        document.querySelectorAll(".c.drag-over").forEach(function(el) { el.classList.remove("drag-over"); });
-      });
-      d.addEventListener("dragover", function(ev) {
-        if (!dragUrl || dragUrl === r[3]) return;
-        ev.preventDefault();
-        ev.dataTransfer.dropEffect = "move";
-        d.classList.add("drag-over");
-      });
-      d.addEventListener("dragleave", function() {
-        d.classList.remove("drag-over");
-      });
-      d.addEventListener("drop", function(ev) {
-        ev.preventDefault();
-        d.classList.remove("drag-over");
-        if (!dragUrl || dragUrl === r[3]) return;
-        var from = favOrder.indexOf(dragUrl);
-        var to = favOrder.indexOf(r[3]);
-        if (from !== -1 && to !== -1) {
-          favOrder.splice(from, 1);
-          favOrder.splice(to, 0, dragUrl);
-          save();
+    if (isSearching) {
+      $feedTitle.textContent = "「" + trimmed + "」の検索結果";
+    } else if (g === -2) {
+      $feedTitle.innerHTML = TAB_ICONS["-2"];
+      $feedTitle.appendChild(document.createTextNode("よく使う"));
+      $feedSub.textContent = freqResult.isFallback
+        ? "初期候補を表示中（クリックすると回数順で自動集計されます）"
+        : "矢印キーで移動・Enterですぐ開けます";
+    } else if (g === -1) {
+      $feedTitle.textContent = "お気に入り";
+    } else if (g === 0 && s >= 0) {
+      const dot = document.createElement("span");
+      const dotVal = SUB_DOTS[SC[s]];
+      dot.className = "swatch-dot" + (dotVal === "multi" ? " multi" : "");
+      if (dotVal && dotVal !== "multi") dot.style.setProperty("--dot", dotVal);
+      $feedTitle.appendChild(dot);
+      $feedTitle.appendChild(document.createTextNode(SC[s]));
+    } else {
+      $feedTitle.textContent = G[g] + (g === 0 ? "（すべて）" : "");
+    }
+
+    if (!isSearching && g === -2) {
+      const pinBtn = document.createElement("button");
+      pinBtn.type = "button";
+      pinBtn.className = "mini-pill";
+      pinBtn.setAttribute("aria-pressed", String(startFrequent));
+      pinBtn.textContent = startFrequent ? "起動時に開く: ON" : "起動時に開く: OFF";
+      pinBtn.title = "ページを開いたときに毎回「よく使う」から始めるかどうか";
+      pinBtn.onclick = () => {
+        startFrequent = !startFrequent;
+        savePrefs();
+        draw();
+        showToast(startFrequent ? "起動時に「よく使う」を開きます" : "次回からは前回のタブを復元します");
+      };
+      $feedRight.appendChild(pinBtn);
+
+      if (!freqResult.isFallback) {
+        const rstBtn = document.createElement("button");
+        rstBtn.type = "button";
+        rstBtn.className = "mini-pill";
+        rstBtn.textContent = "回数リセット";
+        rstBtn.title = "利用回数の集計をリセット";
+        rstBtn.onclick = () => {
+          usage = {};
+          saveUsage();
           draw();
+          showToast("利用回数をリセットしました");
+        };
+        $feedRight.appendChild(rstBtn);
+      }
+    }
+
+    const cntEl = document.createElement("div");
+    cntEl.id = "cnt";
+    let metaText = String(rows.length).padStart(2, "0") + (isSearching ? " MATCHES" : " ITEMS");
+    if (!isSearching && g === -1 && rows.length > 1) metaText += " — DRAG / SHIFT+←→";
+    cntEl.textContent = metaText;
+    $feedRight.appendChild(cntEl);
+
+    /* Cards Grid */
+    $list.textContent = "";
+    if (!rows.length) {
+      const empty = document.createElement("div");
+      empty.className = "e";
+      if (isSearching) {
+        empty.appendChild(document.createTextNode("「" + trimmed + "」に一致する項目が見つかりませんでした"));
+        empty.appendChild(document.createElement("br"));
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = "検索をクリア (Esc)";
+        btn.onclick = () => clearSearch(false);
+        empty.appendChild(btn);
+      } else {
+        empty.textContent = "各カードの ☆ Save をクリックすると、ここに全カテゴリのお気に入りが集約されます";
+      }
+      $list.appendChild(empty);
+      return;
+    }
+
+    const canReorder = !isSearching && g === -1 && rows.length > 1;
+    const isFrequentView = !isSearching && g === -2;
+    const showCatContext = isSearching || g === -2 || g === -1 || (g === 0 && s === -1);
+
+    rows.forEach((item, idx) => {
+      const isFav = !!fav[item.url];
+      const useCount = getUsageCount(item.url);
+      const d = document.createElement("article");
+      d.className = "c" + (isFav ? " f" : "");
+      d.dataset.url = item.url;
+
+      if (canReorder) {
+        d.draggable = true;
+        d.addEventListener("dragstart", (ev) => {
+          dragUrl = item.url;
+          d.classList.add("dragging");
+          ev.dataTransfer.effectAllowed = "move";
+          try { ev.dataTransfer.setData("text/plain", item.url); } catch (err) {}
+        });
+        d.addEventListener("dragend", () => {
+          dragUrl = null;
+          d.classList.remove("dragging");
+          $list.querySelectorAll(".c.drag-over").forEach((el) => el.classList.remove("drag-over"));
+        });
+        d.addEventListener("dragover", (ev) => {
+          if (!dragUrl || dragUrl === item.url) return;
+          ev.preventDefault();
+          ev.dataTransfer.dropEffect = "move";
+          d.classList.add("drag-over");
+        });
+        d.addEventListener("dragleave", (ev) => {
+          if (!d.contains(ev.relatedTarget)) d.classList.remove("drag-over");
+        });
+        d.addEventListener("drop", (ev) => {
+          ev.preventDefault();
+          d.classList.remove("drag-over");
+          if (!dragUrl || dragUrl === item.url) return;
+          const from = favOrder.indexOf(dragUrl);
+          const to = favOrder.indexOf(item.url);
+          if (from !== -1 && to !== -1) {
+            favOrder.splice(from, 1);
+            favOrder.splice(to, 0, dragUrl);
+            saveFav();
+            draw();
+          }
+        });
+      }
+
+      /* 4-Color Palette Strip */
+      const accent = document.createElement("div");
+      accent.className = "c-accent";
+      accent.setAttribute("aria-hidden", "true");
+      getPalette(item).forEach((hex) => {
+        const band = document.createElement("i");
+        band.style.background = hex;
+        accent.appendChild(band);
+      });
+      d.appendChild(accent);
+
+      /* Main Link Area */
+      const a = document.createElement("a");
+      a.className = "c-link";
+      a.href = item.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.draggable = false;
+      a.title = item.title + (item.desc ? " — " + item.desc : "") + "\n" + item.url;
+      a.addEventListener("click", () => recordVisit(item.url));
+      a.addEventListener("auxclick", (ev) => { if (ev.button === 1) recordVisit(item.url); });
+
+      /* カードにフォーカス中のキーボード移動（↑↓←→）＆お気に入り並び替え */
+      a.addEventListener("keydown", (ev) => {
+        if (canReorder && ev.shiftKey && (ev.key === "ArrowLeft" || ev.key === "ArrowRight")) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          moveFav(item.url, ev.key === "ArrowLeft" ? -1 : 1, true);
+          return;
+        }
+        if (ev.shiftKey || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+        const cols = getGridColumns();
+        if (ev.key === "ArrowRight") {
+          ev.preventDefault();
+          ev.stopPropagation();
+          focusCardByIndex(idx + 1);
+        } else if (ev.key === "ArrowLeft") {
+          ev.preventDefault();
+          ev.stopPropagation();
+          focusCardByIndex(idx - 1);
+        } else if (ev.key === "ArrowDown") {
+          ev.preventDefault();
+          ev.stopPropagation();
+          focusCardByIndex(idx + cols);
+        } else if (ev.key === "ArrowUp") {
+          ev.preventDefault();
+          ev.stopPropagation();
+          focusCardByIndex(idx - cols);
         }
       });
-    }
 
-    var a = document.createElement("a");
-    a.href = r[3];
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
-    a.draggable = false;
-    a.title = r[2] + (r[4] ? " — " + r[4] : "") + "\n" + r[3];
-    a.addEventListener("click", function() { recordVisit(r[3]); });
-    a.addEventListener("auxclick", function(ev) { if (ev.button === 1) recordVisit(r[3]); });
+      const topMeta = document.createElement("div");
+      topMeta.className = "c-top-meta";
 
-    var head = document.createElement("div");
-    head.className = "c-head";
-    var num = document.createElement("span");
-    num.className = "c-idx";
-    num.textContent = String(idx + 1).padStart(2, "0") + (g === -1 ? " / " + (r[0] === 0 ? r[1] : G[r[0]]) : "");
-    head.appendChild(num);
+      const num = document.createElement("span");
+      num.className = "c-idx";
+      const ctxLabel = showCatContext
+        ? " / " + (item.cat === 0 ? item.sub : G[item.cat])
+        : "";
+      num.textContent = String(idx + 1).padStart(2, "0") + ctxLabel;
+      topMeta.appendChild(num);
 
-    if (r[5]) {
-      var tag = document.createElement("span");
-      var cls = r[5] === "商用可" ? "ok" : (r[5] === "自作" ? "own" : "note");
-      tag.className = "c-tag " + cls;
-      tag.textContent = r[5];
-      head.appendChild(tag);
-    }
-
-    var body = document.createElement("div");
-    body.className = "c-body";
-    body.appendChild(buildIconBox(r));
-
-    var info = document.createElement("div");
-    info.className = "c-info";
-
-    var trow = document.createElement("div");
-    trow.className = "c-title-row";
-    var b = document.createElement("b");
-    b.textContent = r[2];
-    var arrow = document.createElement("span");
-    arrow.className = "c-arrow";
-    arrow.textContent = "↗";
-    trow.appendChild(b);
-    trow.appendChild(arrow);
-
-    var t = document.createElement("span");
-    t.className = "sub";
-    t.textContent = r[4] || host(r[3]);
-
-    info.appendChild(trow);
-    info.appendChild(t);
-    body.appendChild(info);
-
-    a.appendChild(head);
-    a.appendChild(body);
-
-    var acts = document.createElement("div");
-    acts.className = "c-acts";
-
-    var cp = document.createElement("button");
-    cp.type = "button";
-    cp.className = "copy-btn";
-    cp.innerHTML = COPY_ICO;
-    cp.title = "URLをコピー";
-    cp.setAttribute("aria-label", r[2] + "のURLをコピー");
-    cp.onclick = function() { copyUrl(r[3], cp); };
-
-    var f = document.createElement("button");
-    f.type = "button";
-    f.className = "fav-btn";
-    f.textContent = isFav ? "★" : "☆";
-    f.title = isFav ? "お気に入りから外す" : "お気に入りに追加";
-    f.setAttribute("aria-label", r[2] + (isFav ? "をお気に入りから外す" : "をお気に入りに追加"));
-    f.onclick = function() {
-      if (fav[r[3]]) {
-        delete fav[r[3]];
-        favOrder = favOrder.filter(function(u) { return u !== r[3]; });
-      } else {
-        fav[r[3]] = 1;
-        if (favOrder.indexOf(r[3]) === -1) favOrder.push(r[3]);
+      const topRight = document.createElement("div");
+      topRight.className = "c-top-right";
+      if (isFrequentView && useCount > 0) {
+        const badge = document.createElement("span");
+        badge.className = "c-tag hot";
+        badge.textContent = useCount + "回";
+        topRight.appendChild(badge);
+      } else if (isFrequentView && freqResult.isFallback) {
+        const badge = document.createElement("span");
+        badge.className = "c-tag note";
+        badge.textContent = "候補";
+        topRight.appendChild(badge);
+      } else if (item.tag) {
+        const tag = document.createElement("span");
+        const cls = item.tag === "商用可" ? "ok" : (item.tag === "自作" ? "own" : "note");
+        tag.className = "c-tag " + cls;
+        tag.textContent = item.tag;
+        topRight.appendChild(tag);
       }
-      save();
-      draw();
-    };
+      const arrow = document.createElement("span");
+      arrow.className = "c-arrow";
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = "↗";
+      topRight.appendChild(arrow);
+      topMeta.appendChild(topRight);
 
-    acts.appendChild(cp);
-    acts.appendChild(f);
-    d.appendChild(a);
-    d.appendChild(acts);
-    m.appendChild(d);
+      const body = document.createElement("div");
+      body.className = "c-body";
+      body.appendChild(buildIconBox(item));
+
+      const info = document.createElement("div");
+      info.className = "c-info";
+
+      const b = document.createElement("b");
+      appendHighlighted(b, item.title, hlTerms);
+
+      const subText = document.createElement("span");
+      subText.className = "sub";
+      appendHighlighted(subText, item.desc || item.host, hlTerms);
+
+      info.appendChild(b);
+      info.appendChild(subText);
+      body.appendChild(info);
+
+      a.appendChild(topMeta);
+      a.appendChild(body);
+
+      /* Card Footer Action Bar */
+      const foot = document.createElement("div");
+      foot.className = "c-foot";
+
+      const f = document.createElement("button");
+      f.type = "button";
+      f.className = "act-pill fav-btn";
+      f.title = isFav ? "お気に入りから外す" : "お気に入りに追加";
+      f.setAttribute("aria-label", item.title + (isFav ? "をお気に入りから外す" : "をお気に入りに追加"));
+      f.innerHTML = '<span class="st">' + (isFav ? "★" : "☆") + '</span><span>' + (isFav ? "Saved" : "Save") + "</span>";
+      f.onclick = () => {
+        if (fav[item.url]) {
+          delete fav[item.url];
+          favOrder = favOrder.filter((u) => u !== item.url);
+          showToast("お気に入りから外しました");
+        } else {
+          fav[item.url] = 1;
+          if (!favOrder.includes(item.url)) favOrder.push(item.url);
+          showToast("お気に入りに追加しました");
+        }
+        saveFav();
+        draw();
+      };
+
+      const footRight = document.createElement("div");
+      footRight.className = "c-foot-right";
+
+      const cp = document.createElement("button");
+      cp.type = "button";
+      cp.className = "act-pill copy-btn";
+      cp.innerHTML = COPY_ICO + "<span>Copy</span>";
+      cp.title = "URLをコピー";
+      cp.setAttribute("aria-label", item.title + "のURLをコピー");
+      cp.onclick = () => copyUrl(item.url, cp);
+      footRight.appendChild(cp);
+
+      if (isFrequentView && useCount > 0) {
+        const rm = document.createElement("button");
+        rm.type = "button";
+        rm.className = "act-pill icon-only";
+        rm.innerHTML = DISMISS_ICO;
+        rm.title = "よく使うから外す（回数をクリア）";
+        rm.setAttribute("aria-label", item.title + "をよく使うから外す");
+        rm.onclick = () => {
+          delete usage[item.url];
+          saveUsage();
+          draw();
+          showToast("「" + item.title + "」をよく使うから外しました");
+        };
+        footRight.appendChild(rm);
+      }
+
+      foot.appendChild(f);
+      foot.appendChild(footRight);
+
+      d.appendChild(a);
+      d.appendChild(foot);
+      $list.appendChild(d);
+    });
+  };
+
+  /* Search Events */
+  $q.addEventListener("input", () => {
+    query = $q.value;
+    $searchWrap.classList.toggle("has-val", query.length > 0);
+    draw();
   });
-}
-
-/* Keyboard Shortcuts */
-document.addEventListener("keydown", function(e) {
-  if (e.ctrlKey || e.metaKey || e.altKey) return;
-  var tag = (e.target && e.target.tagName) || "";
-  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-
-  if (e.key >= "1" && e.key <= "5") {
-    g = TAB_ORDER[Number(e.key) - 1];
-    draw();
-  } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-    var dir = e.key === "ArrowRight" ? 1 : -1;
-    if (g === 0) {
-      s = (s + dir + SC.length) % SC.length;
-    } else {
-      var cur = TAB_ORDER.indexOf(g);
-      g = TAB_ORDER[(cur + dir + TAB_ORDER.length) % TAB_ORDER.length];
+  $q.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape") {
+      ev.preventDefault();
+      if (query) clearSearch(false);
+      $q.blur();
+      focusFirstCard();
+    } else if (ev.key === "ArrowDown" && lastRows.length > 0) {
+      ev.preventDefault();
+      focusFirstCard();
+    } else if (ev.key === "Enter" && query.trim() && lastRows.length > 0) {
+      ev.preventDefault();
+      const first = lastRows[0];
+      recordVisit(first.url);
+      window.open(first.url, "_blank", "noopener,noreferrer");
     }
-    draw();
-  } else if (e.key === "d" || e.key === "D") {
-    toggleTheme();
-  }
-});
+  });
+  $qClr.onclick = () => clearSearch(true);
 
-/* Backup Export / Import */
-document.getElementById("expBtn").onclick = function() {
-  var payload = {
-    fav: fav,
-    favOrder: favOrder,
-    recent: recent,
-    theme: isDark() ? "dark" : "ivory"
-  };
-  var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-  var a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "workbench-backup.json";
-  a.click();
-  setTimeout(function() { URL.revokeObjectURL(a.href); }, 1000);
-};
+  /* Global Keyboard Shortcuts */
+  document.addEventListener("keydown", (ev) => {
+    if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    const tag = (ev.target && ev.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
 
-var impFile = document.getElementById("impFile");
-document.getElementById("impBtn").onclick = function() { impFile.click(); };
-impFile.onchange = function() {
-  var file = impFile.files && impFile.files[0];
-  if (!file) return;
-  var reader = new FileReader();
-  reader.onload = function() {
-    try {
-      var data = JSON.parse(String(reader.result || "{}"));
-      if (data && typeof data.fav === "object" && data.fav) fav = data.fav;
-      if (Array.isArray(data.favOrder)) favOrder = data.favOrder;
-      if (Array.isArray(data.recent)) recent = data.recent.slice(0, 5);
-      if (data.theme === "dark") {
-        document.documentElement.setAttribute("data-theme", "dark");
-        try { localStorage.setItem("theme", "dark"); } catch(e) {}
-      } else if (data.theme === "ivory") {
-        document.documentElement.removeAttribute("data-theme");
-        try { localStorage.setItem("theme", "ivory"); } catch(e) {}
+    if (ev.key === "/") {
+      ev.preventDefault();
+      $q.focus();
+      $q.select();
+    } else if (ev.key === "Escape" && query) {
+      clearSearch(false);
+    } else if (ev.key >= "1" && ev.key <= "6") {
+      if (query) {
+        query = "";
+        $q.value = "";
+        $searchWrap.classList.remove("has-val");
       }
-      updateThemeIcon();
-      save();
-      saveRecent();
+      g = TAB_ORDER[Number(ev.key) - 1];
+      if (g === 0) s = -1;
       draw();
-    } catch(err) {
-      alert("JSONファイルの読み込みに失敗しました。");
+      focusFirstCard();
+    } else if ((ev.key === "ArrowRight" || ev.key === "ArrowLeft") && !query && !ev.shiftKey) {
+      const dir = ev.key === "ArrowRight" ? 1 : -1;
+      if (g === 0) {
+        const subOrder = [-1, ...SC.map((_, i) => i)];
+        const cur = subOrder.indexOf(s);
+        s = subOrder[(cur + dir + subOrder.length) % subOrder.length];
+      } else {
+        const cur = TAB_ORDER.indexOf(g);
+        g = TAB_ORDER[(cur + dir + TAB_ORDER.length) % TAB_ORDER.length];
+      }
+      draw();
+    } else if (ev.key === "d" || ev.key === "D") {
+      toggleTheme();
     }
-    impFile.value = "";
-  };
-  reader.readAsText(file);
-};
+  });
 
-draw();
+  /* Backup Export / Import */
+  document.getElementById("expBtn").onclick = () => {
+    const now = new Date();
+    const stamp = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+    const payload = { fav, favOrder, recent, usage, startFrequent, theme: isDark() ? "dark" : "light" };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "workbench-backup-" + stamp + ".json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    showToast("バックアップを書き出しました");
+  };
+
+  const $impFile = document.getElementById("impFile");
+  document.getElementById("impBtn").onclick = () => $impFile.click();
+  $impFile.onchange = () => {
+    const file = $impFile.files && $impFile.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(String(reader.result || "{}"));
+        if (!data || typeof data !== "object") throw new Error("invalid");
+        if (data.fav && typeof data.fav === "object" && !Array.isArray(data.fav)) fav = data.fav;
+        if (Array.isArray(data.favOrder)) favOrder = data.favOrder;
+        if (Array.isArray(data.recent)) recent = data.recent.slice(0, 5);
+        if (data.usage && typeof data.usage === "object" && !Array.isArray(data.usage)) usage = data.usage;
+        if (typeof data.startFrequent === "boolean") {
+          startFrequent = data.startFrequent;
+          savePrefs();
+        }
+        if (data.theme === "dark") setTheme("dark");
+        else if (data.theme === "light" || data.theme === "ivory") setTheme("light");
+        syncFavOrder();
+        saveFav();
+        saveRecent();
+        saveUsage();
+        draw();
+        showToast("バックアップを読み込みました（お気に入り " + favOrder.length + "件）");
+      } catch (err) {
+        showToast("JSONの読み込みに失敗しました");
+      }
+      $impFile.value = "";
+    };
+    reader.readAsText(file);
+  };
+
+  draw();
+  /* 立ち上がり時に「よく使う」の先頭カードへフォーカス */
+  if (g === -2) focusFirstCard();
+})();
 </script>
 </body>
 </html>
