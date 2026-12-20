@@ -55,6 +55,12 @@ try {
   --hash-ink: #555555;
   --hash-hover-bg: #1a1a1a;
   --hash-hover-ink: #ffffff;
+  --notice-warn-bg: #fdfaf2;
+  --notice-warn-border: #ebd7a7;
+  --notice-warn-ink: #6e5214;
+  --notice-info-bg: #f7f8fa;
+  --notice-info-border: #e2e6ec;
+  --notice-info-ink: #464e59;
   --radius: 12px;
   color-scheme: light;
 }
@@ -89,6 +95,12 @@ try {
   --hash-ink: #b0b0b0;
   --hash-hover-bg: #f0f0f0;
   --hash-hover-ink: #111111;
+  --notice-warn-bg: rgba(230, 184, 101, 0.09);
+  --notice-warn-border: rgba(230, 184, 101, 0.3);
+  --notice-warn-ink: #e5c687;
+  --notice-info-bg: #181a1e;
+  --notice-info-border: #2a2e35;
+  --notice-info-ink: #b8c0cc;
   color-scheme: dark;
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -109,6 +121,7 @@ body {
     clamp(18px, 5vw, 52px)
     calc(clamp(44px, 6vw, 68px) + env(safe-area-inset-bottom, 0px));
 }
+body.modal-open { overflow: hidden; }
 .wrap { max-width: 1180px; margin: 0 auto; }
 
 /* Header */
@@ -349,7 +362,7 @@ header {
   align-items: center;
   justify-content: space-between;
   gap: 12px 20px;
-  margin: 20px 0 22px;
+  margin: 20px 0 18px;
   min-height: 28px;
 }
 #sub { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -392,8 +405,9 @@ header {
 .status-bar {
   margin-left: auto;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 8px 10px;
 }
 #cnt {
   font-family: ui-monospace, SFMono-Regular, monospace;
@@ -408,11 +422,41 @@ header {
   color: var(--ink-sub);
   font: inherit;
   font-size: 11px;
-  padding: 3px 9px;
+  padding: 3px 10px;
   border-radius: 999px;
   cursor: pointer;
 }
 .sub-action:hover { border-color: var(--border-strong); color: var(--ink); background: var(--surface); }
+
+/* Context Notice (素材ライセンス注意 / 自作マニュアル説明) */
+#notice {
+  display: none;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.65;
+  border: 1px solid var(--border);
+}
+#notice.show { display: flex; }
+#notice.warn {
+  background: var(--notice-warn-bg);
+  border-color: var(--notice-warn-border);
+  color: var(--notice-warn-ink);
+}
+#notice.info {
+  background: var(--notice-info-bg);
+  border-color: var(--notice-info-border);
+  color: var(--notice-info-ink);
+}
+#notice .notice-ico {
+  flex: none;
+  margin-top: 2px;
+  opacity: 0.85;
+}
+#notice strong { font-weight: 600; }
 
 /* Grid */
 main {
@@ -449,14 +493,12 @@ main {
   text-decoration: none;
   border-radius: var(--radius);
 }
-.c.has-hashes a.c-link {
-  padding-bottom: 11px;
-}
+.c.has-hashes a.c-link { padding-bottom: 11px; }
 .c-head {
   display: flex;
   align-items: center;
   gap: 7px;
-  padding-right: 64px;
+  padding-right: 92px;
   min-width: 0;
 }
 .c-idx {
@@ -578,7 +620,7 @@ mark {
   color: var(--hash-hover-ink);
 }
 
-/* Card Actions */
+/* Card Actions (Hide / Copy / Fav) */
 .c-acts {
   position: absolute;
   top: 10px;
@@ -598,12 +640,16 @@ mark {
   color: var(--ink-mute);
   cursor: pointer;
 }
-.c .copy-btn { opacity: 0; }
+.c .copy-btn,
+.c .hide-btn { opacity: 0; }
 .c:hover .copy-btn,
 .c:focus-within .copy-btn,
-.c .copy-btn.copied { opacity: 1; }
+.c .copy-btn.copied,
+.c:hover .hide-btn,
+.c:focus-within .hide-btn { opacity: 1; }
 .c .copy-btn:hover { background: var(--tag-own-bg); color: var(--ink); }
 .c .copy-btn.copied { color: var(--tag-ok); background: var(--tag-ok-bg); }
+.c .hide-btn:hover { background: var(--hot-bg); color: var(--hot); }
 .c .fav-btn { font-size: 15px; line-height: 1; }
 .c .fav-btn:hover { background: var(--star-bg); color: var(--star); }
 .c.f .fav-btn { color: var(--star); }
@@ -669,7 +715,7 @@ footer {
   color: var(--ink);
 }
 
-/* Status Toast */
+/* Status Toast (Undo対応) */
 #toast {
   position: fixed;
   right: clamp(16px, 3vw, 28px);
@@ -682,9 +728,135 @@ footer {
   font-size: 12px;
   font-weight: 500;
   display: none;
-  pointer-events: none;
+  align-items: center;
+  gap: 10px;
 }
-#toast.show { display: block; }
+#toast.show { display: inline-flex; }
+.toast-act {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  padding: 0 2px;
+  cursor: pointer;
+}
+
+/* Hidden Items Manager Modal */
+#hiddenModal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(0, 0, 0, 0.42);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+#hiddenModal.open { display: flex; }
+.h-dialog {
+  width: 100%;
+  max-width: 520px;
+  max-height: 82dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.h-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.h-head h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+.h-close {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-sub);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.h-close:hover { border-color: var(--border-strong); color: var(--ink); }
+.h-note {
+  margin: 0;
+  padding: 10px 20px;
+  font-size: 12px;
+  color: var(--ink-sub);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.h-list {
+  overflow-y: auto;
+  padding: 8px 20px;
+  flex: 1;
+}
+.h-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.h-row:last-child { border-bottom: 0; }
+.h-info { min-width: 0; }
+.h-info strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.h-info span {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-mute);
+}
+.h-restore {
+  flex: none;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.h-restore:hover { background: var(--pill-active-bg); border-color: var(--pill-active-bg); color: var(--pill-active-ink); }
+.h-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+.h-empty {
+  padding: 28px 0;
+  text-align: center;
+  color: var(--ink-mute);
+  font-size: 12.5px;
+}
 
 /* Focus */
 button:focus-visible, a:focus-visible {
@@ -706,7 +878,8 @@ button:focus-visible, a:focus-visible {
   .search-kbd { display: none; }
   main { grid-template-columns: 1fr; }
   .c-arrow { opacity: 0.5; }
-  .c .copy-btn { opacity: 0.7; }
+  .c .copy-btn,
+  .c .hide-btn { opacity: 0.65; }
   .foot-keys { display: none; }
 }
 </style>
@@ -744,25 +917,44 @@ button:focus-visible, a:focus-visible {
   <div class="toolbar">
     <nav id="sub" aria-label="サブカテゴリ"></nav>
     <div class="status-bar">
+      <button id="hiddenMgrBtn" class="sub-action" type="button" hidden></button>
       <button id="resetUsageBtn" class="sub-action" type="button" hidden>回数リセット</button>
       <div id="cnt"></div>
     </div>
   </div>
+
+  <div id="notice" role="note"></div>
 
   <main id="list" role="tabpanel"></main>
 
   <footer>
     <div>
       外部リンク先のコンテンツおよび権利は各サイトの運営元に帰属します。<br>
-      ※「商用可」「条件付」などの表記は目安です。実際の利用範囲（クレジット表記・点数制限・再配布等）は各サイトの最新規約をご確認ください。
+      ※自作以外の外部サイトにおける「商用可」「条件付」などの表記は目安です。利用範囲（クレジット表記・点数制限・再配布・フォント埋込等）は必ず各サイトの最新ライセンス・利用規約をご確認ください。
     </div>
     <div class="foot-util">
       <span class="foot-keys">Keys: [/] Search / [1–5] Tab / [← →] Move / [D] Theme</span>
-      <button id="expBtn" class="foot-btn" type="button" title="お気に入り・並び順・利用回数を保存">Export</button>
+      <button id="expBtn" class="foot-btn" type="button" title="お気に入り・並び順・利用回数・非表示設定を保存">Export</button>
       <button id="impBtn" class="foot-btn" type="button" title="バックアップJSONを読み込み">Import</button>
       <input id="impFile" type="file" accept="application/json,.json" hidden>
     </div>
   </footer>
+</div>
+
+<!-- デバイス上の非表示アイテム管理モーダル -->
+<div id="hiddenModal" role="dialog" aria-modal="true" aria-labelledby="hiddenModalTitle">
+  <div class="h-dialog">
+    <div class="h-head">
+      <h2 id="hiddenModalTitle">この端末で非表示の項目</h2>
+      <button id="hiddenClose" class="h-close" type="button" aria-label="閉じる">×</button>
+    </div>
+    <p class="h-note">非表示設定はこのブラウザ内（localStorage）にのみ保存され、元のリスト自体は削除されません。</p>
+    <div id="hiddenList" class="h-list"></div>
+    <div class="h-foot">
+      <span id="hiddenCountText" style="font-size:12px;color:var(--ink-sub);"></span>
+      <button id="restoreAllBtn" class="h-restore" type="button">すべて再表示</button>
+    </div>
+  </div>
 </div>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -782,7 +974,7 @@ button:focus-visible, a:focus-visible {
   const SUB_CONFIG = {
     0: {
       prefix: "",
-      items: ["写真", "イラスト", "アイコン・SVG", "配色", "CSS・動き", "Stella", "UI・ツール"]
+      items: ["写真", "イラスト", "アイコン・SVG", "フォント", "配色", "CSS・動き", "Stella", "UI・ツール"]
     },
     1: {
       prefix: "#",
@@ -795,6 +987,7 @@ button:focus-visible, a:focus-visible {
     "写真": "#2a9d8f",
     "イラスト": "#f4a261",
     "アイコン・SVG": "#3a86ff",
+    "フォント": "#d64550",
     "配色": "multi",
     "CSS・動き": "#b5179e",
     "Stella": "#457b9d",
@@ -818,6 +1011,9 @@ button:focus-visible, a:focus-visible {
 
   const COPY_ICO = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
   const CHECK_ICO = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+  const HIDE_ICO = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+  const WARN_ICO = '<svg class="notice-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
+  const BOOK_ICO = '<svg class="notice-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>';
 
   /* 専用ロゴ辞書 */
   const ITEM_ICONS = {
@@ -842,7 +1038,7 @@ button:focus-visible, a:focus-visible {
 
   /* [カテゴリ, サブ分類(文字列 or 配列), タイトル, URL, サブテキスト(任意), バッジ(任意)] */
   const D = [
-    /* 0: 素材サイト */
+    /* 0: 素材サイト（外部サイト） */
     [0,"写真","Unsplash","https://unsplash.com/ja","","商用可"],
     [0,"写真","Pexels","https://www.pexels.com/ja-jp/","","商用可"],
     [0,"写真","Pixabay","https://pixabay.com/ja/","","商用可"],
@@ -865,6 +1061,7 @@ button:focus-visible, a:focus-visible {
     [0,"アイコン・SVG","Haikei","https://haikei.app/","","商用可"],
     [0,"アイコン・SVG","Hero Patterns","https://heropatterns.com/","","商用可"],
     [0,"アイコン・SVG","SVGurt","https://svgurt.com/#/","","商用可"],
+    [0,"フォント","Google Fonts","https://fonts.google.com/","オープンソースWeb・ローカルフォント（OFL等要確認）","商用可"],
     [0,"配色","Adobe Color","https://color.adobe.com/ja/"],
     [0,"配色","Coolors","https://coolors.co/"],
     [0,"配色","Colormind","http://colormind.io/"],
@@ -889,8 +1086,7 @@ button:focus-visible, a:focus-visible {
     [0,"Stella","Clamp Fluid Scale","https://stella-create.co.jp/tools/css-clamp-fluid-scale/","","要確認"],
     [0,"Stella","Backdrop Filter Lab","https://stella-create.co.jp/tools/css-backdrop-filter-lab/?preset=frost&blur=16&saturate=140&opacity=32&tint=light&scene=pattern&position=50","","要確認"],
     [0,"Stella","Image Focal Point Lab","https://stella-create.co.jp/tools/css-image-focal-point-lab/?x=65&y=56&fit=cover","","要確認"],
-    [0,"UI・ツール","Google Fonts","https://fonts.google.com/","","商用可"],
-    [0,"UI・ツール","UI Pocket","https://www.ui-pocket.com/mobile/apps"],
+    [0,"UI・ツール","UI Pocket","https://www.ui-pocket.com/mobile/apps","","参考"],
 
     /* 1: 自作ツール（ジェネレータ・チェックシート統合 / 複数タグ対応） */
     [1,["チェックシート","商品ページ制作"],"楽天・Yahoo! 商品ページ作成チェックシート","https://chi-papa.github.io/RY/","制作・登録時の確認用"],
@@ -911,9 +1107,9 @@ button:focus-visible, a:focus-visible {
     [1,["その他"],"見積書作成ツール","https://chi-papa.github.io/miitsumori/","miitsumori"],
     [1,["その他"],"取引先メーカーリンク集","https://chi-papa.github.io/agri-links/","agri-links"],
 
-    /* 2: マニュアル */
-    [2,"","PX-M887F スキャン to メール設定","https://chi-papa.github.io/px-m887f-mail-setup/","EPSON 設定マニュアル"],
-    [2,"","Outlook 受信設定ガイド","https://chi-papa.github.io/outlook-shared-mail-guide/","クラシック版 確認・統一"]
+    /* 2: マニュアル（自作・困ったとき用まとめ / 今後ブックマークレット集追加予定） */
+    [2,"","PX-M887F スキャン to メール設定","https://chi-papa.github.io/px-m887f-mail-setup/","EPSON 設定マニュアル","自作"],
+    [2,"","Outlook 受信設定ガイド","https://chi-papa.github.io/outlook-shared-mail-guide/","クラシック版 確認・統一","自作"]
   ];
 
   /* Helpers */
@@ -939,7 +1135,7 @@ button:focus-visible, a:focus-visible {
   /* Data Model */
   const ITEMS = D.map(([cat, subRaw, title, url, desc = "", tag = ""]) => {
     const subs = Array.isArray(subRaw) ? subRaw.filter(Boolean) : (subRaw ? [subRaw] : []);
-    const hashWords = cat === 1 ? subs.map((t) => "#" + t) : [];
+    const hashWords = subs.map((t) => "#" + t);
     return {
       cat,
       subs,
@@ -963,7 +1159,12 @@ button:focus-visible, a:focus-visible {
   if (!Array.isArray(recent)) recent = [];
   let usage = readJSON("wb_usage", {});
   if (!usage || typeof usage !== "object" || Array.isArray(usage)) usage = {};
+  let hidden = readJSON("wb_hidden", {});
+  if (!hidden || typeof hidden !== "object" || Array.isArray(hidden)) hidden = {};
 
+  const isHidden = (url) => !!hidden[url];
+  const visibleItems = () => ITEMS.filter((item) => !isHidden(item.url));
+  const hiddenListItems = () => ITEMS.filter((item) => isHidden(item.url));
   const getUsageCount = (url) => (usage[url] && typeof usage[url].count === "number") ? usage[url].count : 0;
   const getUsageLast = (url) => (usage[url] && typeof usage[url].last === "number") ? usage[url].last : 0;
 
@@ -985,7 +1186,6 @@ button:focus-visible, a:focus-visible {
 
   /* 起動時は常に「よく使う」タブから開始 */
   let g = -2;
-  /* カテゴリごとのサブタブ選択状態 (-1 = すべて) */
   const subSel = { 0: -1, 1: -1 };
   let query = "";
   let lastRows = [];
@@ -997,6 +1197,8 @@ button:focus-visible, a:focus-visible {
   const $sub = document.getElementById("sub");
   const $recent = document.getElementById("recent");
   const $cnt = document.getElementById("cnt");
+  const $notice = document.getElementById("notice");
+  const $hiddenMgrBtn = document.getElementById("hiddenMgrBtn");
   const $resetUsageBtn = document.getElementById("resetUsageBtn");
   const $list = document.getElementById("list");
   const $q = document.getElementById("q");
@@ -1005,21 +1207,105 @@ button:focus-visible, a:focus-visible {
   const $themeBtn = document.getElementById("themeBtn");
   const $toast = document.getElementById("toast");
   const $themeMeta = document.querySelector('meta[name="theme-color"]');
+  const $hiddenModal = document.getElementById("hiddenModal");
+  const $hiddenList = document.getElementById("hiddenList");
+  const $hiddenCountText = document.getElementById("hiddenCountText");
+  const $restoreAllBtn = document.getElementById("restoreAllBtn");
 
   const saveFav = () => { writeJSON("fav", fav); writeJSON("favOrder", favOrder); };
   const saveRecent = () => writeJSON("recent", recent);
   const saveUsage = () => writeJSON("wb_usage", usage);
+  const saveHidden = () => writeJSON("wb_hidden", hidden);
 
-  const showToast = (msg) => {
-    $toast.textContent = msg;
+  const showToast = (msg, actionLabel, actionFn) => {
+    $toast.textContent = "";
+    const span = document.createElement("span");
+    span.textContent = msg;
+    $toast.appendChild(span);
+    if (actionLabel && typeof actionFn === "function") {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "toast-act";
+      btn.textContent = actionLabel;
+      btn.onclick = () => {
+        clearTimeout(toastTimer);
+        $toast.classList.remove("show");
+        actionFn();
+      };
+      $toast.appendChild(btn);
+    }
     $toast.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => $toast.classList.remove("show"), 1800);
+    toastTimer = setTimeout(() => $toast.classList.remove("show"), actionLabel ? 3600 : 1800);
   };
 
-  /* よく使うリスト取得（履歴0件時はお気に入り→自作ツールを初期表示） */
-  const getFrequentItems = () => {
-    const tracked = ITEMS
+  /* 非表示管理モーダル */
+  const renderHiddenModal = () => {
+    const list = hiddenListItems();
+    $hiddenList.textContent = "";
+    $hiddenCountText.textContent = list.length + "件を非表示中";
+    $restoreAllBtn.disabled = list.length === 0;
+    if (!list.length) {
+      const empty = document.createElement("div");
+      empty.className = "h-empty";
+      empty.textContent = "非表示にしている項目はありません。";
+      $hiddenList.appendChild(empty);
+      return;
+    }
+    list.forEach((item) => {
+      const row = document.createElement("div");
+      row.className = "h-row";
+      const info = document.createElement("div");
+      info.className = "h-info";
+      const st = document.createElement("strong");
+      st.textContent = item.title;
+      const meta = document.createElement("span");
+      meta.textContent = G[item.cat] + (item.subs.length ? " / " + item.subs.join(", ") : "");
+      info.appendChild(st);
+      info.appendChild(meta);
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "h-restore";
+      btn.textContent = "再表示";
+      btn.onclick = () => {
+        delete hidden[item.url];
+        saveHidden();
+        renderHiddenModal();
+        draw();
+        if (hiddenListItems().length === 0) closeHiddenModal();
+        showToast("「" + item.title + "」を再表示しました");
+      };
+      row.appendChild(info);
+      row.appendChild(btn);
+      $hiddenList.appendChild(row);
+    });
+  };
+  const openHiddenModal = () => {
+    renderHiddenModal();
+    $hiddenModal.classList.add("open");
+    document.body.classList.add("modal-open");
+  };
+  const closeHiddenModal = () => {
+    $hiddenModal.classList.remove("open");
+    document.body.classList.remove("modal-open");
+  };
+  $hiddenMgrBtn.onclick = openHiddenModal;
+  document.getElementById("hiddenClose").onclick = closeHiddenModal;
+  $hiddenModal.addEventListener("click", (ev) => {
+    if (ev.target === $hiddenModal) closeHiddenModal();
+  });
+  $restoreAllBtn.onclick = () => {
+    hidden = {};
+    saveHidden();
+    closeHiddenModal();
+    draw();
+    showToast("すべての非表示項目を元に戻しました");
+  };
+
+  /* よく使うリスト取得 */
+  const getFrequentItems = (pool) => {
+    const tracked = pool
       .filter((item) => getUsageCount(item.url) > 0)
       .sort((a, b) => {
         const diff = getUsageCount(b.url) - getUsageCount(a.url);
@@ -1028,9 +1314,9 @@ button:focus-visible, a:focus-visible {
       .slice(0, FREQUENT_LIMIT);
 
     if (tracked.length > 0) return { items: tracked, isFallback: false };
-    const favItems = favOrder.map((u) => byUrl[u]).filter(Boolean);
+    const favItems = favOrder.filter((u) => !isHidden(u)).map((u) => byUrl[u]).filter(Boolean);
     if (favItems.length > 0) return { items: favItems.slice(0, FREQUENT_LIMIT), isFallback: true };
-    return { items: ITEMS.filter((item) => item.cat === 1).slice(0, 9), isFallback: true };
+    return { items: pool.filter((item) => item.cat === 1).slice(0, 9), isFallback: true };
   };
 
   /* Theme Control */
@@ -1069,7 +1355,6 @@ button:focus-visible, a:focus-visible {
     drawRecent();
   };
 
-  /* 別タブから戻ったときに「よく使う」順位を静かに最新化 */
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden && g === -2 && !query.trim()) draw();
   });
@@ -1200,7 +1485,7 @@ button:focus-visible, a:focus-visible {
   /* Recent Bar */
   const drawRecent = () => {
     $recent.textContent = "";
-    const valid = recent.filter((u) => !!byUrl[u]);
+    const valid = recent.filter((u) => !!byUrl[u] && !isHidden(u));
     if (!valid.length) {
       $recent.classList.remove("show");
       return;
@@ -1249,6 +1534,21 @@ button:focus-visible, a:focus-visible {
     if (focusInput) $q.focus();
   };
 
+  /* Context Notice Bar */
+  const drawNotice = (isSearching) => {
+    $notice.className = "";
+    $notice.innerHTML = "";
+    if (isSearching) return;
+
+    if (g === 0) {
+      $notice.className = "show warn";
+      $notice.innerHTML = WARN_ICO + '<div><strong>ライセンスに関するご注意：</strong>ここは外部の素材・フォントサイト集です。商用利用の可否、クレジット表記、点数制限、フォントの埋込条件などは各配布元で変更される場合があるため、ご利用前に必ず最新規約をご確認ください。</div>';
+    } else if (g === 2) {
+      $notice.className = "show info";
+      $notice.innerHTML = BOOK_ICO + '<div><strong>自作マニュアル：</strong>日々の実務で困ったときにすぐ確認できるよう整理した手順・設定まとめです。業務改善用のブックマークレット集も順次追加予定です。</div>';
+    }
+  };
+
   /* Tab Click Delegation */
   $top.addEventListener("click", (ev) => {
     const btn = ev.target.closest("button[data-tab]");
@@ -1282,12 +1582,16 @@ button:focus-visible, a:focus-visible {
   const draw = () => {
     syncFavOrder();
 
+    const pool = visibleItems();
+    const hiddenCount = ITEMS.length - pool.length;
+    const visibleFavOrder = favOrder.filter((u) => !isHidden(u));
+
     const trimmed = query.trim();
     const isSearching = trimmed.length > 0;
     const normTerms = isSearching ? normalizeText(trimmed).split(/\s+/).filter(Boolean) : [];
     const hlTerms = isSearching ? foldKana(trimmed).split(/\s+/).filter(Boolean) : [];
-    const freqResult = getFrequentItems();
-    const trackedCount = ITEMS.filter((it) => getUsageCount(it.url) > 0).length;
+    const freqResult = getFrequentItems(pool);
+    const trackedCount = pool.filter((it) => getUsageCount(it.url) > 0).length;
 
     /* Primary Tabs */
     $top.textContent = "";
@@ -1295,7 +1599,7 @@ button:focus-visible, a:focus-visible {
     TAB_ORDER.forEach((catId, idx) => {
       const count = catId === -2
         ? Math.min(trackedCount, FREQUENT_LIMIT)
-        : (catId === -1 ? favOrder.length : ITEMS.filter((it) => it.cat === catId).length);
+        : (catId === -1 ? visibleFavOrder.length : pool.filter((it) => it.cat === catId).length);
       const labelText = TAB_LABELS[String(catId)] || G[catId];
       const b = document.createElement("button");
       b.type = "button";
@@ -1313,20 +1617,21 @@ button:focus-visible, a:focus-visible {
     });
 
     drawRecent();
+    drawNotice(isSearching);
 
-    /* Sub Tabs (自作ツール・素材サイトで表示) */
+    /* Sub Tabs */
     $sub.textContent = "";
     const subCfg = !isSearching ? SUB_CONFIG[g] : null;
     const activeSubIdx = subCfg ? subSel[g] : -1;
     $sub.style.display = subCfg ? "flex" : "none";
     if (subCfg) {
-      const catTotal = ITEMS.filter((it) => it.cat === g).length;
+      const catTotal = pool.filter((it) => it.cat === g).length;
       const subItems = [{ idx: -1, label: "すべて", display: "すべて", count: catTotal }].concat(
         subCfg.items.map((label, idx) => ({
           idx,
           label,
           display: subCfg.prefix + label,
-          count: ITEMS.filter((it) => it.cat === g && it.subs.includes(label)).length
+          count: pool.filter((it) => it.cat === g && it.subs.includes(label)).length
         }))
       );
       subItems.forEach((tab) => {
@@ -1353,7 +1658,7 @@ button:focus-visible, a:focus-visible {
     /* Filter Rows */
     let rows;
     if (isSearching) {
-      rows = ITEMS.filter((item) => normTerms.every((t) => item.searchKey.includes(t)));
+      rows = pool.filter((item) => normTerms.every((t) => item.searchKey.includes(t)));
       rows.sort((a, b) => {
         const uDiff = getUsageCount(b.url) - getUsageCount(a.url);
         return uDiff !== 0 ? uDiff : (fav[b.url] ? 1 : 0) - (fav[a.url] ? 1 : 0);
@@ -1361,10 +1666,10 @@ button:focus-visible, a:focus-visible {
     } else if (g === -2) {
       rows = freqResult.items;
     } else if (g === -1) {
-      rows = favOrder.map((u) => byUrl[u]).filter(Boolean);
+      rows = visibleFavOrder.map((u) => byUrl[u]).filter(Boolean);
     } else {
       const selectedSubLabel = (subCfg && activeSubIdx >= 0) ? subCfg.items[activeSubIdx] : null;
-      rows = ITEMS.filter((item) => {
+      rows = pool.filter((item) => {
         if (item.cat !== g) return false;
         if (!selectedSubLabel) return true;
         return item.subs.includes(selectedSubLabel);
@@ -1373,8 +1678,11 @@ button:focus-visible, a:focus-visible {
     }
     lastRows = rows;
 
-    /* Status Text & Reset Button */
+    /* Status Text & Utility Buttons */
+    $hiddenMgrBtn.hidden = hiddenCount === 0;
+    if (hiddenCount > 0) $hiddenMgrBtn.textContent = "非表示 (" + hiddenCount + ")";
     $resetUsageBtn.hidden = !(!isSearching && g === -2 && !freqResult.isFallback);
+
     let metaText = String(rows.length).padStart(2, "0") + (isSearching ? " MATCHES" : " ITEMS");
     if (isSearching) metaText += ' — "' + trimmed + '"';
     else if (g === -2) metaText += freqResult.isFallback ? " — 初期候補（クリックで自動集計）" : " — 利用回数順";
@@ -1395,8 +1703,18 @@ button:focus-visible, a:focus-visible {
         btn.textContent = "検索をクリア (Esc)";
         btn.onclick = () => clearSearch(false);
         empty.appendChild(btn);
-      } else {
+      } else if (g === -1) {
         empty.textContent = "各カードの ☆ をクリックすると、ここに全カテゴリのお気に入りが集約されます";
+      } else if (hiddenCount > 0) {
+        empty.appendChild(document.createTextNode("表示できる項目がありません（この端末で非表示になっている項目があります）"));
+        empty.appendChild(document.createElement("br"));
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = "非表示の項目を確認する";
+        btn.onclick = openHiddenModal;
+        empty.appendChild(btn);
+      } else {
+        empty.textContent = "該当する項目がありません";
       }
       $list.appendChild(empty);
       return;
@@ -1513,7 +1831,7 @@ button:focus-visible, a:focus-visible {
       a.appendChild(body);
       d.appendChild(a);
 
-      /* 自作ツール用 #ラベル（クリックで該当タグ絞り込み） */
+      /* 自作ツール用 #ラベル */
       if (hasHashes) {
         const hashes = document.createElement("div");
         hashes.className = "c-hashes";
@@ -1539,6 +1857,24 @@ button:focus-visible, a:focus-visible {
 
       const acts = document.createElement("div");
       acts.className = "c-acts";
+
+      const hd = document.createElement("button");
+      hd.type = "button";
+      hd.className = "hide-btn";
+      hd.innerHTML = HIDE_ICO;
+      hd.title = "この端末で非表示にする";
+      hd.setAttribute("aria-label", item.title + "をこの端末で非表示にする");
+      hd.onclick = () => {
+        hidden[item.url] = 1;
+        saveHidden();
+        draw();
+        showToast("「" + item.title + "」を非表示にしました", "元に戻す", () => {
+          delete hidden[item.url];
+          saveHidden();
+          draw();
+          showToast("元に戻しました");
+        });
+      };
 
       const cp = document.createElement("button");
       cp.type = "button";
@@ -1568,6 +1904,7 @@ button:focus-visible, a:focus-visible {
         draw();
       };
 
+      acts.appendChild(hd);
       acts.appendChild(cp);
       acts.appendChild(f);
       d.appendChild(acts);
@@ -1597,6 +1934,13 @@ button:focus-visible, a:focus-visible {
 
   /* Global Keyboard Shortcuts */
   document.addEventListener("keydown", (ev) => {
+    if ($hiddenModal.classList.contains("open")) {
+      if (ev.key === "Escape") {
+        ev.preventDefault();
+        closeHiddenModal();
+      }
+      return;
+    }
     if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
     const tag = (ev.target && ev.target.tagName) || "";
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
@@ -1641,6 +1985,7 @@ button:focus-visible, a:focus-visible {
       favOrder,
       recent,
       usage,
+      hidden,
       theme: isDark() ? "dark" : "light"
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
@@ -1666,12 +2011,14 @@ button:focus-visible, a:focus-visible {
         if (Array.isArray(data.favOrder)) favOrder = data.favOrder;
         if (Array.isArray(data.recent)) recent = data.recent.slice(0, 5);
         if (data.usage && typeof data.usage === "object" && !Array.isArray(data.usage)) usage = data.usage;
+        if (data.hidden && typeof data.hidden === "object" && !Array.isArray(data.hidden)) hidden = data.hidden;
         if (data.theme === "dark") setTheme("dark");
         else if (data.theme === "light" || data.theme === "ivory") setTheme("light");
         syncFavOrder();
         saveFav();
         saveRecent();
         saveUsage();
+        saveHidden();
         draw();
         showToast("バックアップを読み込みました（お気に入り " + favOrder.length + "件）");
       } catch (err) {
