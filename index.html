@@ -50,10 +50,11 @@ try {
   --tag-note-bg: #fef5e5;
   --tag-own: #2c2c2c;
   --tag-own-bg: #efefef;
-  --tag-built: #b91c1c;
-  --tag-built-bg: #fee2e2;
-  --warn-bg: #fff8e6;
-  --warn-border: #f5c342;
+  --hash-bg: #ffffff;
+  --hash-border: #e4e4e4;
+  --hash-ink: #555555;
+  --hash-hover-bg: #1a1a1a;
+  --hash-hover-ink: #ffffff;
   --radius: 12px;
   color-scheme: light;
 }
@@ -83,10 +84,11 @@ try {
   --tag-note-bg: rgba(230, 184, 101, 0.13);
   --tag-own: #d6d6d6;
   --tag-own-bg: rgba(255, 255, 255, 0.09);
-  --tag-built: #fca5a5;
-  --tag-built-bg: rgba(239, 68, 68, 0.16);
-  --warn-bg: rgba(245, 195, 66, 0.12);
-  --warn-border: #d4a72c;
+  --hash-bg: #202020;
+  --hash-border: #2f2f2f;
+  --hash-ink: #b0b0b0;
+  --hash-hover-bg: #f0f0f0;
+  --hash-hover-ink: #111111;
   color-scheme: dark;
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -107,10 +109,9 @@ body {
     clamp(18px, 5vw, 52px)
     calc(clamp(44px, 6vw, 68px) + env(safe-area-inset-bottom, 0px));
 }
-body.modal-open { overflow: hidden; }
 .wrap { max-width: 1180px; margin: 0 auto; }
 
-/* Header (Color Hunt風：純白＋中央ピル検索) */
+/* Header */
 header {
   display: grid;
   grid-template-columns: auto 1fr auto;
@@ -420,7 +421,7 @@ main {
   gap: clamp(12px, 1.8vw, 18px);
 }
 
-/* Card (Clean Flat Surface, Zero Drop Shadow, Zero Motion) */
+/* Card */
 .c {
   position: relative;
   display: flex;
@@ -437,16 +438,19 @@ main {
 .c[draggable="true"] { cursor: grab; }
 .c.dragging { opacity: 0.4; }
 .c.drag-over { border-color: var(--ink); border-style: dashed; }
-.c a {
+.c a.c-link {
+  flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 18px;
-  height: 100%;
-  padding: 17px 19px 19px;
+  gap: 16px;
+  padding: 17px 19px 18px;
   color: inherit;
   text-decoration: none;
   border-radius: var(--radius);
+}
+.c.has-hashes a.c-link {
+  padding-bottom: 11px;
 }
 .c-head {
   display: flex;
@@ -478,7 +482,6 @@ main {
 .c-tag.note { color: var(--tag-note); background: var(--tag-note-bg); }
 .c-tag.own { color: var(--tag-own); background: var(--tag-own-bg); }
 .c-tag.hot { color: var(--hot); background: var(--hot-bg); }
-.c-tag.built { color: var(--tag-built); background: var(--tag-built-bg); }
 
 /* Card Body */
 .c-body { display: flex; align-items: center; gap: 12px; min-width: 0; }
@@ -496,12 +499,7 @@ main {
 }
 .c:hover .c-ico { border-color: var(--border-strong); }
 .c-ico svg { width: 19px; height: 19px; display: block; border-radius: 3px; }
-.c-ico img.fav {
-  width: 19px;
-  height: 19px;
-  object-fit: contain;
-  border-radius: 3px;
-}
+.c-ico img.fav,
 .c-ico img.custom-img {
   width: 19px;
   height: 19px;
@@ -545,7 +543,42 @@ mark {
   padding: 0 2px;
 }
 
-/* Card Actions (Top-Right Compact) */
+/* Card Hash Labels (自作ツール用) */
+.c-hashes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 0 19px 14px;
+}
+.c-hash {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border: 1px solid var(--hash-border);
+  border-radius: 999px;
+  background: var(--hash-bg);
+  color: var(--hash-ink);
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.c-hash .hdot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--dot, #888);
+  flex: none;
+}
+.c-hash:hover {
+  background: var(--hash-hover-bg);
+  border-color: var(--hash-hover-bg);
+  color: var(--hash-hover-ink);
+}
+
+/* Card Actions */
 .c-acts {
   position: absolute;
   top: 10px;
@@ -653,206 +686,6 @@ footer {
 }
 #toast.show { display: block; }
 
-/* Built-in Checklist Sheet Modal */
-#sheetOverlay {
-  position: fixed;
-  inset: 0;
-  z-index: 80;
-  background: rgba(0, 0, 0, 0.45);
-  display: none;
-  justify-content: center;
-  align-items: flex-start;
-  overflow-y: auto;
-  padding: clamp(12px, 3vw, 32px);
-}
-#sheetOverlay.open { display: flex; }
-.sheet-dialog {
-  width: 100%;
-  max-width: 920px;
-  background: var(--bg);
-  color: var(--ink);
-  border: 1px solid var(--border-strong);
-  border-radius: 14px;
-  padding: clamp(18px, 3vw, 28px);
-  margin: auto 0;
-}
-.sheet-head {
-  border-top: 4px solid #bf0000;
-  padding-top: 14px;
-  margin-bottom: 18px;
-}
-.sheet-head-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 14px;
-}
-.sheet-head h2 {
-  margin: 0 0 6px;
-  font-size: 1.3rem;
-  line-height: 1.35;
-}
-.sheet-close {
-  flex: none;
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--ink-sub);
-  font-size: 18px;
-  line-height: 1;
-  cursor: pointer;
-}
-.sheet-close:hover { border-color: var(--border-strong); color: var(--ink); background: var(--surface-hover); }
-.sheet-meta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 16px;
-  font-size: 12.5px;
-  color: var(--ink-sub);
-}
-.sheet-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin-top: 14px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border);
-}
-.progress-wrap { flex: 1; min-width: 200px; }
-.progress-label {
-  font-size: 12px;
-  font-weight: 600;
-  margin-bottom: 5px;
-  display: flex;
-  justify-content: space-between;
-}
-.progress-bar {
-  width: 100%;
-  height: 8px;
-  background: var(--border);
-  border-radius: 999px;
-  overflow: hidden;
-}
-.progress-fill {
-  height: 100%;
-  width: 0%;
-  background: #16a34a;
-}
-.sheet-btn {
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
-  color: var(--ink);
-  padding: 7px 13px;
-  border-radius: 8px;
-  font: inherit;
-  font-size: 12.5px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.sheet-btn:hover { background: var(--surface-hover); }
-.sheet-btn.primary {
-  background: #bf0000;
-  border-color: #bf0000;
-  color: #ffffff;
-}
-.sheet-btn.primary:hover { background: #9e0000; }
-
-.sheet-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 16px 18px;
-  margin-bottom: 14px;
-}
-.sheet-card h3 {
-  margin: 0 0 10px;
-  font-size: 1rem;
-  padding-bottom: 7px;
-  border-bottom: 2px solid #bf0000;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-.sheet-card.yahoo h3 { border-bottom-color: #ff0033; }
-.s-badge {
-  font-size: 11px;
-  padding: 2px 7px;
-  border-radius: 4px;
-  font-weight: 700;
-}
-.s-badge-must { background: #fee2e2; color: #b91c1c; }
-.s-badge-warn { background: #fef3c7; color: #b45309; }
-.s-badge-yahoo { background: #ffe4e6; color: #be123c; }
-.s-badge-auto { background: #e0f2fe; color: #0369a1; }
-
-ul.s-checklist { list-style: none; padding: 0; margin: 0; }
-ul.s-checklist li {
-  padding: 10px 4px;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-}
-ul.s-checklist li:last-child { border-bottom: none; }
-ul.s-checklist li.checked .item-title { text-decoration: line-through; color: var(--ink-mute); }
-ul.s-checklist input[type="checkbox"] {
-  width: 17px;
-  height: 17px;
-  margin-top: 3px;
-  cursor: pointer;
-  accent-color: #16a34a;
-  flex-shrink: 0;
-}
-.item-body { flex: 1; min-width: 0; }
-.item-title { font-weight: 600; font-size: 13.5px; cursor: pointer; }
-.item-desc { font-size: 12.5px; color: var(--ink-sub); margin-top: 4px; line-height: 1.65; }
-.sheet-dialog code {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  padding: 1px 5px;
-  border-radius: 4px;
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 12px;
-  word-break: break-all;
-}
-.sheet-dialog table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 10px;
-  font-size: 12.5px;
-}
-.sheet-dialog th, .sheet-dialog td {
-  border: 1px solid var(--border);
-  padding: 7px 10px;
-  text-align: left;
-}
-.sheet-dialog th { background: var(--bg); }
-.note-box {
-  background: var(--warn-bg);
-  border-left: 4px solid var(--warn-border);
-  padding: 10px 12px;
-  border-radius: 6px;
-  font-size: 12.5px;
-  margin-top: 10px;
-}
-.memo-input {
-  width: 100%;
-  margin-top: 8px;
-  padding: 8px 10px;
-  border: 1px solid var(--border-strong);
-  border-radius: 6px;
-  background: var(--bg);
-  color: var(--ink);
-  font: inherit;
-  font-size: 13px;
-  resize: vertical;
-}
-
 /* Focus */
 button:focus-visible, a:focus-visible {
   outline: 2px solid var(--ink);
@@ -876,16 +709,6 @@ button:focus-visible, a:focus-visible {
   .c .copy-btn { opacity: 0.7; }
   .foot-keys { display: none; }
 }
-
-/* Print (チェックシート表示中はシートのみ綺麗に印刷) */
-@media print {
-  body { background: #fff !important; color: #222 !important; padding: 0 !important; }
-  body.modal-open .wrap, body.modal-open #toast { display: none !important; }
-  #sheetOverlay { position: static; background: none; padding: 0; display: block !important; }
-  .sheet-dialog { max-width: none; border: 0; padding: 0; background: #fff; color: #222; }
-  .sheet-controls, .sheet-close, .no-print { display: none !important; }
-  .sheet-card { background: #fff; border: 1px solid #ccc; break-inside: avoid; }
-}
 </style>
 </head>
 <body>
@@ -907,7 +730,7 @@ button:focus-visible, a:focus-visible {
       <svg class="search-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
       </svg>
-      <input id="q" type="search" placeholder="検索..." autocomplete="off" spellcheck="false" aria-label="全アイテムを検索">
+      <input id="q" type="search" placeholder="検索（ツール名・#タグ・URL）..." autocomplete="off" spellcheck="false" aria-label="全アイテムを検索">
       <span class="search-kbd" aria-hidden="true">/</span>
       <button id="qClr" class="search-clr" type="button" aria-label="検索をクリア" title="検索をクリア (Esc)">×</button>
     </div>
@@ -934,216 +757,12 @@ button:focus-visible, a:focus-visible {
       ※「商用可」「条件付」などの表記は目安です。実際の利用範囲（クレジット表記・点数制限・再配布等）は各サイトの最新規約をご確認ください。
     </div>
     <div class="foot-util">
-      <span class="foot-keys">Keys: [/] Search / [1–6] Tab / [← →] Move / [D] Theme</span>
-      <button id="expBtn" class="foot-btn" type="button" title="お気に入り・並び順・利用回数・チェック状態を保存">Export</button>
+      <span class="foot-keys">Keys: [/] Search / [1–5] Tab / [← →] Move / [D] Theme</span>
+      <button id="expBtn" class="foot-btn" type="button" title="お気に入り・並び順・利用回数を保存">Export</button>
       <button id="impBtn" class="foot-btn" type="button" title="バックアップJSONを読み込み">Import</button>
       <input id="impFile" type="file" accept="application/json,.json" hidden>
     </div>
   </footer>
-</div>
-
-<!-- 内蔵：楽天・Yahoo! 商品ページ作成チェックシート -->
-<div id="sheetOverlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-  <div class="sheet-dialog">
-    <div class="sheet-head">
-      <div class="sheet-head-top">
-        <h2 id="sheetTitle">楽天・Yahoo! 商品ページ作成チェックシート</h2>
-        <button id="sheetClose" class="sheet-close" type="button" aria-label="閉じる" title="閉じる (Esc)">×</button>
-      </div>
-      <div class="sheet-meta">
-        <span>商品ページ制作・登録時の確認用（ブラウザ自動保存対応）</span>
-        <span>更新日: 2026-12-05</span>
-      </div>
-      <div class="sheet-controls">
-        <div class="progress-wrap">
-          <div class="progress-label">
-            <span>チェック進捗</span>
-            <span id="progress-text">0 / 0 (0%)</span>
-          </div>
-          <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
-        </div>
-        <button id="sheetReset" class="sheet-btn" type="button">チェックをリセット</button>
-        <button id="sheetPrint" class="sheet-btn primary" type="button">印刷 / PDF保存</button>
-      </div>
-    </div>
-
-    <section class="sheet-card">
-      <h3>1. コード・番号の整合性と自動注文連携 <span class="s-badge s-badge-must">最重要</span></h3>
-      <ul class="s-checklist">
-        <li>
-          <input type="checkbox" id="chk-code-match">
-          <div class="item-body">
-            <label class="item-title" for="chk-code-match">商品管理番号・商品番号・商品コード・SKU管理番号を一致させる</label>
-            <div class="item-desc">商品管理番号（半角32文字以内）は商品ページURL（<code>https://item.rakuten.co.jp/店舗URL/商品管理番号/</code>）の一部となり、登録後の修正不可。SKU管理番号を変更すると配送方法セット等が初期値に戻るため必ず再確認する。</div>
-          </div>
-        </li>
-        <li>
-          <input type="checkbox" id="chk-pa-sync">
-          <div class="item-body">
-            <label class="item-title" for="chk-pa-sync">楽天とYahoo!の商品コード表記を完全に一致させる <span class="s-badge s-badge-auto">Power Automate連携</span></label>
-            <div class="item-desc">Power Automateによる自動注文処理で「商品コード」から検索して商品名を表示させる仕様のため、楽天とYahoo!で違いがあると表示不具合が発生する。</div>
-          </div>
-        </li>
-        <li>
-          <input type="checkbox" id="chk-hagiwara">
-          <div class="item-body">
-            <label class="item-title" for="chk-hagiwara">商品コードを変更した場合は、必ず萩原さんへ共有する <span class="s-badge s-badge-warn">要連絡</span></label>
-            <div class="item-desc">既存ページの商品コードを変更した際は、連携トラブル防止のため萩原さんへ報告する。</div>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <section class="sheet-card">
-      <h3>2. 商品名・キャッチコピー・文字表記ルール</h3>
-      <ul class="s-checklist">
-        <li>
-          <input type="checkbox" id="chk-half-paren">
-          <div class="item-body">
-            <label class="item-title" for="chk-half-paren">括弧 <code>()</code> は半角を使用し、閉じ括弧の後に半角スペースを入れる</label>
-            <div class="item-desc">例：<code>(１本) </code> のように半角括弧＋閉じ括弧直後の半角スペースを徹底する（商品名正等表記時も含む）。</div>
-          </div>
-        </li>
-        <li>
-          <input type="checkbox" id="chk-maker-set">
-          <div class="item-body">
-            <label class="item-title" for="chk-maker-set">メーカーのセット品のみ「メーカーセット」と明記する</label>
-            <div class="item-desc">自社セット品と区別するため、メーカー純正のセット品には「メーカーセット」の文字を入れ、どこまでが商品名か分かりやすくする。</div>
-          </div>
-        </li>
-        <li>
-          <input type="checkbox" id="chk-brand-word">
-          <div class="item-body">
-            <label class="item-title" for="chk-brand-word">知名度の高いブランド名を商品名に織り込む</label>
-            <div class="item-desc">例：無名の「FAEL」だけでなく、使用しているカッターが「OLFA」であれば「OLFA」を商品名に入れる。</div>
-          </div>
-        </li>
-        <li>
-          <input type="checkbox" id="chk-name-format">
-          <div class="item-body">
-            <label class="item-title" for="chk-name-format">文字数制限・改行エラー・シリーズ名（<code>ｼﾘｰｽﾞ</code>）の確認</label>
-            <div class="item-desc">商品名：全角127文字以内（エンターキー改行や末尾改行はエラー原因）。キャッチコピー：全角87文字以内。楽天でシリーズ名がない場合は商品名を記入してよい。</div>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <section class="sheet-card">
-      <h3>3. 送料設定（送料別 / ネコポス）・画像・案内文</h3>
-      <ul class="s-checklist">
-        <li>
-          <input type="checkbox" id="chk-shipping-type">
-          <div class="item-body">
-            <label class="item-title" for="chk-shipping-type">送料区分（原則「送料別」か「ネコポス」か）を確認する</label>
-            <div class="item-desc">
-              <strong>【原則：送料別の場合】</strong><br>
-              ・商品名に「ネコポス」と書かない<br>
-              ・代引き不可／送料無料の画像を削除する（なければ不要）<br>
-              ・送料別の画像（3980円関連画像）を合わせる<br>
-              ・案内文は「<code>北海道、沖縄、離島への送料はお見積りとなります。</code>」で統一<br><br>
-              <strong>【ネコポスの場合】</strong><br>
-              ・「送料無料」を選択し、商品名に <code>(ネコポス 代金引換不可)</code> を記載<br>
-              ・代引き不可／送料無料画像を使用：<br>
-              <code>https://image.rakuten.co.jp/takisyo/cabinet/yuu_daibikihuka.jpg</code><br>
-              （リサイズURL：<code>https://tshop.r10s.jp/takisyo/cabinet/yuu_daibikihuka.jpg?downsize=300:*</code>）
-            </div>
-          </div>
-        </li>
-        <li>
-          <input type="checkbox" id="chk-price-tax">
-          <div class="item-body">
-            <label class="item-title" for="chk-price-tax">価格設定・消費税・表示価格（二重価格）の確認</label>
-            <div class="item-desc">送料別設定例：通常購入販売価格 <code>2,636</code> / 表示価格 <code>メーカー希望小売価格 オープン価格</code> / 消費税率 <code>店舗の税率設定を使用</code> / 消費税 <code>税別</code>（当店通常価格設定時は元値入力）。</div>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <section class="sheet-card">
-      <h3>4. 仕様・属性・商品オプション（注文書セルはみ出し対策）</h3>
-      <ul class="s-checklist">
-        <li>
-          <input type="checkbox" id="chk-spec-attrs">
-          <div class="item-body">
-            <label class="item-title" for="chk-spec-attrs">ブランド名・JAN（カタログID）・カラー・シリーズ・名前・zm / zs の整合確認</label>
-            <div class="item-desc">製品情報（ジャンルID・カタログID・必須商品属性）に漏れや不一致がないか確認する。</div>
-          </div>
-        </li>
-        <li>
-          <input type="checkbox" id="chk-short-option">
-          <div class="item-body">
-            <label class="item-title" for="chk-short-option">商品オプション（項目名・選択肢名）・法人名記入・フリーテキスト見出しを極力短くする <span class="s-badge s-badge-warn">注文書対策</span></label>
-            <div class="item-desc">長文になると注文書出力時にセルからはみ出して肝心な情報が見えなくなるため、見出しテキスト・項目名・中身の項目名すべて簡潔に短く記載する。</div>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <section class="sheet-card">
-      <h3>5. 楽天RMS 登録手順・表示ステータス確認</h3>
-      <ul class="s-checklist">
-        <li>
-          <input type="checkbox" id="chk-rms-steps">
-          <div class="item-body">
-            <label class="item-title" for="chk-rms-steps">STEP1〜STEP8 の登録フロー・バリエーション確定・画像（R-Cabinet）確認</label>
-            <div class="item-desc">STEP1[商品一覧・登録] → STEP2[新規商品登録]・基本情報 → STEP3バリエーション作成・SKU確定（確定まで他タブ編集不可） → STEP4価格・販売設定 → STEP5在庫・配送 → STEP6製品情報 → STEP7ページデザイン（R-Cabinet画像URL・カテゴリ反映最大24時間） → STEP8登録完了。</div>
-          </div>
-        </li>
-        <li>
-          <input type="checkbox" id="chk-warehouse">
-          <div class="item-body">
-            <label class="item-title" for="chk-warehouse">倉庫指定・SKU倉庫指定・サーチ表示・注文ボタンの確認</label>
-            <div class="item-desc">商品ページを表示させる場合は「販売中」かつ「販売中SKUが1つ以上」あり、[注文ボタンを表示] になっていることを確認する。</div>
-          </div>
-        </li>
-      </ul>
-      <table>
-        <thead>
-          <tr>
-            <th>商品ステータス</th>
-            <th>SKUステータス</th>
-            <th>商品ページの表示可否</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>販売中</td><td>全SKU販売中</td><td>表示される</td></tr>
-          <tr><td>販売中</td><td>一部SKU倉庫・一部SKU販売中</td><td>表示される（※倉庫設定SKUは非表示）</td></tr>
-          <tr><td>販売中 / 倉庫</td><td>全SKU倉庫（または商品自体が倉庫）</td><td>ページ非表示</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section class="sheet-card yahoo">
-      <h3>6. Yahoo!ショッピング側の設定 <span class="s-badge s-badge-yahoo">Yahoo!</span></h3>
-      <ul class="s-checklist">
-        <li>
-          <input type="checkbox" id="chk-yahoo-id">
-          <div class="item-body">
-            <label class="item-title" for="chk-yahoo-id">楽天商品コードとYahoo! ID（商品コード）を楽天と完全に合わせる</label>
-            <div class="item-desc">Power Automateの注文データ検索・商品名表示エラーを防ぐため、英数字・ハイフン等を含め一致させる。</div>
-          </div>
-        </li>
-        <li>
-          <input type="checkbox" id="chk-yahoo-shipping">
-          <div class="item-body">
-            <label class="item-title" for="chk-yahoo-shipping">Yahoo!側の送料を合わせる箇所は「デフォルト」で設定する</label>
-            <div class="item-desc">個別調整せずデフォルト設定を使用する。</div>
-          </div>
-        </li>
-        <li>
-          <input type="checkbox" id="chk-yahoo-category">
-          <div class="item-body">
-            <label class="item-title" for="chk-yahoo-category">Yahoo!カテゴリの設定・確認（※詳細ルール追記用）</label>
-            <div class="item-desc">プロダクトカテゴリ・ストア内カテゴリの設定を確認する。</div>
-          </div>
-        </li>
-      </ul>
-      <div class="note-box no-print">
-        <strong>追記メモ欄（ブラウザに一時保存されます）：</strong>
-        <textarea id="free-memo" class="memo-input" rows="3" placeholder="Yahoo!カテゴリの詳細ルールや、制作中に気づいた追加メモがあればここに入力できます..."></textarea>
-      </div>
-    </section>
-  </div>
 </div>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -1152,23 +771,41 @@ button:focus-visible, a:focus-visible {
 (() => {
   "use strict";
 
-  const G = ["素材サイト", "自作ツール", "ジェネレータ", "マニュアル"];
-  const SC = ["写真", "イラスト", "アイコン・SVG", "配色", "CSS・動き", "Stella", "UI・ツール"];
-  /* -2: よく使う / -1: お気に入り / 1: 自作ツール / 0: 素材サイト / 2: ジェネレータ / 3: マニュアル */
-  const TAB_ORDER = [-2, -1, 1, 0, 2, 3];
+  /* 0: 素材サイト / 1: 自作ツール / 2: マニュアル */
+  const G = ["素材サイト", "自作ツール", "マニュアル"];
+  /* -2: よく使う / -1: お気に入り / 1: 自作ツール / 0: 素材サイト / 2: マニュアル */
+  const TAB_ORDER = [-2, -1, 1, 0, 2];
   const TAB_LABELS = { "-2": "よく使う", "-1": "お気に入り" };
   const FREQUENT_LIMIT = 12;
-  const CHECKLIST_HASH = "#checklist-rakuten-yahoo";
-  const CHECKLIST_KEY = "rakuten_yahoo_checklist_v1";
+
+  /* カテゴリ別サブフィルタ定義 */
+  const SUB_CONFIG = {
+    0: {
+      prefix: "",
+      items: ["写真", "イラスト", "アイコン・SVG", "配色", "CSS・動き", "Stella", "UI・ツール"]
+    },
+    1: {
+      prefix: "#",
+      items: ["商品ページ制作", "運送・配送", "デザイン", "ジェネレータ", "チェックシート", "その他"]
+    }
+  };
 
   const SUB_DOTS = {
+    /* 素材サイト */
     "写真": "#2a9d8f",
     "イラスト": "#f4a261",
     "アイコン・SVG": "#3a86ff",
     "配色": "multi",
     "CSS・動き": "#b5179e",
     "Stella": "#457b9d",
-    "UI・ツール": "#55a630"
+    "UI・ツール": "#55a630",
+    /* 自作ツール */
+    "商品ページ制作": "#e05252",
+    "運送・配送": "#2589bd",
+    "デザイン": "#8e59d8",
+    "ジェネレータ": "#e68a1e",
+    "チェックシート": "#bf0000",
+    "その他": "#6f7782"
   };
 
   const TAB_ICONS = {
@@ -1176,8 +813,7 @@ button:focus-visible, a:focus-visible {
     "-1": '<svg class="tab-ico star-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
     "1": '<svg class="tab-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
     "0": '<svg class="tab-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
-    "2": '<svg class="tab-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="7" x2="7" y2="7"/><line x1="13" y1="7" x2="21" y2="7"/><circle cx="10" cy="7" r="3"/><line x1="3" y1="17" x2="11" y2="17"/><line x1="17" y1="17" x2="21" y2="17"/><circle cx="14" cy="17" r="3"/></svg>',
-    "3": '<svg class="tab-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>'
+    "2": '<svg class="tab-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>'
   };
 
   const COPY_ICO = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
@@ -1201,11 +837,12 @@ button:focus-visible, a:focus-visible {
     "https://chi-papa.github.io/table-layout-generator/": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="9" width="46" height="46" fill="none" stroke="currentColor" stroke-width="4"/><g fill="currentColor"><rect x="11" y="11" width="28" height="28"/><rect x="7" y="7" width="8" height="8"/><rect x="35" y="7" width="8" height="8"/><rect x="7" y="35" width="8" height="8"/><rect x="35" y="35" width="8" height="8"/></g></svg>',
     "https://chi-papa.github.io/flexbox-generator/": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="15" fill="#111"/><g transform="translate(6.4,6.4) scale(0.8)" fill="#fff"><rect x="8" y="8" width="21" height="48"/><rect x="35" y="8" width="21" height="21"/><rect x="35" y="35" width="21" height="21"/></g></svg>',
     "https://chi-papa.github.io/jan-qr-label-maker/": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#111111"/><g fill="#ffffff"><rect x="16" y="18" width="5" height="18"/><rect x="24" y="18" width="3" height="18"/><rect x="30" y="18" width="6" height="18"/><rect x="40" y="18" width="7" height="28" rx="3.5"/><circle cx="25" cy="42.5" r="4.5"/></g></svg>',
-    "#checklist-rakuten-yahoo": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#bf0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 11l2 2 4-4"/><path d="M9 16h6"/></svg>'
+    "https://chi-papa.github.io/RY/": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#bf0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 11l2 2 4-4"/><path d="M9 16h6"/></svg>'
   };
 
-  /* [カテゴリ, サブカテゴリ, タイトル, URL, サブテキスト(任意), ラベル(任意)] */
+  /* [カテゴリ, サブ分類(文字列 or 配列), タイトル, URL, サブテキスト(任意), バッジ(任意)] */
   const D = [
+    /* 0: 素材サイト */
     [0,"写真","Unsplash","https://unsplash.com/ja","","商用可"],
     [0,"写真","Pexels","https://www.pexels.com/ja-jp/","","商用可"],
     [0,"写真","Pixabay","https://pixabay.com/ja/","","商用可"],
@@ -1254,29 +891,33 @@ button:focus-visible, a:focus-visible {
     [0,"Stella","Image Focal Point Lab","https://stella-create.co.jp/tools/css-image-focal-point-lab/?x=65&y=56&fit=cover","","要確認"],
     [0,"UI・ツール","Google Fonts","https://fonts.google.com/","","商用可"],
     [0,"UI・ツール","UI Pocket","https://www.ui-pocket.com/mobile/apps"],
-    [1,"","見積書作成ツール","https://chi-papa.github.io/miitsumori/","miitsumori"],
-    [1,"","取引先メーカーリンク集","https://chi-papa.github.io/agri-links/","agri-links"],
-    [1,"","配送荷物追跡ツール","https://chi-papa.github.io/multi-carrier-tracking/","multi-carrier-tracking"],
-    [1,"","ECサイト用ページ制作ツール","https://chi-papa.github.io/ec-table-craft/","テーブルレイアウト生成（セル結合）"],
-    [1,"","営業所クイック検索","https://chi-papa.github.io/carrier-office-search/","carrier-office-search"],
-    [1,"","記号コード変換","https://chi-papa.github.io/html-entity-symbol-converter/","記号 → 数値文字参照"],
-    [1,"","路線便 最安シミュレーター","https://chi-papa.github.io/route-freight-simulator/","九州（福岡）発 運賃比較"],
-    [1,"","価格シミュレーター","https://chi-papa.github.io/price-simulator/","price-simulator"],
-    [1,"","PIXELIA","https://chi-papa.github.io/PIXELIA/","画像・サムネイル制作エディタ"],
-    [1,"","Nefuda","https://chi-papa.github.io/Nefuda/","値上げ漏れ・価格チェック"],
-    [1,"","MONOC GRAPHIA","https://chi-papa.github.io/monoc-graphia/","ベクター・ラスター描画エディタ"],
-    [1,"","csv-batch-replacer","https://chi-papa.github.io/csv-batch-replacer/","楽天RMS CSV一括置換ツール"],
-    [2,"","テーブルレイアウト","https://chi-papa.github.io/table-layout-generator/","table-layout-generator","自作"],
-    [2,"","フレックスボックス","https://chi-papa.github.io/flexbox-generator/","flexbox-generator","自作"],
-    [2,"","画像圧縮","https://chi-papa.github.io/local-image-compressor/","local-image-compressor","自作"],
-    [2,"","JAN & QR ラベル作成ツール","https://chi-papa.github.io/jan-qr-label-maker/","バーコード・QR A4印刷","自作"],
-    [3,"","楽天・Yahoo! 商品ページ作成チェックシート","#checklist-rakuten-yahoo","制作・登録時の確認用（自動保存・印刷対応）","内蔵"],
-    [3,"","PX-M887F スキャン to メール設定","https://chi-papa.github.io/px-m887f-mail-setup/","EPSON 設定マニュアル"],
-    [3,"","Outlook 受信設定ガイド","https://chi-papa.github.io/outlook-shared-mail-guide/","クラシック版 確認・統一"]
+
+    /* 1: 自作ツール（ジェネレータ・チェックシート統合 / 複数タグ対応） */
+    [1,["チェックシート","商品ページ制作"],"楽天・Yahoo! 商品ページ作成チェックシート","https://chi-papa.github.io/RY/","制作・登録時の確認用"],
+    [1,["商品ページ制作","ジェネレータ"],"ECサイト用ページ制作ツール","https://chi-papa.github.io/ec-table-craft/","テーブルレイアウト生成（セル結合）"],
+    [1,["商品ページ制作"],"記号コード変換","https://chi-papa.github.io/html-entity-symbol-converter/","記号 → 数値文字参照"],
+    [1,["商品ページ制作"],"csv-batch-replacer","https://chi-papa.github.io/csv-batch-replacer/","楽天RMS CSV一括置換ツール"],
+    [1,["商品ページ制作"],"Nefuda","https://chi-papa.github.io/Nefuda/","値上げ漏れ・価格チェック"],
+    [1,["商品ページ制作","その他"],"価格シミュレーター","https://chi-papa.github.io/price-simulator/","price-simulator"],
+    [1,["運送・配送"],"配送荷物追跡ツール","https://chi-papa.github.io/multi-carrier-tracking/","multi-carrier-tracking"],
+    [1,["運送・配送"],"営業所クイック検索","https://chi-papa.github.io/carrier-office-search/","carrier-office-search"],
+    [1,["運送・配送"],"路線便 最安シミュレーター","https://chi-papa.github.io/route-freight-simulator/","九州（福岡）発 運賃比較"],
+    [1,["デザイン"],"PIXELIA","https://chi-papa.github.io/PIXELIA/","画像・サムネイル制作エディタ"],
+    [1,["デザイン"],"MONOC GRAPHIA","https://chi-papa.github.io/monoc-graphia/","ベクター・ラスター描画エディタ"],
+    [1,["デザイン","ジェネレータ"],"画像圧縮","https://chi-papa.github.io/local-image-compressor/","local-image-compressor"],
+    [1,["ジェネレータ","商品ページ制作"],"テーブルレイアウト","https://chi-papa.github.io/table-layout-generator/","table-layout-generator"],
+    [1,["ジェネレータ","デザイン"],"フレックスボックス","https://chi-papa.github.io/flexbox-generator/","flexbox-generator"],
+    [1,["ジェネレータ","運送・配送"],"JAN & QR ラベル作成ツール","https://chi-papa.github.io/jan-qr-label-maker/","バーコード・QR A4印刷"],
+    [1,["その他"],"見積書作成ツール","https://chi-papa.github.io/miitsumori/","miitsumori"],
+    [1,["その他"],"取引先メーカーリンク集","https://chi-papa.github.io/agri-links/","agri-links"],
+
+    /* 2: マニュアル */
+    [2,"","PX-M887F スキャン to メール設定","https://chi-papa.github.io/px-m887f-mail-setup/","EPSON 設定マニュアル"],
+    [2,"","Outlook 受信設定ガイド","https://chi-papa.github.io/outlook-shared-mail-guide/","クラシック版 確認・統一"]
   ];
 
   /* Helpers */
-  const host = (u) => u.startsWith("#") ? "内蔵シート" : u.replace(/^https?:\/\/(www\.)?/, "").split(/[\/?#]/)[0];
+  const host = (u) => u.replace(/^https?:\/\/(www\.)?/, "").split(/[\/?#]/)[0];
   const foldKana = (str) => String(str || "").toLowerCase().replace(/[\u30a1-\u30f6]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
   const normalizeText = (str) => foldKana(String(str || "").normalize("NFKC"));
   const monogram = (title) => {
@@ -1296,17 +937,21 @@ button:focus-visible, a:focus-visible {
   };
 
   /* Data Model */
-  const ITEMS = D.map(([cat, sub, title, url, desc = "", tag = ""]) => ({
-    cat,
-    sub,
-    title,
-    url,
-    desc,
-    tag,
-    isBuiltIn: url === CHECKLIST_HASH,
-    host: host(url),
-    searchKey: normalizeText([title, desc, url, G[cat] || "", sub, tag].join(" "))
-  }));
+  const ITEMS = D.map(([cat, subRaw, title, url, desc = "", tag = ""]) => {
+    const subs = Array.isArray(subRaw) ? subRaw.filter(Boolean) : (subRaw ? [subRaw] : []);
+    const hashWords = cat === 1 ? subs.map((t) => "#" + t) : [];
+    return {
+      cat,
+      subs,
+      sub: subs[0] || "",
+      title,
+      url,
+      desc,
+      tag,
+      host: host(url),
+      searchKey: normalizeText([title, desc, url, G[cat] || "", ...subs, ...hashWords, tag].join(" "))
+    };
+  });
   const byUrl = Object.fromEntries(ITEMS.map((item) => [item.url, item]));
 
   /* State */
@@ -1323,7 +968,7 @@ button:focus-visible, a:focus-visible {
   const getUsageLast = (url) => (usage[url] && typeof usage[url].last === "number") ? usage[url].last : 0;
 
   const syncFavOrder = () => {
-    const catOrder = { 1: 0, 2: 1, 3: 2, 0: 3 };
+    const catOrder = { 1: 0, 2: 1, 0: 2 };
     const seen = new Set();
     const clean = favOrder.filter((u) => {
       if (!fav[u] || !byUrl[u] || seen.has(u)) return false;
@@ -1340,7 +985,8 @@ button:focus-visible, a:focus-visible {
 
   /* 起動時は常に「よく使う」タブから開始 */
   let g = -2;
-  let s = -1; // -1 = すべて, 0..SC.length-1 = 各サブカテゴリ
+  /* カテゴリごとのサブタブ選択状態 (-1 = すべて) */
+  const subSel = { 0: -1, 1: -1 };
   let query = "";
   let lastRows = [];
   let dragUrl = null;
@@ -1359,7 +1005,6 @@ button:focus-visible, a:focus-visible {
   const $themeBtn = document.getElementById("themeBtn");
   const $toast = document.getElementById("toast");
   const $themeMeta = document.querySelector('meta[name="theme-color"]');
-  const $sheetOverlay = document.getElementById("sheetOverlay");
 
   const saveFav = () => { writeJSON("fav", fav); writeJSON("favOrder", favOrder); };
   const saveRecent = () => writeJSON("recent", recent);
@@ -1385,73 +1030,8 @@ button:focus-visible, a:focus-visible {
     if (tracked.length > 0) return { items: tracked, isFallback: false };
     const favItems = favOrder.map((u) => byUrl[u]).filter(Boolean);
     if (favItems.length > 0) return { items: favItems.slice(0, FREQUENT_LIMIT), isFallback: true };
-    return { items: ITEMS.filter((item) => item.cat === 1).slice(0, 8), isFallback: true };
+    return { items: ITEMS.filter((item) => item.cat === 1).slice(0, 9), isFallback: true };
   };
-
-  /* Built-in Checklist Sheet Controller */
-  const sheetCheckboxes = $sheetOverlay.querySelectorAll('input[type="checkbox"]');
-  const $progressText = document.getElementById("progress-text");
-  const $progressFill = document.getElementById("progress-fill");
-  const $freeMemo = document.getElementById("free-memo");
-
-  const updateSheetProgress = () => {
-    const total = sheetCheckboxes.length;
-    const checked = Array.from(sheetCheckboxes).filter((cb) => cb.checked).length;
-    const pct = total ? Math.round((checked / total) * 100) : 0;
-    $progressText.textContent = checked + " / " + total + " (" + pct + "%)";
-    $progressFill.style.width = pct + "%";
-    sheetCheckboxes.forEach((cb) => {
-      const li = cb.closest("li");
-      if (li) li.classList.toggle("checked", cb.checked);
-    });
-  };
-  const saveSheetState = () => {
-    const checks = {};
-    sheetCheckboxes.forEach((cb) => { checks[cb.id] = cb.checked; });
-    writeJSON(CHECKLIST_KEY, { checks, memo: $freeMemo.value });
-  };
-  const loadSheetState = () => {
-    const state = readJSON(CHECKLIST_KEY, null);
-    sheetCheckboxes.forEach((cb) => {
-      cb.checked = !!(state && state.checks && state.checks[cb.id] === true);
-    });
-    $freeMemo.value = (state && typeof state.memo === "string") ? state.memo : "";
-    updateSheetProgress();
-  };
-  const openChecklistSheet = () => {
-    loadSheetState();
-    $sheetOverlay.classList.add("open");
-    document.body.classList.add("modal-open");
-    $sheetOverlay.scrollTop = 0;
-  };
-  const closeChecklistSheet = () => {
-    $sheetOverlay.classList.remove("open");
-    document.body.classList.remove("modal-open");
-    if (location.hash === CHECKLIST_HASH) {
-      history.replaceState(null, "", location.pathname + location.search);
-    }
-    if (g === -2) draw();
-  };
-
-  sheetCheckboxes.forEach((cb) => {
-    cb.addEventListener("change", () => {
-      updateSheetProgress();
-      saveSheetState();
-    });
-  });
-  $freeMemo.addEventListener("input", saveSheetState);
-  document.getElementById("sheetClose").onclick = closeChecklistSheet;
-  $sheetOverlay.addEventListener("click", (ev) => {
-    if (ev.target === $sheetOverlay) closeChecklistSheet();
-  });
-  document.getElementById("sheetReset").onclick = () => {
-    sheetCheckboxes.forEach((cb) => { cb.checked = false; });
-    updateSheetProgress();
-    saveSheetState();
-    showToast("チェックをリセットしました");
-  };
-  document.getElementById("sheetPrint").onclick = () => window.print();
-  loadSheetState();
 
   /* Theme Control */
   const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
@@ -1578,7 +1158,6 @@ button:focus-visible, a:focus-visible {
 
   /* Clipboard Copy */
   const copyUrl = (url, btn) => {
-    const targetText = url.startsWith("#") ? (location.href.split("#")[0] + url) : url;
     const done = () => {
       btn.classList.add("copied");
       btn.innerHTML = CHECK_ICO;
@@ -1591,7 +1170,7 @@ button:focus-visible, a:focus-visible {
     };
     const fallback = () => {
       const ta = document.createElement("textarea");
-      ta.value = targetText;
+      ta.value = url;
       ta.style.position = "fixed";
       ta.style.opacity = "0";
       document.body.appendChild(ta);
@@ -1600,10 +1179,22 @@ button:focus-visible, a:focus-visible {
       document.body.removeChild(ta);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(targetText).then(done).catch(fallback);
+      navigator.clipboard.writeText(url).then(done).catch(fallback);
     } else {
       fallback();
     }
+  };
+
+  /* Jump to 自作ツール > #タグ */
+  const jumpToOwnTag = (tagLabel) => {
+    const idx = SUB_CONFIG[1].items.indexOf(tagLabel);
+    if (idx === -1) return;
+    query = "";
+    $q.value = "";
+    $searchWrap.classList.remove("has-val");
+    g = 1;
+    subSel[1] = idx;
+    draw();
   };
 
   /* Recent Bar */
@@ -1625,22 +1216,14 @@ button:focus-visible, a:focus-visible {
       const a = document.createElement("a");
       a.className = "rec-item";
       a.href = u;
-      if (!item.isBuiltIn) {
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-      }
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
       a.title = item.title + " — " + (item.desc || item.host);
       const sp = document.createElement("span");
       sp.textContent = item.title;
       a.appendChild(sp);
-      a.addEventListener("click", (ev) => {
-        recordVisit(u);
-        if (item.isBuiltIn) {
-          ev.preventDefault();
-          openChecklistSheet();
-        }
-      });
-      a.addEventListener("auxclick", (ev) => { if (ev.button === 1 && !item.isBuiltIn) recordVisit(u); });
+      a.addEventListener("click", () => recordVisit(u));
+      a.addEventListener("auxclick", (ev) => { if (ev.button === 1) recordVisit(u); });
       $recent.appendChild(a);
     });
 
@@ -1666,7 +1249,7 @@ button:focus-visible, a:focus-visible {
     if (focusInput) $q.focus();
   };
 
-  /* Tab Click Delegation (確実なタブ切替) */
+  /* Tab Click Delegation */
   $top.addEventListener("click", (ev) => {
     const btn = ev.target.closest("button[data-tab]");
     if (!btn) return;
@@ -1683,8 +1266,8 @@ button:focus-visible, a:focus-visible {
 
   $sub.addEventListener("click", (ev) => {
     const btn = ev.target.closest("button[data-sub]");
-    if (!btn) return;
-    s = Number(btn.dataset.sub);
+    if (!btn || !SUB_CONFIG[g]) return;
+    subSel[g] = Number(btn.dataset.sub);
     draw();
   });
 
@@ -1731,23 +1314,26 @@ button:focus-visible, a:focus-visible {
 
     drawRecent();
 
-    /* Sub Tabs (素材サイト選択時のみ表示) */
+    /* Sub Tabs (自作ツール・素材サイトで表示) */
     $sub.textContent = "";
-    const showSub = !isSearching && g === 0;
-    $sub.style.display = showSub ? "flex" : "none";
-    if (showSub) {
-      const subItems = [{ idx: -1, label: "すべて", count: ITEMS.filter((it) => it.cat === 0).length }].concat(
-        SC.map((label, idx) => ({
+    const subCfg = !isSearching ? SUB_CONFIG[g] : null;
+    const activeSubIdx = subCfg ? subSel[g] : -1;
+    $sub.style.display = subCfg ? "flex" : "none";
+    if (subCfg) {
+      const catTotal = ITEMS.filter((it) => it.cat === g).length;
+      const subItems = [{ idx: -1, label: "すべて", display: "すべて", count: catTotal }].concat(
+        subCfg.items.map((label, idx) => ({
           idx,
           label,
-          count: ITEMS.filter((it) => it.cat === 0 && it.sub === label).length
+          display: subCfg.prefix + label,
+          count: ITEMS.filter((it) => it.cat === g && it.subs.includes(label)).length
         }))
       );
       subItems.forEach((tab) => {
         const b = document.createElement("button");
         b.type = "button";
         b.dataset.sub = String(tab.idx);
-        b.setAttribute("aria-selected", String(tab.idx === s));
+        b.setAttribute("aria-selected", String(tab.idx === activeSubIdx));
         if (tab.idx >= 0 && SUB_DOTS[tab.label]) {
           const dot = document.createElement("span");
           const dv = SUB_DOTS[tab.label];
@@ -1755,7 +1341,7 @@ button:focus-visible, a:focus-visible {
           if (dv !== "multi") dot.style.setProperty("--dot", dv);
           b.appendChild(dot);
         }
-        b.appendChild(document.createTextNode(tab.label));
+        b.appendChild(document.createTextNode(tab.display));
         const sn = document.createElement("span");
         sn.className = "snum";
         sn.textContent = String(tab.count);
@@ -1777,10 +1363,11 @@ button:focus-visible, a:focus-visible {
     } else if (g === -1) {
       rows = favOrder.map((u) => byUrl[u]).filter(Boolean);
     } else {
+      const selectedSubLabel = (subCfg && activeSubIdx >= 0) ? subCfg.items[activeSubIdx] : null;
       rows = ITEMS.filter((item) => {
         if (item.cat !== g) return false;
-        if (g !== 0 || s === -1) return true;
-        return item.sub === SC[s];
+        if (!selectedSubLabel) return true;
+        return item.subs.includes(selectedSubLabel);
       });
       rows.sort((a, b) => (fav[b.url] ? 1 : 0) - (fav[a.url] ? 1 : 0));
     }
@@ -1792,7 +1379,7 @@ button:focus-visible, a:focus-visible {
     if (isSearching) metaText += ' — "' + trimmed + '"';
     else if (g === -2) metaText += freqResult.isFallback ? " — 初期候補（クリックで自動集計）" : " — 利用回数順";
     else if (g === -1) metaText += rows.length > 1 ? " — DRAG TO REORDER" : " — FAVORITES";
-    else if (g === 0) metaText += " — " + (s === -1 ? "すべて" : SC[s]);
+    else if (subCfg) metaText += " — " + (activeSubIdx === -1 ? "すべて" : subCfg.prefix + subCfg.items[activeSubIdx]);
     $cnt.textContent = metaText;
 
     /* Cards Grid */
@@ -1817,13 +1404,14 @@ button:focus-visible, a:focus-visible {
 
     const canReorder = !isSearching && g === -1 && rows.length > 1;
     const isFrequentView = !isSearching && g === -2;
-    const showCatContext = isSearching || g === -2 || g === -1 || (g === 0 && s === -1);
+    const showCatContext = isSearching || g === -2 || g === -1 || (g === 0 && activeSubIdx === -1);
 
     rows.forEach((item, idx) => {
       const isFav = !!fav[item.url];
       const useCount = getUsageCount(item.url);
+      const hasHashes = item.cat === 1 && item.subs.length > 0;
       const d = document.createElement("article");
-      d.className = "c" + (isFav ? " f" : "");
+      d.className = "c" + (isFav ? " f" : "") + (hasHashes ? " has-hashes" : "");
 
       if (canReorder) {
         d.draggable = true;
@@ -1863,21 +1451,14 @@ button:focus-visible, a:focus-visible {
       }
 
       const a = document.createElement("a");
+      a.className = "c-link";
       a.href = item.url;
-      if (!item.isBuiltIn) {
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-      }
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
       a.draggable = false;
-      a.title = item.title + (item.desc ? " — " + item.desc : "") + (item.isBuiltIn ? "" : "\n" + item.url);
-      a.addEventListener("click", (ev) => {
-        recordVisit(item.url);
-        if (item.isBuiltIn) {
-          ev.preventDefault();
-          openChecklistSheet();
-        }
-      });
-      a.addEventListener("auxclick", (ev) => { if (ev.button === 1 && !item.isBuiltIn) recordVisit(item.url); });
+      a.title = item.title + (item.desc ? " — " + item.desc : "") + "\n" + item.url;
+      a.addEventListener("click", () => recordVisit(item.url));
+      a.addEventListener("auxclick", (ev) => { if (ev.button === 1) recordVisit(item.url); });
 
       const head = document.createElement("div");
       head.className = "c-head";
@@ -1896,8 +1477,7 @@ button:focus-visible, a:focus-visible {
         head.appendChild(badge);
       } else if (item.tag) {
         const tag = document.createElement("span");
-        const cls = item.tag === "商用可" ? "ok"
-          : (item.tag === "自作" ? "own" : (item.tag === "内蔵" ? "built" : "note"));
+        const cls = item.tag === "商用可" ? "ok" : (item.tag === "自作" ? "own" : "note");
         tag.className = "c-tag " + cls;
         tag.textContent = item.tag;
         head.appendChild(tag);
@@ -1917,7 +1497,7 @@ button:focus-visible, a:focus-visible {
       const arrow = document.createElement("span");
       arrow.className = "c-arrow";
       arrow.setAttribute("aria-hidden", "true");
-      arrow.textContent = item.isBuiltIn ? "→" : "↗";
+      arrow.textContent = "↗";
       trow.appendChild(b);
       trow.appendChild(arrow);
 
@@ -1931,6 +1511,31 @@ button:focus-visible, a:focus-visible {
 
       a.appendChild(head);
       a.appendChild(body);
+      d.appendChild(a);
+
+      /* 自作ツール用 #ラベル（クリックで該当タグ絞り込み） */
+      if (hasHashes) {
+        const hashes = document.createElement("div");
+        hashes.className = "c-hashes";
+        item.subs.forEach((lbl) => {
+          const hb = document.createElement("button");
+          hb.type = "button";
+          hb.className = "c-hash";
+          hb.title = "#" + lbl + " で絞り込む";
+          if (SUB_DOTS[lbl]) {
+            const dot = document.createElement("span");
+            dot.className = "hdot";
+            dot.style.setProperty("--dot", SUB_DOTS[lbl]);
+            hb.appendChild(dot);
+          }
+          const txt = document.createElement("span");
+          appendHighlighted(txt, "#" + lbl, hlTerms);
+          hb.appendChild(txt);
+          hb.onclick = () => jumpToOwnTag(lbl);
+          hashes.appendChild(hb);
+        });
+        d.appendChild(hashes);
+      }
 
       const acts = document.createElement("div");
       acts.className = "c-acts";
@@ -1965,7 +1570,6 @@ button:focus-visible, a:focus-visible {
 
       acts.appendChild(cp);
       acts.appendChild(f);
-      d.appendChild(a);
       d.appendChild(acts);
       $list.appendChild(d);
     });
@@ -1986,21 +1590,13 @@ button:focus-visible, a:focus-visible {
       ev.preventDefault();
       const first = lastRows[0];
       recordVisit(first.url);
-      if (first.isBuiltIn) openChecklistSheet();
-      else window.open(first.url, "_blank", "noopener,noreferrer");
+      window.open(first.url, "_blank", "noopener,noreferrer");
     }
   });
   $qClr.onclick = () => clearSearch(true);
 
   /* Global Keyboard Shortcuts */
   document.addEventListener("keydown", (ev) => {
-    if ($sheetOverlay.classList.contains("open")) {
-      if (ev.key === "Escape") {
-        ev.preventDefault();
-        closeChecklistSheet();
-      }
-      return;
-    }
     if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
     const tag = (ev.target && ev.target.tagName) || "";
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
@@ -2011,7 +1607,7 @@ button:focus-visible, a:focus-visible {
       $q.select();
     } else if (ev.key === "Escape" && query) {
       clearSearch(false);
-    } else if (ev.key >= "1" && ev.key <= "6") {
+    } else if (ev.key >= "1" && ev.key <= String(TAB_ORDER.length)) {
       if (query) {
         query = "";
         $q.value = "";
@@ -2021,10 +1617,11 @@ button:focus-visible, a:focus-visible {
       draw();
     } else if ((ev.key === "ArrowRight" || ev.key === "ArrowLeft") && !query) {
       const dir = ev.key === "ArrowRight" ? 1 : -1;
-      if (g === 0) {
-        const subOrder = [-1, ...SC.map((_, i) => i)];
-        const cur = subOrder.indexOf(s);
-        s = subOrder[(cur + dir + subOrder.length) % subOrder.length];
+      const subCfg = SUB_CONFIG[g];
+      if (subCfg) {
+        const subOrder = [-1, ...subCfg.items.map((_, i) => i)];
+        const cur = subOrder.indexOf(subSel[g]);
+        subSel[g] = subOrder[(cur + dir + subOrder.length) % subOrder.length];
       } else {
         const cur = TAB_ORDER.indexOf(g);
         g = TAB_ORDER[(cur + dir + TAB_ORDER.length) % TAB_ORDER.length];
@@ -2044,7 +1641,6 @@ button:focus-visible, a:focus-visible {
       favOrder,
       recent,
       usage,
-      checklist: readJSON(CHECKLIST_KEY, null),
       theme: isDark() ? "dark" : "light"
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
@@ -2070,10 +1666,6 @@ button:focus-visible, a:focus-visible {
         if (Array.isArray(data.favOrder)) favOrder = data.favOrder;
         if (Array.isArray(data.recent)) recent = data.recent.slice(0, 5);
         if (data.usage && typeof data.usage === "object" && !Array.isArray(data.usage)) usage = data.usage;
-        if (data.checklist && typeof data.checklist === "object") {
-          writeJSON(CHECKLIST_KEY, data.checklist);
-          loadSheetState();
-        }
         if (data.theme === "dark") setTheme("dark");
         else if (data.theme === "light" || data.theme === "ivory") setTheme("light");
         syncFavOrder();
@@ -2091,7 +1683,6 @@ button:focus-visible, a:focus-visible {
   };
 
   draw();
-  if (location.hash === CHECKLIST_HASH) openChecklistSheet();
 })();
 </script>
 </body>
