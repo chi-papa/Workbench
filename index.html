@@ -657,7 +657,7 @@ footer {
 }
 #toast.show { display: block; }
 
-/* Built-in Sheet Modal (Shared for Checklist & PageKernel) */
+/* Built-in Sheet Modal (Shared for Checklist & Bookmarklets) */
 .sheet-overlay {
   position: fixed;
   inset: 0;
@@ -701,8 +701,8 @@ footer {
 }
 .sheet-title-ico {
   flex: none;
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   display: block;
 }
 .sheet-head h2 {
@@ -712,7 +712,6 @@ footer {
 }
 .sheet-head.pk-head h2 {
   margin: 0;
-  font-family: "Space Grotesk", sans-serif;
   letter-spacing: -0.02em;
 }
 .sheet-close {
@@ -877,7 +876,7 @@ ul.s-checklist input[type="checkbox"] {
   resize: vertical;
 }
 
-/* PageKernel Bookmarklet Cards */
+/* Built-in Bookmarklet Cards */
 .pk-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
@@ -1075,22 +1074,18 @@ button:focus-visible, a:focus-visible {
   </footer>
 </div>
 
-<!-- 内蔵：PageKernel（ブックマークレット管理・登録ハブ） -->
+<!-- 内蔵：ブックマークレット管理・登録ハブ -->
 <div id="pkOverlay" class="sheet-overlay" role="dialog" aria-modal="true" aria-labelledby="pkTitle">
   <div class="sheet-dialog">
     <div class="sheet-head pk-head">
       <div class="sheet-head-top">
         <div class="sheet-title-row">
-          <svg class="sheet-title-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">
-            <rect width="64" height="64" rx="14" fill="#0f172a"/>
-            <polygon points="22.5,10.5 32,5 55.4,18.5 55.4,29.5 46.7,29.5 46.7,23.5 32,15 26.8,18" fill="#7dd3fc"/>
-            <polygon points="55.4,34.5 55.4,45.5 32,59 22.5,53.5 26.8,46 32,49 46.7,40.5 46.7,34.5" fill="#2563eb"/>
-            <polygon points="18.1,51 8.6,45.5 8.6,18.5 18.1,13 22.5,20.5 17.3,23.5 17.3,40.5 22.5,43.5" fill="#0ea5e9"/>
-            <polygon points="32,22 40.7,27 32,32 23.3,27" fill="#fde68a"/>
-            <polygon points="23.3,27 32,32 32,42 23.3,37" fill="#f59e0b"/>
-            <polygon points="40.7,27 40.7,37 32,42 32,32" fill="#fbbf24"/>
+          <svg class="sheet-title-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--pk-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+            <polyline points="10 8.5 8 10.5 10 12.5"/>
+            <polyline points="14 8.5 16 10.5 14 12.5"/>
           </svg>
-          <h2 id="pkTitle">PageKernel</h2>
+          <h2 id="pkTitle">ブックマークレット管理</h2>
         </div>
         <button id="pkClose" class="sheet-close" type="button" aria-label="閉じる" title="閉じる (Esc)">×</button>
       </div>
@@ -1308,7 +1303,7 @@ button:focus-visible, a:focus-visible {
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<!-- PageKernel ブックマークレット本体（原文のまま安全に保持） -->
+<!-- ブックマークレット本体（原文のまま安全に保持） -->
 <script type="text/plain" id="pk-bm-delivery">javascript:(function(){const KEY='rms_variant_delivery_preset_v1';const def={axis:'お届け先をお選びください',v1:'会社 商店など (送料無料)',v2:'運送会社営業所引取り(送料無料)',v3:'個人宅(送料〇〇円自動反映)',v4:'北海道 沖縄 離島(送料見積り)'};let data={...def};try{const saved=localStorage.getItem(KEY);if(saved)data={...def,...JSON.parse(saved)};}catch(e){}const old=document.getElementById('rms-auto-panel');if(old)old.remove();const p=document.createElement('div');p.id='rms-auto-panel';p.style.cssText='position:fixed;top:16px;right:16px;z-index:2147483647;background:#fff;border:2px solid #bf0000;border-radius:8px;padding:14px;width:320px;box-shadow:0 6px 20px rgba(0,0,0,0.25);font-family:sans-serif;font-size:13px;color:#333;';p.innerHTML='<div style="font-weight:bold;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:6px;"><span>お届け先 自動入力</span><button id="rms-close" style="border:none;background:none;font-size:16px;cursor:pointer;color:#666;">×</button></div><label style="display:block;margin-bottom:6px;">軸名<input id="rms-axis" style="width:100%;box-sizing:border-box;padding:5px;margin-top:2px;border:1px solid #ccc;border-radius:4px;"></label><label style="display:block;margin-bottom:6px;">選択肢1<input id="rms-v1" style="width:100%;box-sizing:border-box;padding:5px;margin-top:2px;border:1px solid #ccc;border-radius:4px;"></label><label style="display:block;margin-bottom:6px;">選択肢2（運送会社）<select id="rms-v2" style="width:100%;box-sizing:border-box;padding:5px;margin-top:2px;border:1px solid #ccc;border-radius:4px;"><option value="運送会社営業所引取り(送料無料)">運送会社営業所引取り(送料無料)</option><option value="西濃運輸営業所止め(送料無料)">西濃運輸営業所止め(送料無料)</option><option value="久留米運送営業所止め(送料無料)">久留米運送営業所止め(送料無料)</option><option value="福山通運営業所止め(送料無料)">福山通運営業所止め(送料無料)</option></select></label><label style="display:block;margin-bottom:6px;">選択肢3<input id="rms-v3" style="width:100%;box-sizing:border-box;padding:5px;margin-top:2px;border:1px solid #ccc;border-radius:4px;"></label><label style="display:block;margin-bottom:10px;">選択肢4<select id="rms-v4" style="width:100%;box-sizing:border-box;padding:5px;margin-top:2px;border:1px solid #ccc;border-radius:4px;"><option value="北海道 沖縄 離島(送料見積り)">北海道 沖縄 離島(送料見積り)</option><option value="北海道 東北 沖縄 離島(送料見積り)">北海道 東北 沖縄 離島(送料見積り)</option></select></label><button id="rms-run" style="width:100%;background:#bf0000;color:#fff;border:none;padding:9px;border-radius:4px;cursor:pointer;font-weight:bold;transition:background 0.2s;">保存して自動入力</button><div id="rms-msg" style="margin-top:8px;font-size:12px;padding:6px 8px;border-radius:4px;display:none;font-weight:bold;"></div>';document.body.appendChild(p);const g=id=>document.getElementById(id);g('rms-axis').value=data.axis;g('rms-v1').value=data.v1;g('rms-v2').value=data.v2;if(!g('rms-v2').value)g('rms-v2').selectedIndex=0;g('rms-v3').value=data.v3;g('rms-v4').value=data.v4;if(!g('rms-v4').value)g('rms-v4').selectedIndex=0;g('rms-close').onclick=()=>p.remove();const setVal=(el,val)=>{if(!el)return false;const setter=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,'value').set;setter.call(el,val);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));const origBg=el.style.backgroundColor;el.style.transition='background-color 0.4s';el.style.backgroundColor='#d4edda';setTimeout(()=>{el.style.backgroundColor=origBg;},1500);return true;};g('rms-run').onclick=()=>{const cur={axis:g('rms-axis').value,v1:g('rms-v1').value,v2:g('rms-v2').value,v3:g('rms-v3').value,v4:g('rms-v4').value};try{localStorage.setItem(KEY,JSON.stringify(cur));}catch(e){}const parent=document.querySelector('div.rms-col-8:nth-of-type(1)');const axisEl=document.querySelector('input[name="variant-selector-axisname"]');const getRow=i=>parent?parent.querySelector('div[class*="rms-drag-drop--"]:nth-of-type(3) > div[class*="rms-drag-drop-item--"]:nth-of-type('+i+') input.rms-input.input-block'):null;let ok=0;if(setVal(axisEl,cur.axis))ok++;if(setVal(getRow(1),cur.v1))ok++;if(setVal(getRow(2),cur.v2))ok++;if(setVal(getRow(3),cur.v3))ok++;if(setVal(getRow(4),cur.v4))ok++;const btn=g('rms-run'),msg=g('rms-msg');msg.style.display='block';if(ok===5){btn.style.background='#28a745';btn.textContent='✓ 入力完了！';msg.style.background='#d4edda';msg.style.color='#155724';msg.textContent='✓ 5項目すべて入力・保存しました';setTimeout(()=>{btn.style.background='#bf0000';btn.textContent='保存して自動入力';},2000);}else{btn.style.background='#e67e22';btn.textContent='一部のみ入力 ('+ok+'/5)';msg.style.background='#fff3cd';msg.style.color='#856404';msg.textContent='⚠ '+ok+'項目のみ入力。枠が4行あるか確認してください';setTimeout(()=>{btn.style.background='#bf0000';btn.textContent='保存して自動入力';},2500);}};})();</script>
 
 <script type="text/plain" id="pk-bm-sku">javascript:(function(){const KEY='rms_sku_attr_preset_v1';const fields=[{k:'jan',n:'カタログID(JAN)',t:'jan'},{k:'model',n:'メーカー型番',s:'input[id^="input-string-single-free-"][id$="-5-0"]'},{k:'repColor',n:'代表カラー',t:'select',s:'select[id^="input-string-single-select-"][id$="-8-0"]'},{k:'color',n:'カラー',s:'input[id^="input-string-single-free-"][id$="-36-0"]'},{k:'series',n:'シリーズ名',s:'input[id^="auto-input-string-single-free-"][id$="-3-0"]'},{k:'seriesKana',n:'シリーズ名(カナ)',s:'input[id^="input-string-single-free-"][id$="-4-0"]'},{k:'brand',n:'ブランド名',s:'input[id^="input-string-single-free-"][id$="-1-0"]'},{k:'brandKana',n:'ブランド名(カナ)',s:'input[id^="input-string-single-free-"][id$="-2-0"]'},{k:'origin',n:'原産国',s:'input[id^="auto-input-string-single-free-"][id$="-298-0"]'},{k:'qty',n:'個数',s:'input[id^="input-number-"][id$="-5244-0"]'}];let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){}const old=document.getElementById('rms-sku-panel');if(old)old.remove();const p=document.createElement('div');p.id='rms-sku-panel';p.style.cssText='position:fixed;top:12px;right:12px;z-index:2147483647;background:#fff;border:2px solid #bf0000;border-radius:8px;padding:12px;width:350px;max-height:90vh;overflow-y:auto;box-shadow:0 6px 20px rgba(0,0,0,0.28);font-family:sans-serif;font-size:12px;color:#333;';let rows='';fields.forEach(f=>{const ck=saved['ck_'+f.k]?'checked':'';const val=(saved['v_'+f.k]||'').replace(/"/g,'&quot;');if(f.t==='jan'){const mode=saved.janMode||'has';rows+='<div style="margin-bottom:8px;padding-bottom:6px;border-bottom:1px dashed #ddd;"><label style="font-weight:bold;cursor:pointer;"><input type="checkbox" id="ck_jan" '+ck+'> '+f.n+'</label><div style="margin:4px 0 4px 18px;"><label style="margin-right:10px;"><input type="radio" name="rms_jan_m" value="has" '+(mode==='has'?'checked':'')+'> IDあり</label><label><input type="radio" name="rms_jan_m" value="none" '+(mode==='none'?'checked':'')+'> IDなし(該当コードなし)</label></div><input id="v_jan" value="'+val+'" placeholder="JANコードを入力" style="width:calc(100% - 18px);margin-left:18px;box-sizing:border-box;padding:4px;border:1px solid #ccc;border-radius:4px;"></div>';}else if(f.t==='select'){rows+='<div style="margin-bottom:6px;display:flex;align-items:center;gap:6px;"><input type="checkbox" id="ck_'+f.k+'" '+ck+'><label for="ck_'+f.k+'" style="width:95px;flex-shrink:0;cursor:pointer;">'+f.n+'</label><select id="v_'+f.k+'" style="flex:1;padding:4px;border:1px solid #ccc;border-radius:4px;"></select></div>';}else{rows+='<div style="margin-bottom:6px;display:flex;align-items:center;gap:6px;"><input type="checkbox" id="ck_'+f.k+'" '+ck+'><label for="ck_'+f.k+'" style="width:95px;flex-shrink:0;cursor:pointer;">'+f.n+'</label><input id="v_'+f.k+'" value="'+val+'" style="flex:1;padding:4px;border:1px solid #ccc;border-radius:4px;"></div>';}});p.innerHTML='<div style="font-weight:bold;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:6px;font-size:13px;"><span>SKU属性 一括入力</span><div><button id="rms-all" style="font-size:11px;margin-right:6px;cursor:pointer;">全選択/解除</button><button id="rms-close" style="border:none;background:none;font-size:16px;cursor:pointer;color:#666;">×</button></div></div>'+rows+'<button id="rms-run" style="width:100%;margin-top:8px;background:#bf0000;color:#fff;border:none;padding:9px;border-radius:4px;cursor:pointer;font-weight:bold;transition:background 0.2s;">チェック項目を一括反映</button><div id="rms-msg" style="margin-top:6px;font-size:12px;padding:6px 8px;border-radius:4px;display:none;font-weight:bold;"></div>';document.body.appendChild(p);const g=id=>document.getElementById(id);const pageSel=document.querySelector('select[id^="input-string-single-select-"][id$="-8-0"]');const mySel=g('v_repColor');if(pageSel){Array.from(pageSel.options).forEach(o=>{const op=document.createElement('option');op.value=o.value;op.textContent=o.textContent;mySel.appendChild(op);});if(saved.v_repColor)mySel.value=saved.v_repColor;}else{mySel.innerHTML='<option value="">(画面に選択肢なし)</option>';}g('rms-close').onclick=()=>p.remove();g('rms-all').onclick=()=>{const cks=p.querySelectorAll('input[type="checkbox"]');const allOn=Array.from(cks).every(c=>c.checked);cks.forEach(c=>c.checked=!allOn);};const setVal=(el,val)=>{if(!el)return false;const proto=el.tagName==='SELECT'?window.HTMLSelectElement.prototype:window.HTMLInputElement.prototype;const setter=Object.getOwnPropertyDescriptor(proto,'value').set;setter.call(el,val);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));const orig=el.style.backgroundColor;el.style.transition='background-color 0.4s';el.style.backgroundColor='#d4edda';setTimeout(()=>{el.style.backgroundColor=orig;},1500);return true;};g('rms-run').onclick=()=>{const cur={janMode:(p.querySelector('input[name="rms_jan_m"]:checked')||{value:'has'}).value};fields.forEach(f=>{cur['ck_'+f.k]=g('ck_'+f.k).checked;cur['v_'+f.k]=g('v_'+f.k).value;});try{localStorage.setItem(KEY,JSON.stringify(cur));}catch(e){}let cnt=0;if(cur.ck_jan){const mode=cur.janMode;if(mode==='has'&&!cur.v_jan.trim()){alert('IDありの場合はJANコードを入力してください');return;}const idx=mode==='has'?1:2;const tds=document.querySelectorAll('tr[class*="tbody-tr--"]:nth-of-type(1) > td[class*="tbody-td--"]');tds.forEach(td=>{const box=td.querySelector('div.rms-row.ma-b-8:nth-of-type(1) > div.rms-col-auto:nth-of-type('+idx+') label.rms-check-label');const inp=box?box.querySelector('input'):null;if(box&&(!inp||!inp.checked))box.click();setTimeout(()=>{if(mode==='has'){const janEl=td.querySelector('input[id^="category-picker-input-catalog-id-picker-multi-"]');if(setVal(janEl,cur.v_jan))cnt++;}else{const sel=td.querySelector('div.rms-row.ma-b-0 select, div.rms-ddl.ddl-block select');if(sel){const opt=Array.from(sel.options).find(o=>o.textContent.includes('該当製品コードなし')||o.value==='5');if(opt&&setVal(sel,opt.value))cnt++;}}},200);});cnt+=tds.length;}fields.forEach(f=>{if(f.t==='jan'||!cur['ck_'+f.k])return;document.querySelectorAll(f.s).forEach(el=>{if(setVal(el,cur['v_'+f.k]))cnt++;});});const btn=g('rms-run'),msg=g('rms-msg');msg.style.display='block';if(cnt>0){btn.style.background='#28a745';btn.textContent='✓ 反映完了！';msg.style.background='#d4edda';msg.style.color='#155724';msg.textContent='✓ チェック項目を全列に反映しました';setTimeout(()=>{btn.style.background='#bf0000';btn.textContent='チェック項目を一括反映';},2000);}else{btn.style.background='#e67e22';btn.textContent='対象なし';msg.style.background='#fff3cd';msg.style.color='#856404';msg.textContent='⚠ 反映する項目にチェックを入れるか、タブが開いているか確認してください';setTimeout(()=>{btn.style.background='#bf0000';btn.textContent='チェック項目を一括反映';},2500);}};})();</script>
@@ -1328,7 +1323,7 @@ button:focus-visible, a:focus-visible {
   const TAB_LABELS = { "-2": "よく使う", "-1": "お気に入り" };
   const FREQUENT_LIMIT = 12;
   const CHECKLIST_HASH = "#checklist-rakuten-yahoo";
-  const PAGEKERNEL_HASH = "#page-kernel";
+  const BOOKMARKLETS_HASH = "#bookmarklets";
   const CHECKLIST_KEY = "rakuten_yahoo_checklist_v1";
 
   const SUB_DOTS = {
@@ -1355,6 +1350,8 @@ button:focus-visible, a:focus-visible {
 
   /* 専用ロゴ辞書 */
   const ITEM_ICONS = {
+    "https://chi-papa.github.io/PageKernel/": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f172a"/><polygon points="22.5,10.5 32,5 55.4,18.5 55.4,29.5 46.7,29.5 46.7,23.5 32,15 26.8,18" fill="#7dd3fc"/><polygon points="55.4,34.5 55.4,45.5 32,59 22.5,53.5 26.8,46 32,49 46.7,40.5 46.7,34.5" fill="#2563eb"/><polygon points="18.1,51 8.6,45.5 8.6,18.5 18.1,13 22.5,20.5 17.3,23.5 17.3,40.5 22.5,43.5" fill="#0ea5e9"/><polygon points="32,22 40.7,27 32,32 23.3,27" fill="#fde68a"/><polygon points="23.3,27 32,32 32,42 23.3,37" fill="#f59e0b"/><polygon points="40.7,27 40.7,37 32,42 32,32" fill="#fbbf24"/></svg>',
+    "#bookmarklets": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--pk-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><polyline points="10 8.5 8 10.5 10 12.5"/><polyline points="14 8.5 16 10.5 14 12.5"/></svg>',
     "https://chi-papa.github.io/PIXELIA/": '<svg viewBox="0 0 94 68" fill="currentColor" aria-hidden="true"><path d="M20 3H66A23.5 23.5 0 0 1 66 50H56V65H30V54H41V35H66A8.5 8.5 0 0 0 66 18H20Z"/><rect x="4" y="18" width="16" height="16"/><rect x="20" y="34" width="14" height="14"/><rect x="9" y="48" width="11" height="11"/></svg>',
     "https://chi-papa.github.io/carrier-office-search/": "./img/cos.svg",
     "https://chi-papa.github.io/Nefuda/": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="nefuda-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><circle cx="17" cy="17" r="3.500" fill="#000"/><polygon points="24,54 24,24 31,24 47,44 47,24 54,24 54,54 47,54 31,34 31,54" fill="#000"/></mask></defs><path d="M20 4H60V60H4V20Z" fill="currentColor" mask="url(#nefuda-cut)"/></svg>',
@@ -1371,7 +1368,6 @@ button:focus-visible, a:focus-visible {
     "https://chi-papa.github.io/table-layout-generator/": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="9" width="46" height="46" fill="none" stroke="currentColor" stroke-width="4"/><g fill="currentColor"><rect x="11" y="11" width="28" height="28"/><rect x="7" y="7" width="8" height="8"/><rect x="35" y="7" width="8" height="8"/><rect x="7" y="35" width="8" height="8"/><rect x="35" y="35" width="8" height="8"/></g></svg>',
     "https://chi-papa.github.io/flexbox-generator/": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="15" fill="#111"/><g transform="translate(6.4,6.4) scale(0.8)" fill="#fff"><rect x="8" y="8" width="21" height="48"/><rect x="35" y="8" width="21" height="21"/><rect x="35" y="35" width="21" height="21"/></g></svg>',
     "https://chi-papa.github.io/jan-qr-label-maker/": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#111111"/><g fill="#ffffff"><rect x="16" y="18" width="5" height="18"/><rect x="24" y="18" width="3" height="18"/><rect x="30" y="18" width="6" height="18"/><rect x="40" y="18" width="7" height="28" rx="3.5"/><circle cx="25" cy="42.5" r="4.5"/></g></svg>',
-    "#page-kernel": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f172a"/><polygon points="22.5,10.5 32,5 55.4,18.5 55.4,29.5 46.7,29.5 46.7,23.5 32,15 26.8,18" fill="#7dd3fc"/><polygon points="55.4,34.5 55.4,45.5 32,59 22.5,53.5 26.8,46 32,49 46.7,40.5 46.7,34.5" fill="#2563eb"/><polygon points="18.1,51 8.6,45.5 8.6,18.5 18.1,13 22.5,20.5 17.3,23.5 17.3,40.5 22.5,43.5" fill="#0ea5e9"/><polygon points="32,22 40.7,27 32,32 23.3,27" fill="#fde68a"/><polygon points="23.3,27 32,32 32,42 23.3,37" fill="#f59e0b"/><polygon points="40.7,27 40.7,37 32,42 32,32" fill="#fbbf24"/></svg>',
     "#checklist-rakuten-yahoo": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#bf0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 11l2 2 4-4"/><path d="M9 16h6"/></svg>'
   };
 
@@ -1425,7 +1421,8 @@ button:focus-visible, a:focus-visible {
     [0,"Stella","Image Focal Point Lab","https://stella-create.co.jp/tools/css-image-focal-point-lab/?x=65&y=56&fit=cover","","要確認"],
     [0,"UI・ツール","Google Fonts","https://fonts.google.com/","","商用可"],
     [0,"UI・ツール","UI Pocket","https://www.ui-pocket.com/mobile/apps"],
-    [1,"","PageKernel","#page-kernel","ブックマークレット管理（RMS自動入力・DevBar）","内蔵"],
+    [1,"","PageKernel","https://chi-papa.github.io/PageKernel/","楽天・Yahoo! 商品ページHTML生成・変換"],
+    [1,"","ブックマークレット管理","#bookmarklets","RMS自動入力・DevBar（ドラッグ登録対応）","内蔵"],
     [1,"","見積書作成ツール","https://chi-papa.github.io/miitsumori/","miitsumori"],
     [1,"","取引先メーカーリンク集","https://chi-papa.github.io/agri-links/","agri-links"],
     [1,"","配送荷物追跡ツール","https://chi-papa.github.io/multi-carrier-tracking/","multi-carrier-tracking"],
@@ -1502,7 +1499,7 @@ button:focus-visible, a:focus-visible {
     url,
     desc,
     tag,
-    isBuiltIn: url === CHECKLIST_HASH || url === PAGEKERNEL_HASH,
+    isBuiltIn: url === CHECKLIST_HASH || url === BOOKMARKLETS_HASH,
     host: host(url),
     searchKey: normalizeText([title, desc, url, G[cat] || "", sub, tag].join(" "))
   }));
@@ -1612,15 +1609,15 @@ button:focus-visible, a:focus-visible {
     $sheetOverlay.classList.remove("open");
     $pkOverlay.classList.remove("open");
     document.body.classList.remove("modal-open");
-    if (location.hash === CHECKLIST_HASH || location.hash === PAGEKERNEL_HASH) {
+    if (location.hash === CHECKLIST_HASH || location.hash === BOOKMARKLETS_HASH) {
       history.replaceState(null, "", location.pathname + location.search);
     }
     if (g === -2) draw();
   };
   const isAnyModalOpen = () => $sheetOverlay.classList.contains("open") || $pkOverlay.classList.contains("open");
 
-  /* PageKernel Modal Renderer */
-  const renderPageKernel = () => {
+  /* Bookmarklets Modal Renderer */
+  const renderBookmarklets = () => {
     $pkGrid.textContent = "";
     PK_BOOKMARKLETS.forEach((bm) => {
       const srcEl = document.getElementById(bm.id);
@@ -1693,9 +1690,9 @@ button:focus-visible, a:focus-visible {
       $pkGrid.appendChild(card);
     });
   };
-  renderPageKernel();
+  renderBookmarklets();
 
-  const openPageKernelSheet = () => {
+  const openBookmarkletsSheet = () => {
     $sheetOverlay.classList.remove("open");
     $pkOverlay.classList.add("open");
     document.body.classList.add("modal-open");
@@ -1766,7 +1763,7 @@ button:focus-visible, a:focus-visible {
 
   const openBuiltIn = (url) => {
     if (url === CHECKLIST_HASH) openChecklistSheet();
-    else if (url === PAGEKERNEL_HASH) openPageKernelSheet();
+    else if (url === BOOKMARKLETS_HASH) openBookmarkletsSheet();
   };
 
   /* Theme Control */
@@ -2392,7 +2389,7 @@ button:focus-visible, a:focus-visible {
 
   draw();
   if (location.hash === CHECKLIST_HASH) openChecklistSheet();
-  else if (location.hash === PAGEKERNEL_HASH) openPageKernelSheet();
+  else if (location.hash === BOOKMARKLETS_HASH) openBookmarkletsSheet();
 })();
 </script>
 </body>
